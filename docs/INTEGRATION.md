@@ -1,3 +1,13 @@
+# Current integration: B1 scoped ERP HTTP boundary
+
+Phase A identified the active VidyaNexus Neon/JWT API. The accepted integration is now scoped ERP API + durable outbox + transport-only Firebase identity bridge, with separate apps first. The Data Connect StudentTransport kit is retired under `integrations/vidyanexus/archive/`; installers are disabled.
+
+The authoritative B2 handoff is [ERP_CONTRACT.md](ERP_CONTRACT.md), with [OpenAPI](erp.openapi.json). B1 implements only StopIQ's HTTP gateway, signed receiver, identity verifier and local emulator wiring. No ERP repository, Neon database or cloud project is changed. A new isolated Firebase staging project is required later; local work uses demo-stopiq and synthetic fixtures. Real signer/credential/IAM binding and client renewal remain unverified. B1 completion requires Node 22 verification; see [B1_REPORT.md](B1_REPORT.md).
+
+---
+
+The following M1–M6 integration notes are historical; Data Connect instructions below are superseded and must not be executed.
+
 # StopIQ / VidyaNexus integration — M2
 
 Updated 27 November 2026 (Asia/Kolkata). M2 provides local plumbing, a typed integration seam and a separately mergeable Data Connect patch. VidyaNexus is absent from this workspace; no real project, production migration, ERP write or deployment was performed. Stop after M2.

@@ -3,7 +3,7 @@ const { parse, Kind } = require("graphql");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
-const root = path.resolve(__dirname, "../../integrations/vidyanexus");
+const root = path.resolve(__dirname, "../../integrations/vidyanexus/archive");
 const schema = parse(
   fs.readFileSync(
     path.join(root, "dataconnect/schema/student_transport.gql"),
@@ -71,7 +71,7 @@ assert.deepEqual(
 );
 assert.ok(reads.definitions.every((d) => d.operation === "query"));
 console.log(
-  "PASS: additive StudentTransport schema, scoped admin operations and four read-only ERP query templates parse and match contracts. Host compilation/authorization remains required.",
+  "ARCHIVE ONLY: additive StudentTransport schema, scoped admin operations and four read-only ERP query templates parse and match contracts. Host compilation/authorization remains required.",
 );
 
 const operations = parse(
@@ -96,5 +96,5 @@ assert.equal(
   "studentTransport_upsertMany",
 );
 console.log(
-  "PASS: M5 server-only staff/batch-assignment contracts parse; ERP host compilation remains required.",
+  "ARCHIVE ONLY: M5 server-only staff/batch-assignment contracts parse; ERP host compilation remains required.",
 );

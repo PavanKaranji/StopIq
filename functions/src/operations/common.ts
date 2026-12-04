@@ -7,6 +7,12 @@ export async function activeScope(
   role?: Scope["role"],
 ) {
   const s = scopeFor(auth, role);
+  await (
+    await import("../erp/bridge")
+  ).assertBridgeAccess(
+    (await import("firebase-admin/firestore")).getFirestore("transport"),
+    auth!,
+  );
   if (s.role === "driver" || s.role === "parent") {
     const db = (await import("firebase-admin/firestore")).getFirestore(
       "transport",

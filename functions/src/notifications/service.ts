@@ -1,5 +1,5 @@
 import { tenantLiveSending } from "../readiness/controls";
-import { transportClaims } from "../claims";
+import { notificationAuthority } from "../erp/authority";
 import { Firestore, DocumentData, FieldValue } from "firebase-admin/firestore";
 import { Database } from "firebase-admin/database";
 import { getAuth } from "firebase-admin/auth";
@@ -384,7 +384,11 @@ export class NotificationService {
       for (const u of candidates.docs) {
         if (onlyUid && onlyUid !== u.id) continue;
         const user = await notificationUser(u.id),
-          claims = transportClaims(user?.customClaims);
+          claims = await notificationAuthority(
+            this.db,
+            u.id,
+            user?.customClaims,
+          );
         if (
           user &&
           !user.disabled &&
@@ -447,7 +451,7 @@ export class NotificationService {
     const { groups, prefs } = await this.audience(event);
     for (const [uid, students] of groups) {
       const user = await notificationUser(uid),
-        claims = transportClaims(user?.customClaims);
+        claims = await notificationAuthority(this.db, uid, user?.customClaims);
       if (
         !claims ||
         user?.disabled ||
@@ -592,7 +596,11 @@ export class NotificationService {
       ).data() as DomainEvent;
       const { groups } = await this.audience(event, delivery.uid);
       const user = await notificationUser(delivery.uid),
-        claims = transportClaims(user?.customClaims);
+        claims = await notificationAuthority(
+          this.db,
+          delivery.uid,
+          user?.customClaims,
+        );
       if (
         !groups.has(delivery.uid) ||
         user?.disabled ||

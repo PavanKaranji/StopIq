@@ -12,7 +12,7 @@
     "test:emulators": "firebase emulators:exec --config ../firebase.emulators.json --project demo-stopiq --only auth,firestore,database,storage \"npm test\"",
     "seed": "node scripts/seed-operations.cjs",
     "test:smoke": "npm run build && firebase emulators:exec --config ../firebase.emulators.json --project demo-stopiq --only auth,functions,firestore,database,pubsub \"node scripts/smoke.cjs\"",
-    "test:contracts": "node scripts/check-dataconnect.cjs",
+    "test:contracts": "node scripts/check-erp-contract.cjs",
     "reconcile": "node scripts/reconcile.cjs",
     "seed:legacy": "node scripts/seed-legacy-migration.cjs",
     "migrate:emulator": "node scripts/migrate-database.cjs",
@@ -25,7 +25,9 @@
     "test:load": "npm run build && firebase emulators:exec --config ../firebase.emulators.json --project demo-stopiq --only auth,firestore,database,storage \"node scripts/load-rehearsal.cjs --out ../docs/evidence/m6-load.json\"",
     "cost:model": "node scripts/cost-model.cjs ../docs/evidence/m6-cost-model.json",
     "migrate:history": "node scripts/history-migration.cjs",
-    "test:strict-rules": "npm run build && firebase emulators:exec --config ../firebase.strict-emulators.json --project demo-stopiq --only auth,firestore,database,storage \"STOPIQ_STRICT_RULES=true node --test test/readiness.test.cjs\""
+    "test:strict-rules": "npm run build && firebase emulators:exec --config ../firebase.strict-emulators.json --project demo-stopiq --only auth,firestore,database,storage \"STOPIQ_STRICT_RULES=true node --test --test-concurrency=1 test/readiness.test.cjs test/erp-bridge.test.cjs\"",
+    "test:contracts:archive": "node scripts/check-dataconnect.cjs",
+    "test:b1": "npm run build && firebase emulators:exec --config ../firebase.emulators.json --project demo-stopiq --only auth,firestore,database,storage \"node --test --test-concurrency=1 test/erp-http.test.cjs test/erp-bridge.test.cjs\""
   },
   "engines": {
     "node": "22"

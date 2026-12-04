@@ -1,49 +1,18 @@
 import { Firestore } from "firebase-admin/firestore";
-import { getDataConnect } from "firebase-admin/data-connect";
 import { z } from "zod";
 import { id } from "../transport";
 
-export const erpScopeSchema = z.object({ tenantId: id, branchId: id }).strict();
-export type ErpScope = z.infer<typeof erpScopeSchema>;
-export const studentSchema = erpScopeSchema.extend({
-  studentId: id,
-  displayName: z.string().min(1),
-  classId: id,
-  photoUrl: z.string().nullable(),
-  revision: z.number().int().nonnegative(),
-  active: z.boolean(),
-  transport: z
-    .object({
-      routeId: id,
-      pickupStopId: id,
-      dropStopId: id,
-      academicYearId: id,
-      status: z.enum(["active", "inactive"]),
-    })
-    .nullable(),
-});
-export type ErpStudent = z.infer<typeof studentSchema>;
-export const branchSchema = erpScopeSchema.extend({
-  name: z.string(),
-  academicYearId: id,
-  revision: z.number().int().nonnegative(),
-});
-export const classSchema = erpScopeSchema.extend({
-  classId: id,
-  name: z.string(),
-});
-export type ErpBranch = z.infer<typeof branchSchema>;
-export type ErpClass = z.infer<typeof classSchema>;
-export interface StudentPage {
-  students: ErpStudent[];
-  nextCursor: string | null;
-}
-export interface ErpGateway {
-  getStudentsByBranch(scope: ErpScope, cursor?: string): Promise<StudentPage>;
-  getGuardiansForStudent(scope: ErpScope, studentId: string): Promise<string[]>;
-  getBranch(scope: ErpScope): Promise<ErpBranch>;
-  getClassList(scope: ErpScope): Promise<ErpClass[]>;
-}
+import { httpGatewayFromEnvironment } from "./http";
+import {
+  ErpGateway,
+  ErpScope,
+  StudentPage,
+  erpScopeSchema,
+  studentSchema,
+  branchSchema,
+  classSchema,
+} from "./types";
+export * from "./types";
 export function fixturePath(scope: ErpScope) {
   erpScopeSchema.parse(scope);
   return `_erpFixtures/${scope.tenantId}_${scope.branchId}`;
@@ -103,7 +72,7 @@ export class EmulatorErpGateway implements ErpGateway {
 export interface ErpQueryExecutor {
   execute(name: string, variables: Record<string, unknown>): Promise<unknown>;
 }
-/** Integration seam: host must merge the connector templates and match aliases/shapes. */
+/** @deprecated Historical contract-test adapter only. Runtime factories use HTTP; Data Connect kit is archived. */
 export class DataConnectErpGateway implements ErpGateway {
   constructor(readonly executor?: ErpQueryExecutor) {}
   private async query(name: string, variables: Record<string, unknown>) {
@@ -183,25 +152,7 @@ export class DataConnectErpGateway implements ErpGateway {
   }
 }
 export function createErpGateway(db: Firestore): ErpGateway {
-  if (process.env.FIRESTORE_EMULATOR_HOST) return new EmulatorErpGateway(db);
-  // No fallback to fixture/master data outside the emulator.
-  if (process.env.STOPIQ_ERP_CONNECTOR_READY !== "true")
-    return new DataConnectErpGateway();
-  const serviceId = process.env.STOPIQ_ERP_SERVICE,
-    location = process.env.STOPIQ_ERP_LOCATION,
-    connectorId = process.env.STOPIQ_ERP_CONNECTOR;
-  if (!serviceId || !location || !connectorId)
-    return new DataConnectErpGateway();
-  const connector = getDataConnect({
-    serviceId,
-    location,
-    connector: connectorId,
-  });
-  return new DataConnectErpGateway({
-    async execute(name, variables) {
-      // Service-account execution is privileged; only this allowlisted read API is exposed.
-      const result = await connector.executeQuery(name, variables);
-      return result.data;
-    },
-  });
+  if (process.env.FIRESTORE_EMULATOR_HOST && !process.env.STOPIQ_ERP_HTTP_URL)
+    return new EmulatorErpGateway(db);
+  return httpGatewayFromEnvironment();
 }

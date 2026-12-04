@@ -1,9 +1,1 @@
-// Prepare additive files only; never invokes Firebase or alters existing ERP master tables.
-import fs from 'node:fs';import path from 'node:path';import {fileURLToPath} from 'node:url';
-const source=path.dirname(fileURLToPath(import.meta.url));const args=process.argv.slice(2),targetArg=args[args.indexOf('--target')+1];
-if(!args.includes('--target')||!targetArg)throw Error('Usage: node install.mjs --target /path/to/VidyaNexus [--apply]');
-const target=path.resolve(targetArg),apply=args.includes('--apply');
-const files=[['strict-rules/firestore.rules','firebase/stopiq-transport/firestore.rules'],['strict-rules/database.rules.json','firebase/stopiq-transport/database.rules.json'],['strict-rules/storage.rules','firebase/stopiq-transport/storage.rules'],['dataconnect/schema/student_transport.gql','dataconnect/schema/stopiq_student_transport.gql'],['dataconnect/transport-connector/connector.yaml','dataconnect/stopiq-transport/connector.yaml'],['dataconnect/transport-connector/queries.gql','dataconnect/stopiq-transport/queries.gql'],['dataconnect/transport-connector/mutations.gql','dataconnect/stopiq-transport/mutations.gql'],['erp-query-templates/required-reads.gql.template','dataconnect/stopiq-transport/required-reads.gql.template'],['m5-operations/operations.gql.template','dataconnect/stopiq-transport/operations.gql.template'],['claims/transport-claims.ts','functions/src/integrations/stopiq/transport-claims.ts']];
-for(const [from,to] of files){const destination=path.join(target,to);if(fs.existsSync(destination)&&!fs.readFileSync(destination).equals(fs.readFileSync(path.join(source,from))))throw Error(`Existing file differs; manual merge required: ${to}`);}
-for(const [from,to] of files){if(apply){fs.mkdirSync(path.dirname(path.join(target,to)),{recursive:true});fs.copyFileSync(path.join(source,from),path.join(target,to));}console.log(`${apply?'prepared':'would prepare'} ${to}`);}
-console.log('Map .template master names, run relationship contracts, then compile in host. No deployment performed.');
+throw new Error('Retired: VidyaNexus uses Neon/JWT. Do not install the Data Connect kit. See docs/ERP_CONTRACT.md.');

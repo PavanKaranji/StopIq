@@ -93,7 +93,9 @@ export class ErpSyncService {
         seen = new Set<string>(),
         cursors = new Set<string>();
       let cursor: string | undefined;
+      let pageCount = 0;
       do {
+        if (++pageCount > 1000) throw Error("ERP pagination limit exceeded");
         const page = await this.gateway.getStudentsByBranch(scope, cursor);
         for (const value of page.students) {
           const s = studentSchema.parse(value);

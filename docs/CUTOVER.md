@@ -1,3 +1,15 @@
+# B1 cutover update — no cutover authorized
+
+The accepted ERP boundary is Neon API + durable outbox + transport-only Firebase identity bridge. Data Connect kit installation is retired. Use [ERP_CONTRACT.md](ERP_CONTRACT.md) and [erp.openapi.json](erp.openapi.json) for the B2 work; do not apply archived connector patches or reuse shared-project claims assumptions.
+
+Cutover remains NO-GO. First implement/verify B2 against synthetic local fixtures; then separately authorize a new isolated Firebase staging project and synthetic ERP environment. Confirm organization→tenant and Neon user→vn_UUID mappings before translating existing trips/guardians. No production project, credentials, database or migration is touched by B1. Validate snapshot revisions, outbox drain/replay and old-scope identity tombstones, then rehearse the existing history migration/rollback using the approved mapping.
+
+New stop conditions: missing ERP service scopes; unsigned/stale/replayed assertions; snapshot revision conflicts; missing identity tombstones; unavailable signing adapter; bridge grant expiry/renewal failure; or absent Node 22 verification. The B1 receivers intentionally refuse cloud execution. Any future rollback must disable bridge issuance/new starts, preserve outbox/history for reconciliation, revoke grants, and return to the school's previous process. Do not reset Neon masters or roll back shared ERP identities.
+
+---
+
+Historical M6 plan follows. Its backup/history safeguards remain reference material; steps prescribing Data Connect/shared-project deployment are superseded above.
+
 # Cutover plan — preparation only
 
 **NO-GO for production today.** M6 changes no production data and authorizes no deployment. The release owner must close GO_NO_GO.md and approve a separate window. Owners: ERP lead, Firebase/SRE lead, school transport lead, privacy officer and mobile release lead.

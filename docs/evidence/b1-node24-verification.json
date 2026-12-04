@@ -1,0 +1,33 @@
+{
+  "phase": "B1",
+  "status": "pending_node22",
+  "date": "2026-12-04",
+  "node": "24.13.0",
+  "label": "run on Node 24",
+  "functionsBuild": "pass",
+  "functionsLint": "pass",
+  "contractStructuralCheck": "pass",
+  "emulatorTests": {
+    "passed": 78,
+    "failed": 0
+  },
+  "strictRulesTests": {
+    "passed": 18,
+    "failed": 0,
+    "overlapWithMain": true
+  },
+  "flutter": {
+    "label": "run on Node 24 verification host; tools execute in Flutter/Dart",
+    "mobileAnalyze": "clean",
+    "packageAnalyze": "clean",
+    "mobileTestsPassed": 16,
+    "packageTestsPassed": 22
+  },
+  "node22": "not run",
+  "realCredentials": false,
+  "cloudAccess": false,
+  "productionChanges": false,
+  "vidyanexusModified": false,
+  "realErpParity": "not run",
+  "realFirebaseSigner": "unbound"
+}

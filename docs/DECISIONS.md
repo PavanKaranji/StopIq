@@ -87,3 +87,14 @@ Real notification sending requires both the global flag and a ≤24-hour per-ten
 The 20-bus/600-student local rehearsal exposed notification audit lock contention. Aggregate reads now happen outside pessimistic transactions; optimistic document-version writes and readTime ordering keep newer totals. Terminal delivery retries repair audit without resending. Position detection reads only recent bounded breadcrumbs. Retain the failed load evidence as well as the successful rerun. Staging/cloud latency and Pub/Sub backlog are explicitly unmeasured locally.
 
 Monthly planning model for 1/5/20 schools: approximately USD 96/482/1,928 including 30% contingency for the modeled services, excluding ERP SQL, Maps, SMS, logs, backups and other documented costs. Rates/assumptions are editable; this is not a quote or a spending cap. See LOAD_REHEARSAL.md and MONITORING.md.
+
+
+## B1 accepted decisions — 4 December 2026
+
+- D1 revised by the user after Phase A: ERP masters stay in VidyaNexus **Neon**, accessed through a scoped ERP HTTP API. StopIQ does not connect directly to Neon or modify master data.
+- D4 implementation revised: the StudentTransport business link will be an additive ERP-owned SQL/API contract in B2. The earlier Data Connect schema/connectors are archived and their installers disabled.
+- Integration: dedicated scoped service credentials, durable ERP outbox and a transport-only Firebase identity bridge; existing ERP JWT/role guards remain authoritative. Separate apps first; no embedded Flutter dependency alignment in B1.
+- Environment: a **new isolated** Firebase staging project is required later. B1 uses only demo-stopiq loopback emulators and synthetic ERP fixtures. No cloud/Neon/deployment/real credential is authorized.
+- Authority: organization_id maps to tenantId; reserved vn_UUID Firebase identities use namespaced transport claims and server-owned expiring grants. ERP assertions last <=60 seconds, custom token and grant last 5 minutes; refresh alone does not extend authority. Single active scope per UID and client assertion-renewal integration are explicit follow-up constraints.
+- B1 runtime: no production signer is configured; only the injected ephemeral emulator signer is bound. Direct Storage access by bridged identities fails closed until a scoped upload path is implemented. This is preparation, not a deployable integration claim.
+- Verification: user authorized interim Node 24 runs without downloads. Every such result must say “run on Node 24”. B1 must remain pending until Node 22 is supplied and the full Functions build, lint and emulator suite passes on it.

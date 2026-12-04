@@ -1,3 +1,15 @@
+# B1 current status — 4 December 2026 (Asia/Kolkata)
+
+Phase A is accepted. B1 implementation and provisional Node 24 verification are ready, but **B1 is not complete until the full Node 22 verification passes**. VidyaNexusTheApp is unchanged. No deployment, cloud project, real credential, Neon database or real push was accessed.
+
+The current integration is scoped ERP HTTP API + durable outbox + transport-only Firebase identity bridge, with separate apps first. The Data Connect patch is archived and disabled. See [ERP_CONTRACT.md](ERP_CONTRACT.md), [OpenAPI](erp.openapi.json) and [B1_REPORT.md](B1_REPORT.md) for exact endpoint/schema, file, test and B2 handoff details.
+
+Verified **run on Node 24**: Functions build/lint/contract checks, 78 emulator tests and 18 overlapping strict-rules tests. Flutter checks on that verification host are clean, with 16 mobile and 22 package tests passing. Real signer/ERP binding, client grant renewal, bridged document uploads and cloud/device behavior remain unverified; the report lists their explicit limits. Production remains NO-GO. Do not begin B2.
+
+---
+
+The earlier milestone reports below remain historical evidence, superseded for ERP integration by B1 above.
+
 # M6 current status — 3 December 2026 (Asia/Kolkata)
 
 M1–M5 are accepted. **M6 preparation is implemented; production and a real pilot remain NO-GO.** No deployment, production data change or real-user push was performed. The VidyaNexus repository and real staging/device credentials are unavailable here.

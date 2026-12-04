@@ -1,3 +1,4 @@
+import { httpGatewayFromEnvironment } from "../erp/http";
 import { Firestore } from "firebase-admin/firestore";
 import { getDataConnect } from "firebase-admin/data-connect";
 import { z } from "zod";
@@ -76,7 +77,7 @@ export class EmulatorErpOperations implements ErpOperationsGateway {
     });
   }
 }
-/** Host-owned atomic operation; refuses writes until the explicit M5 connector contract is installed. */
+/** @deprecated Archived Data Connect implementation, never selected by the runtime factory. */
 export class DataConnectErpOperations implements ErpOperationsGateway {
   private connector() {
     if (process.env.STOPIQ_ERP_OPERATIONS_READY !== "true")
@@ -149,7 +150,7 @@ export class DataConnectErpOperations implements ErpOperationsGateway {
   }
 }
 export const operationsGateway = (db: Firestore): ErpOperationsGateway =>
-  process.env.FIRESTORE_EMULATOR_HOST
+  process.env.FIRESTORE_EMULATOR_HOST && !process.env.STOPIQ_ERP_HTTP_URL
     ? new EmulatorErpOperations(db)
-    : new DataConnectErpOperations();
+    : httpGatewayFromEnvironment();
 export { createErpGateway };
