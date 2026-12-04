@@ -1,0 +1,1 @@
+{"environment":"staging","projectId":"replace-staging","synthetic":true,"scopes":[{"scope":{"tenantId":"rehearsalSchool","branchId":"rehearsalBranch"},"expected":{"studentIds":["syntheticStudent"],"guardianUids":{"syntheticStudent":["syntheticGuardian"]}}}]}

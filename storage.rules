@@ -1,0 +1,13 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    function claims() { return request.auth.token.get('transport', request.auth.token); }
+    function admin(t,b) {return request.auth != null && claims().tenantId == t && claims().branchId == b && claims().role == 'transport_admin';}
+    match /tenants/{t}/branches/{b}/vehicleDocuments/{vehicleId}/{file} {
+      allow read: if admin(t,b);
+      allow write: if admin(t,b) && (request.resource == null || (request.resource.size <= 10*1024*1024 && request.resource.contentType.matches('application/pdf|image/jpeg|image/png')));
+    }
+    // Reports are server-written, downloaded only through short-lived signed capabilities.
+    match /{path=**} { allow read, write: if false; }
+  }
+}

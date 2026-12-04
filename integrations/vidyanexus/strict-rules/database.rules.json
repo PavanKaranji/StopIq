@@ -1,0 +1,130 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "liveTrips": {
+      "$tenantId": {
+        ".indexOn": [
+          "access/branchId",
+          "access/status"
+        ],
+        "$tripId": {
+          "access": {
+            ".read": false,
+            ".write": false
+          },
+          "position": {
+            ".read": "((auth != null && auth.token.transport.tenantId == $tenantId && data.parent().child('access/status').val() == 'active' && data.parent().child('access/expiresAt').val() > now && (auth.token.transport.role == 'transport_admin' || (auth.token.transport.branchId == data.parent().child('access/branchId').val() && ((auth.token.transport.role == 'driver' && auth.uid == data.parent().child('access/driverId').val()) || (auth.token.transport.role == 'parent' && data.parent().child('access/guardians').child(auth.uid).val() == true))))) && (auth.token.transport.role != 'driver' || root.child('driverAccess').child(auth.uid).child('active').val() != false)) && (auth.token.transport.role != 'parent' || root.child('guardianAccess').child(auth.uid).child('active').val() != false)",
+            ".write": "((auth != null && auth.token.transport.role == 'driver' && auth.token.transport.tenantId == $tenantId && auth.token.transport.branchId == data.parent().child('access/branchId').val() && auth.uid == data.parent().child('access/driverId').val() && data.parent().child('access/status').val() == 'active' && data.parent().child('access/expiresAt').val() > now && newData.exists()) && (auth.token.transport.role != 'driver' || root.child('driverAccess').child(auth.uid).child('active').val() != false)) && (auth.token.transport.role != 'parent' || root.child('guardianAccess').child(auth.uid).child('active').val() != false)",
+            ".validate": "newData.hasChildren(['tenantId','branchId','tripId','lat','lng','speed','heading','ts','status','seq','capturedAt','pointId','accuracy']) && newData.child('tenantId').val() == $tenantId && newData.child('branchId').val() == auth.token.transport.branchId && newData.child('tripId').val() == $tripId && (!data.child('seq').exists() || newData.hasChildren(['seq','capturedAt','pointId','accuracy'])) && (!newData.child('seq').exists() || newData.parent().child('points').child(newData.child('pointId').val()).child('seq').val() == newData.child('seq').val()) && (!newData.child('seq').exists() || newData.child('lat').val() == newData.parent().child('points').child(newData.child('pointId').val()).child('lat').val()) && (!newData.child('seq').exists() || newData.child('lng').val() == newData.parent().child('points').child(newData.child('pointId').val()).child('lng').val()) && (!newData.child('seq').exists() || newData.child('speed').val() == newData.parent().child('points').child(newData.child('pointId').val()).child('speed').val()) && (!newData.child('seq').exists() || newData.child('heading').val() == newData.parent().child('points').child(newData.child('pointId').val()).child('heading').val()) && (!newData.child('seq').exists() || newData.child('capturedAt').val() == newData.parent().child('points').child(newData.child('pointId').val()).child('capturedAt').val())",
+            "tenantId": {
+              ".validate": "newData.isString()"
+            },
+            "branchId": {
+              ".validate": "newData.isString()"
+            },
+            "tripId": {
+              ".validate": "newData.isString()"
+            },
+            "lat": {
+              ".validate": "newData.isNumber() && newData.val() >= -90 && newData.val() <= 90"
+            },
+            "lng": {
+              ".validate": "newData.isNumber() && newData.val() >= -180 && newData.val() <= 180"
+            },
+            "speed": {
+              ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 100"
+            },
+            "heading": {
+              ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() < 360"
+            },
+            "ts": {
+              ".validate": "newData.isNumber() && newData.val() >= now - 60000 && newData.val() <= now + 5000 && (!data.exists() || newData.val() >= data.val())"
+            },
+            "status": {
+              ".validate": "newData.val() == 'en_route' || newData.val() == 'traffic' || newData.val() == 'stopped'"
+            },
+            "$other": {
+              ".validate": false
+            },
+            "estimatedDelayMinutes": {
+              ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 480"
+            },
+            "capturedAt": {
+              ".validate": "newData.isNumber() && newData.val() <= now + 5000 && newData.val() >= now - 28800000 && (!data.exists() || newData.val() >= data.val())"
+            },
+            "seq": {
+              ".validate": "newData.isNumber() && newData.val() > 0 && newData.val() % 1 == 0 && (!data.exists() || newData.val() > data.val() || (newData.val() == data.val() && newData.parent().child('pointId').val() == data.parent().child('pointId').val()))"
+            },
+            "pointId": {
+              ".validate": "newData.isString()"
+            },
+            "accuracy": {
+              ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 100"
+            }
+          },
+          "points": {
+            ".indexOn": [
+              "seq",
+              "capturedAt"
+            ],
+            ".read": "((auth != null && auth.token.transport.tenantId == $tenantId && data.parent().child('access/status').val() == 'active' && data.parent().child('access/expiresAt').val() > now && (auth.token.transport.role == 'transport_admin' || (auth.token.transport.branchId == data.parent().child('access/branchId').val() && ((auth.token.transport.role == 'driver' && auth.uid == data.parent().child('access/driverId').val()))))) && (auth.token.transport.role != 'driver' || root.child('driverAccess').child(auth.uid).child('active').val() != false)) && (auth.token.transport.role != 'parent' || root.child('guardianAccess').child(auth.uid).child('active').val() != false)",
+            "$pointId": {
+              ".write": "((auth != null && auth.token.transport.role == 'driver' && auth.token.transport.tenantId == $tenantId && auth.token.transport.branchId == data.parent().parent().child('access/branchId').val() && auth.uid == data.parent().parent().child('access/driverId').val() && data.parent().parent().child('access/status').val() == 'active' && data.parent().parent().child('access/expiresAt').val() > now && newData.exists()) && (auth.token.transport.role != 'driver' || root.child('driverAccess').child(auth.uid).child('active').val() != false)) && (auth.token.transport.role != 'parent' || root.child('guardianAccess').child(auth.uid).child('active').val() != false)",
+              ".validate": "newData.hasChildren(['tenantId','branchId','tripId','lat','lng','speed','heading','ts','status']) && newData.child('tenantId').val() == $tenantId && newData.child('branchId').val() == auth.token.transport.branchId && newData.child('tripId').val() == $tripId && (!data.child('seq').exists() || newData.hasChildren(['seq','capturedAt','pointId','accuracy'])) && newData.hasChildren(['seq','capturedAt','pointId','accuracy']) && newData.child('pointId').val() == $pointId && newData.parent().parent().child('position/seq').val() == newData.child('seq').val() && (!data.exists() || (newData.child('lat').val() == data.child('lat').val() && newData.child('lng').val() == data.child('lng').val() && newData.child('speed').val() == data.child('speed').val() && newData.child('heading').val() == data.child('heading').val() && newData.child('capturedAt').val() == data.child('capturedAt').val() && newData.child('seq').val() == data.child('seq').val()))",
+              "tenantId": {
+                ".validate": "newData.isString()"
+              },
+              "branchId": {
+                ".validate": "newData.isString()"
+              },
+              "tripId": {
+                ".validate": "newData.isString()"
+              },
+              "lat": {
+                ".validate": "newData.isNumber() && newData.val() >= -90 && newData.val() <= 90"
+              },
+              "lng": {
+                ".validate": "newData.isNumber() && newData.val() >= -180 && newData.val() <= 180"
+              },
+              "speed": {
+                ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 100"
+              },
+              "heading": {
+                ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() < 360"
+              },
+              "ts": {
+                ".validate": "newData.isNumber() && newData.val() >= now - 60000 && newData.val() <= now + 5000 && (!data.exists() || newData.val() >= data.val())"
+              },
+              "status": {
+                ".validate": "newData.val() == 'en_route' || newData.val() == 'traffic' || newData.val() == 'stopped'"
+              },
+              "$other": {
+                ".validate": false
+              },
+              "estimatedDelayMinutes": {
+                ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 480"
+              },
+              "capturedAt": {
+                ".validate": "newData.isNumber() && newData.val() <= now + 5000 && newData.val() >= now - 28800000 && (!data.exists() || newData.val() >= data.val())"
+              },
+              "seq": {
+                ".validate": "newData.isNumber() && newData.val() > 0 && newData.val() % 1 == 0 && (!data.exists() || newData.val() >= data.val())"
+              },
+              "pointId": {
+                ".validate": "newData.isString()"
+              },
+              "accuracy": {
+                ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 100"
+              }
+            }
+          },
+          "eta": {
+            ".read": "((auth != null && auth.token.transport.tenantId == $tenantId && data.parent().child('access/status').val() == 'active' && data.parent().child('access/expiresAt').val() > now && (auth.token.transport.role == 'transport_admin' || (auth.token.transport.branchId == data.parent().child('access/branchId').val() && ((auth.token.transport.role == 'driver' && auth.uid == data.parent().child('access/driverId').val()) || (auth.token.transport.role == 'parent' && data.parent().child('access/guardians').child(auth.uid).val() == true))))) && (auth.token.transport.role != 'driver' || root.child('driverAccess').child(auth.uid).child('active').val() != false)) && (auth.token.transport.role != 'parent' || root.child('guardianAccess').child(auth.uid).child('active').val() != false)",
+            ".write": false
+          }
+        }
+      }
+    }
+  }
+}

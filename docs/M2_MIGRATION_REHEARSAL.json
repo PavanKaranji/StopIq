@@ -1,0 +1,96 @@
+{
+  "dry": {
+    "mode": "dry-run",
+    "runId": "61cff2e1a5bf44979dbdfac4",
+    "counts": {
+      "buses": {
+        "source": 3,
+        "create": 3,
+        "unchanged": 0,
+        "conflict": 0
+      },
+      "config": {
+        "source": 2,
+        "create": 2,
+        "unchanged": 0,
+        "conflict": 0
+      },
+      "routes": {
+        "source": 3,
+        "create": 3,
+        "unchanged": 0,
+        "conflict": 0
+      },
+      "students": {
+        "source": 40,
+        "create": 40,
+        "unchanged": 0,
+        "conflict": 0
+      }
+    }
+  },
+  "applied": {
+    "mode": "apply",
+    "runId": "61cff2e1a5bf44979dbdfac4",
+    "counts": {
+      "buses": {
+        "source": 3,
+        "create": 3,
+        "unchanged": 0,
+        "conflict": 0
+      },
+      "config": {
+        "source": 2,
+        "create": 2,
+        "unchanged": 0,
+        "conflict": 0
+      },
+      "routes": {
+        "source": 3,
+        "create": 3,
+        "unchanged": 0,
+        "conflict": 0
+      },
+      "students": {
+        "source": 40,
+        "create": 40,
+        "unchanged": 0,
+        "conflict": 0
+      }
+    }
+  },
+  "replay": {
+    "mode": "apply",
+    "runId": "61cff2e1a5bf44979dbdfac4",
+    "counts": {
+      "buses": {
+        "source": 3,
+        "create": 0,
+        "unchanged": 3,
+        "conflict": 0
+      },
+      "config": {
+        "source": 2,
+        "create": 0,
+        "unchanged": 2,
+        "conflict": 0
+      },
+      "routes": {
+        "source": 3,
+        "create": 0,
+        "unchanged": 3,
+        "conflict": 0
+      },
+      "students": {
+        "source": 40,
+        "create": 0,
+        "unchanged": 40,
+        "conflict": 0
+      }
+    }
+  },
+  "rolledBack": {
+    "deleted": 47,
+    "changed": 1
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "result": "failed",
+  "fixture": "20 buses, 600 students, synthetic emulator only",
+  "phase": "concurrent notification delivery audit",
+  "error": "Firestore DEADLINE_EXCEEDED after 1000 seconds",
+  "rootCause": "audit transaction held read locks over all recipient delivery documents while concurrent workers updated those documents",
+  "fix": "read delivery snapshot outside transaction, protect event total with monotonically newer Firestore readTime; terminal delivery retry repairs audit without resending",
+  "realPushes": 0
+}

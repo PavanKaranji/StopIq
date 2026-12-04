@@ -1,0 +1,2187 @@
+{
+  "packages": [
+    {
+      "package": "_fe_analyzer_shared",
+      "kind": "transitive",
+      "isDiscontinued": false,
+      "isCurrentRetracted": false,
+      "isCurrentAffectedByAdvisory": false,
+      "current": {
+        "version": "93.0.0"
+      },
+      "upgradable": {
+        "version": "93.0.0"
+      },
+      "resolvable": {
+        "version": "93.0.0"
+      },
+      "latest": {
+        "version": "111.0.0"
+      }
+    },
+    {
+      "package": "_flutterfire_internals",
+      "kind": "transitive",
+      "isDiscontinued": false,
+      "isCurrentRetracted": false,
+      "isCurrentAffectedByAdvisory": false,
+      "current": {
+        "version": "1.3.56"
+      },
+      "upgradable": {
+        "version": "1.3.56"
+      },
+      "resolvable": {
+        "version": "1.3.56"
+      },
+      "latest": {
+        "version": "1.4.0"
+      }
+    },
+    {
+      "package": "analyzer",
+      "kind": "transitive",
+      "isDiscontinued": false,
+      "isCurrentRetracted": false,
+      "isCurrentAffectedByAdvisory": false,
+      "current": {
+        "version": "10.0.1"
+      },
+      "upgradable": {
+        "version": "10.0.1"
+      },
+      "resolvable": {
+        "version": "10.0.1"
+      },
+      "latest": {
+        "version": "14.7.0"
+      }
+    },
+    {
+      "package": "battery_plus",
+      "kind": "transitive",
+      "isDiscontinued": false,
+      "isCurrentRetracted": false,
+      "isCurrentAffectedByAdvisory": false,
+      "current": {
+        "version": "6.2.3"
+      },
+      "upgradable": {
+        "version": "6.2.3"
+      },
+      "resolvable": {
+        "version": "6.2.3"
+      },
+      "latest": {
+        "version": "7.1.2"
+      }
+    },
+    {
+      "package": "build",
+      "kind": "transitive",
+      "isDiscontinued": false,
+      "isCurrentRetracted": false,
+      "isCurrentAffectedByAdvisory": false,
+      "current": {
+        "version": "4.0.7"
+      },
+      "upgradable": {
+        "version": "4.0.7"
+      },
+      "resolvable": {
+        "version": "4.0.7"
+      },
+      "latest": {
+        "version": "5.0.0"
+      }
+    },
+    {
+      "package": "build_config",
+      "kind": "transitive",
+      "isDiscontinued": false,
+      "isCurrentRetracted": false,
+      "isCurrentAffectedByAdvisory": false,
+      "current": {
+        "version": "1.3.1"
+      },
+      "upgradable": {
+        "version": "1.3.3"
+      },
+      "resolvable": {
+        "version": "1.3.3"
+      },
+      "latest": {
+        "version": "1.4.0"
+      }
+    },
+    {
+      "package": "build_daemon",
+      "kind": "transitive",
+      "isDiscontinued": false,
+      "isCurrentRetracted": false,
+      "isCurrentAffectedByAdvisory": false,
+      "current": {
+        "version": "4.1.2"
+      },
+      "upgradable": {
+        "version": "4.1.2"
+      },
+      "resolvable": {
+        "version": "4.1.2"
+      },
+      "latest": {
+        "version": "4.1.7"
+      }
+    },
+    {
+      "package": "build_runner",
+      "kind": "dev",
+      "isDiscontinued": false,
+      "isCurrentRetracted": false,
+      "isCurrentAffectedByAdvisory": false,
+      "current": {
+        "version": "2.15.1"
+      },
+      "upgradable": {
+        "version": "2.15.1"
+      },
+      "resolvable": {
+        "version": "2.15.1"
+      },
+      "latest": {
+        "version": "2.17.1"
+      }
+    },
+    {
+      "package": "built_collection",
+      "kind": "transitive",
+      "isDiscontinued": false,
+      "isCurrentRetracted": false,
+      "isCurrentAffectedByAdvisory": false,
+      "current": {
+        "version": "5.1.1"
+      },
+      "upgradable": {
+        "version": "5.1.1"
+      },
+      "resolvable": {
+        "version": "5.1.1"
+      },
+      "latest": {
+        "version": "6.0.0"
+      }
+    },
+    {
+      "package": "built_value",
+      "kind": "transitive",
+      "isDiscontinued": false,
+      "isCurrentRetracted": false,
+      "isCurrentAffectedByAdvisory": false,
+      "current": {
+        "version": "8.12.6"
+      },
+      "upgradable": {
+        "version": "8.13.1"
+      },
+      "resolvable": {
+        "version": "8.13.1"
+      },
+      "latest": {
+        "version": "8.13.1"
+      }
+    },
+    {
+      "package": "characters",
+      "kind": "transitive",
+      "isDiscontinued": false,
+      "isCurrentRetracted": false,
+      "isCurrentAffectedByAdvisory": false,
+      "current": {
+        "version": "1.4.0"
+      },
+      "upgradable": {
+        "version": "1.4.0"
+      },
+      "resolvable": {
+        "version": "1.4.0"
+      },
+      "latest": {
+        "version": "1.4.1"
+      }
+    },
+    {
+      "package": "clock",
+      "kind": "transitive",
+      "isDiscontinued": false,
+      "isCurrentRetracted": false,
+      "isCurrentAffectedByAdvisory": false,
+      "current": {
+        "version": "1.1.2"
+      },
+      "upgradable": {
+        "version": "1.1.2"
+      },
+      "resolvable": {
+        "version": "1.1.2"
+      },
+      "latest": {
+        "version": "1.1.3"
+      }
+    },
+    {
+      "package": "cloud_firestore",
+      "kind": "direct",
+      "isDiscontinued": false,
+      "isCurrentRetracted": false,
+      "isCurrentAffectedByAdvisory": false,
+      "current": {
+        "version": "5.6.9"
+      },
+      "upgradable": {
+        "version": "5.6.9"
+      },
+      "resolvable": {
+        "version": "5.6.9"
+      },
+      "latest": {
+        "version": "7.2.0"
+      }
+    },
+    {
+      "package": "cloud_firestore_platform_interface",
+      "kind": "transitive",
+      "isDiscontinued": false,
+      "isCurrentRetracted": false,
+      "isCurrentAffectedByAdvisory": false,
+      "current": {
+        "version": "6.6.9"
+      },
+      "upgradable": {
+        "version": "6.6.9"
+      },
+      "resolvable": {
+        "version": "6.6.9"
+      },
+      "latest": {
+        "version": "8.2.0"
+      }
+    },
+    {
+      "package": "cloud_firestore_web",
+      "kind": "transitive",
+      "isDiscontinued": false,
+      "isCurrentRetracted": false,
+      "isCurrentAffectedByAdvisory": false,
+      "current": {
+        "version": "4.4.9"
+      },
+      "upgradable": {
+        "version": "4.4.9"
+      },
+      "resolvable": {
+        "version": "4.4.9"
+      },
+      "latest": {
+        "version": "5.9.0"
+      }
+    },
+    {
+      "package": "cloud_functions",
+      "kind": "direct",
+      "isDiscontinued": false,
+      "isCurrentRetracted": false,
+      "isCurrentAffectedByAdvisory": false,
+      "current": {
+        "version": "5.5.2"
+      },
+      "upgradable": {
+        "version": "5.5.2"
+      },
+      "resolvable": {
+        "version": "5.5.2"
+      },
+      "latest": {
+        "version": "7.1.0"
+      }
+    },
+    {
+      "package": "cloud_functions_platform_interface",
+      "kind": "transitive",
+      "isDiscontinued": false,
+      "isCurrentRetracted": false,
+      "isCurrentAffectedByAdvisory": false,
+      "current": {
+        "version": "5.7.2"
+      },
+      "upgradable": {
+        "version": "5.7.2"
+      },
+      "resolvable": {
+        "version": "5.7.2"
+      },
+      "latest": {
+        "version": "6.2.0"
+      }
+    },
+    {
+      "package": "cloud_functions_web",
+      "kind": "transitive",
+      "isDiscontinued": false,
+      "isCurrentRetracted": false,
+      "isCurrentAffectedByAdvisory": false,
+      "current": {
+        "version": "4.11.2"
+      },
+      "upgradable": {
+        "version": "4.11.2"
+      },
+      "resolvable": {
+        "version": "4.11.2"
+      },
+      "latest": {
+        "version": "5.2.0"
+      }
+    },
+    {
+      "package": "code_assets",
+      "kind": "transitive",
+      "isDiscontinued": false,
+      "isCurrentRetracted": false,
+      "isCurrentAffectedByAdvisory": false,
+      "current": {
+        "version": "1.2.1"
+      },
+      "upgradable": {
+        "version": "1.2.1"
+      },
+      "resolvable": {
+        "version": "1.2.1"
+      },
+      "latest": {
+        "version": "2.2.0"
+      }
+    },
+    {
+      "package": "connectivity_plus",
+      "kind": "transitive",
+      "isDiscontinued": false,
+      "isCurrentRetracted": false,
+      "isCurrentAffectedByAdvisory": false,
+      "current": {
+        "version": "6.1.5"
+      },
+      "upgradable": {
+        "version": "6.1.5"
+      },
+      "resolvable": {
+        "version": "6.1.5"
+      },
+      "latest": {
+        "version": "7.3.2"
+      }
+    },
+    {
+      "package": "cross_file",
+      "kind": "transitive",
+      "isDiscontinued": false,
+      "isCurrentRetracted": false,
+      "isCurrentAffectedByAdvisory": false,
+      "current": {
+        "version": "0.3.5+5"
+      },
+      "upgradable": {
+        "version": "0.3.5+5"
+      },
+      "resolvable": {
+        "version": "0.3.5+5"
+      },
+      "latest": {
+        "version": "0.4.0"
+      }
+    },
+    {
+      "package": "crypto",
+      "kind": "transitive",
+      "isDiscontinued": false,
+      "isCurrentRetracted": false,
+      "isCurrentAffectedByAdvisory": false,
+      "current": {
+        "version": "3.0.7"
+      },
+      "upgradable": {
+        "version": "3.0.8"
+      },
+      "resolvable": {
+        "version": "3.0.8"
+      },
+      "latest": {
+        "version": "3.0.8"
+      }
+    },
+    {
+      "package": "cupertino_icons",
+      "kind": "direct",
+      "isDiscontinued": false,
+      "isCurrentRetracted": false,
+      "isCurrentAffectedByAdvisory": false,
+      "current": {
+        "version": "1.0.9"
+      },
+      "upgradable": {
+        "version": "1.0.9"
+      },
+      "resolvable": {
+        "version": "1.0.9"
+      },
+      "latest": {
+        "version": "2.0.0"
+      }
+    },
+    {
+      "package": "dart_style",
+      "kind": "transitive",
+      "isDiscontinued": false,
+      "isCurrentRetracted": false,
+      "isCurrentAffectedByAdvisory": false,
+      "current": {
+        "version": "3.1.7"
+      },
+      "upgradable": {
+        "version": "3.1.7"
+      },
+      "resolvable": {
+        "version": "3.1.7"
+      },
+      "latest": {
+        "version": "3.1.14"
+      }
+    },
+    {
+      "package": "dbus",
+      "kind": "transitive",
+      "isDiscontinued": false,
+      "isCurrentRetracted": false,
+      "isCurrentAffectedByAdvisory": false,
+      "current": {
+        "version": "0.7.14"
+      },
+      "upgradable": {
+        "version": "0.7.15"
+      },
+      "resolvable": {
+        "version": "0.7.15"
+      },
+      "latest": {
+        "version": "0.8.1"
+      }
+    },
+    {
+      "package": "file_picker",
+      "kind": "transitive",
+      "isDiscontinued": false,
+      "isCurrentRetracted": false,
+      "isCurrentAffectedByAdvisory": false,
+      "current": {
+        "version": "8.3.7"
+      },
+      "upgradable": {
+        "version": "8.3.7"
+      },
+      "resolvable": {
+        "version": "8.3.7"
+      },
+      "latest": {
+        "version": "13.4.1"
+      }
+    },
+    {
+      "package": "firebase_app_check",
+      "kind": "direct",
+      "isDiscontinued": false,
+      "isCurrentRetracted": false,
+      "isCurrentAffectedByAdvisory": false,
+      "current": {
+        "version": "0.3.2+7"
+      },
+      "upgradable": {
+        "version": "0.3.2+7"
+      },
+      "resolvable": {
+        "version": "0.3.2+7"
+      },
+      "latest": {
+        "version": "0.5.2"
+      }
+    },
+    {
+      "package": "firebase_app_check_platform_interface",
+      "kind": "transitive",
+      "isDiscontinued": false,
+      "isCurrentRetracted": false,
+      "isCurrentAffectedByAdvisory": false,
+      "current": {
+        "version": "0.1.1+7"
+      },
+      "upgradable": {
+        "version": "0.1.1+7"
+      },
+      "resolvable": {
+        "version": "0.1.1+7"
+      },
+      "latest": {
+        "version": "0.5.2+4"
+      }
+    },
+    {
+      "package": "firebase_app_check_web",
+      "kind": "transitive",
+      "isDiscontinued": false,
+      "isCurrentRetracted": false,
+      "isCurrentAffectedByAdvisory": false,
+      "current": {
+        "version": "0.2.0+11"
+      },
+      "upgradable": {
+        "version": "0.2.0+11"
+      },
+      "resolvable": {
+        "version": "0.2.0+11"
+      },
+      "latest": {
+        "version": "0.3.2+4"
+      }
+    },
+    {
+      "package": "firebase_auth",
+      "kind": "direct",
+      "isDiscontinued": false,
+      "isCurrentRetracted": false,
+      "isCurrentAffectedByAdvisory": false,
+      "current": {
+        "version": "5.6.0"
+      },
+      "upgradable": {
+        "version": "5.6.0"
+      },
+      "resolvable": {
+        "version": "5.6.0"
+      },
+      "latest": {
+        "version": "7.1.0"
+      }
+    },
+    {
+      "package": "firebase_auth_platform_interface",
+      "kind": "transitive",
+      "isDiscontinued": false,
+      "isCurrentRetracted": false,
+      "isCurrentAffectedByAdvisory": false,
+      "current": {
+        "version": "7.7.0"
+      },
+      "upgradable": {
+        "version": "7.7.0"
+      },
+      "resolvable": {
+        "version": "7.7.0"
+      },
+      "latest": {
+        "version": "9.2.0"
+      }
+    },
+    {
+      "package": "firebase_auth_web",
+      "kind": "transitive",
+      "isDiscontinued": false,
+      "isCurrentRetracted": false,
+      "isCurrentAffectedByAdvisory": false,
+      "current": {
+        "version": "5.15.0"
+      },
+      "upgradable": {
+        "version": "5.15.0"
+      },
+      "resolvable": {
+        "version": "5.15.0"
+      },
+      "latest": {
+        "version": "6.4.0"
+      }
+    },
+    {
+      "package": "firebase_core",
+      "kind": "direct",
+      "isDiscontinued": false,
+      "isCurrentRetracted": false,
+      "isCurrentAffectedByAdvisory": false,
+      "current": {
+        "version": "3.14.0"
+      },
+      "upgradable": {
+        "version": "3.14.0"
+      },
+      "resolvable": {
+        "version": "3.14.0"
+      },
+      "latest": {
+        "version": "5.2.0"
+      }
+    },
+    {
+      "package": "firebase_core_platform_interface",
+      "kind": "transitive",
+      "isDiscontinued": false,
+      "isCurrentRetracted": false,
+      "isCurrentAffectedByAdvisory": false,
+      "current": {
+        "version": "5.4.2"
+      },
+      "upgradable": {
+        "version": "5.4.2"
+      },
+      "resolvable": {
+        "version": "5.4.2"
+      },
+      "latest": {
+        "version": "8.2.0"
+      }
+    },
+    {
+      "package": "firebase_core_web",
+      "kind": "transitive",
+      "isDiscontinued": false,
+      "isCurrentRetracted": false,
+      "isCurrentAffectedByAdvisory": false,
+      "current": {
+        "version": "2.24.0"
+      },
+      "upgradable": {
+        "version": "2.24.0"
+      },
+      "resolvable": {
+        "version": "2.24.0"
+      },
+      "latest": {
+        "version": "4.2.0"
+      }
+    },
+    {
+      "package": "firebase_database",
+      "kind": "direct",
+      "isDiscontinued": false,
+      "isCurrentRetracted": false,
+      "isCurrentAffectedByAdvisory": false,
+      "current": {
+        "version": "11.3.7"
+      },
+      "upgradable": {
+        "version": "11.3.7"
+      },
+      "resolvable": {
+        "version": "11.3.7"
+      },
+      "latest": {
+        "version": "13.1.0"
+      }
+    },
+    {
+      "package": "firebase_database_platform_interface",
+      "kind": "transitive",
+      "isDiscontinued": false,
+      "isCurrentRetracted": false,
+      "isCurrentAffectedByAdvisory": false,
+      "current": {
+        "version": "0.2.6+7"
+      },
+      "upgradable": {
+        "version": "0.2.6+7"
+      },
+      "resolvable": {
+        "version": "0.2.6+7"
+      },
+      "latest": {
+        "version": "0.4.3+10"
+      }
+    },
+    {
+      "package": "firebase_database_web",
+      "kind": "transitive",
+      "isDiscontinued": false,
+      "isCurrentRetracted": false,
+      "isCurrentAffectedByAdvisory": false,
+      "current": {
+        "version": "0.2.6+13"
+      },
+      "upgradable": {
+        "version": "0.2.6+13"
+      },
+      "resolvable": {
+        "version": "0.2.6+13"
+      },
+      "latest": {
+        "version": "0.2.10+17"
+      }
+    },
+    {
+      "package": "firebase_messaging",
+      "kind": "transitive",
+      "isDiscontinued": false,
+      "isCurrentRetracted": false,
+      "isCurrentAffectedByAdvisory": false,
+      "current": {
+        "version": "15.2.7"
+      },
+      "upgradable": {
+        "version": "15.2.7"
+      },
+      "resolvable": {
+        "version": "15.2.7"
+      },
+      "latest": {
+        "version": "17.1.0"
+      }
+    },
+    {
+      "package": "firebase_messaging_platform_interface",
+      "kind": "transitive",
+      "isDiscontinued": false,
+      "isCurrentRetracted": false,
+      "isCurrentAffectedByAdvisory": false,
+      "current": {
+        "version": "4.6.7"
+      },
+      "upgradable": {
+        "version": "4.6.7"
+      },
+      "resolvable": {
+        "version": "4.6.7"
+      },
+      "latest": {
+        "version": "4.12.0"
+      }
+    },
+    {
+      "package": "firebase_messaging_web",
+      "kind": "transitive",
+      "isDiscontinued": false,
+      "isCurrentRetracted": false,
+      "isCurrentAffectedByAdvisory": false,
+      "current": {
+        "version": "3.10.7"
+      },
+      "upgradable": {
+        "version": "3.10.7"
+      },
+      "resolvable": {
+        "version": "3.10.7"
+      },
+      "latest": {
+        "version": "4.4.0"
+      }
+    },
+    {
+      "package": "firebase_storage",
+      "kind": "transitive",
+      "isDiscontinued": false,
+      "isCurrentRetracted": false,
+      "isCurrentAffectedByAdvisory": false,
+      "current": {
+        "version": "12.4.7"
+      },
+      "upgradable": {
+        "version": "12.4.7"
+      },
+      "resolvable": {
+        "version": "12.4.7"
+      },
+      "latest": {
+        "version": "14.1.0"
+      }
+    },
+    {
+      "package": "firebase_storage_platform_interface",
+      "kind": "transitive",
+      "isDiscontinued": false,
+      "isCurrentRetracted": false,
+      "isCurrentAffectedByAdvisory": false,
+      "current": {
+        "version": "5.2.7"
+      },
+      "upgradable": {
+        "version": "5.2.7"
+      },
+      "resolvable": {
+        "version": "5.2.7"
+      },
+      "latest": {
+        "version": "6.1.0"
+      }
+    },
+    {
+      "package": "firebase_storage_web",
+      "kind": "transitive",
+      "isDiscontinued": false,
+      "isCurrentRetracted": false,
+      "isCurrentAffectedByAdvisory": false,
+      "current": {
+        "version": "3.10.14"
+      },
+      "upgradable": {
+        "version": "3.10.14"
+      },
+      "resolvable": {
+        "version": "3.10.14"
+      },
+      "latest": {
+        "version": "3.12.0"
+      }
+    },
+    {
+      "package": "flutter_local_notifications",
+      "kind": "transitive",
+      "isDiscontinued": false,
+      "isCurrentRetracted": false,
+      "isCurrentAffectedByAdvisory": false,
+      "current": {
+        "version": "19.5.0"
+      },
+      "upgradable": {
+        "version": "19.5.0"
+      },
+      "resolvable": {
+        "version": "19.5.0"
+      },
+      "latest": {
+        "version": "23.0.4"
+      }
+    },
+    {
+      "package": "flutter_local_notifications_linux",
+      "kind": "transitive",
+      "isDiscontinued": false,
+      "isCurrentRetracted": false,
+      "isCurrentAffectedByAdvisory": false,
+      "current": {
+        "version": "6.0.0"
+      },
+      "upgradable": {
+        "version": "6.0.0"
+      },
+      "resolvable": {
+        "version": "6.0.0"
+      },
+      "latest": {
+        "version": "9.0.0"
+      }
+    },
+    {
+      "package": "flutter_local_notifications_platform_interface",
+      "kind": "transitive",
+      "isDiscontinued": false,
+      "isCurrentRetracted": false,
+      "isCurrentAffectedByAdvisory": false,
+      "current": {
+        "version": "9.1.0"
+      },
+      "upgradable": {
+        "version": "9.1.0"
+      },
+      "resolvable": {
+        "version": "9.1.0"
+      },
+      "latest": {
+        "version": "13.0.0"
+      }
+    },
+    {
+      "package": "flutter_local_notifications_windows",
+      "kind": "transitive",
+      "isDiscontinued": false,
+      "isCurrentRetracted": false,
+      "isCurrentAffectedByAdvisory": false,
+      "current": {
+        "version": "1.0.3"
+      },
+      "upgradable": {
+        "version": "1.0.3"
+      },
+      "resolvable": {
+        "version": "1.0.3"
+      },
+      "latest": {
+        "version": "4.0.1"
+      }
+    },
+    {
+      "package": "flutter_riverpod",
+      "kind": "direct",
+      "isDiscontinued": false,
+      "isCurrentRetracted": false,
+      "isCurrentAffectedByAdvisory": false,
+      "current": {
+        "version": "2.6.1"
+      },
+      "upgradable": {
+        "version": "2.6.1"
+      },
+      "resolvable": {
+        "version": "2.6.1"
+      },
+      "latest": {
+        "version": "3.5.0"
+      }
+    },
+    {
+      "package": "freezed",
+      "kind": "dev",
+      "isDiscontinued": false,
+      "isCurrentRetracted": false,
+      "isCurrentAffectedByAdvisory": false,
+      "current": {
+        "version": "3.2.5"
+      },
+      "upgradable": {
+        "version": "3.2.5"
+      },
+      "resolvable": {
+        "version": "3.2.5"
+      },
+      "latest": {
+        "version": "4.0.3"
+      }
+    },
+    {
+      "package": "geolocator",
+      "kind": "direct",
+      "isDiscontinued": false,
+      "isCurrentRetracted": false,
+      "isCurrentAffectedByAdvisory": false,
+      "current": {
+        "version": "14.0.2"
+      },
+      "upgradable": {
+        "version": "14.0.2"
+      },
+      "resolvable": {
+        "version": "14.0.2"
+      },
+      "latest": {
+        "version": "14.1.2"
+      }
+    },
+    {
+      "package": "geolocator_android",
+      "kind": "transitive",
+      "isDiscontinued": false,
+      "isCurrentRetracted": false,
+      "isCurrentAffectedByAdvisory": false,
+      "current": {
+        "version": "5.0.3"
+      },
+      "upgradable": {
+        "version": "5.2.1"
+      },
+      "resolvable": {
+        "version": "5.2.1"
+      },
+      "latest": {
+        "version": "5.2.1"
+      }
+    },
+    {
+      "package": "geolocator_apple",
+      "kind": "transitive",
+      "isDiscontinued": false,
+      "isCurrentRetracted": false,
+      "isCurrentAffectedByAdvisory": false,
+      "current": {
+        "version": "2.3.14"
+      },
+      "upgradable": {
+        "version": "2.4.4"
+      },
+      "resolvable": {
+        "version": "2.4.4"
+      },
+      "latest": {
+        "version": "2.4.4"
+      }
+    },
+    {
+      "package": "geolocator_linux",
+      "kind": "transitive",
+      "isDiscontinued": false,
+      "isCurrentRetracted": false,
+      "isCurrentAffectedByAdvisory": false,
+      "current": {
+        "version": "0.2.3"
+      },
+      "upgradable": {
+        "version": "0.2.3"
+      },
+      "resolvable": {
+        "version": "0.2.3"
+      },
+      "latest": {
+        "version": "0.2.6"
+      }
+    },
+    {
+      "package": "geolocator_platform_interface",
+      "kind": "transitive",
+      "isDiscontinued": false,
+      "isCurrentRetracted": false,
+      "isCurrentAffectedByAdvisory": false,
+      "current": {
+        "version": "4.2.8"
+      },
+      "upgradable": {
+        "version": "4.4.1"
+      },
+      "resolvable": {
+        "version": "4.4.1"
+      },
+      "latest": {
+        "version": "4.4.1"
+      }
+    },
+    {
+      "package": "glob",
+      "kind": "transitive",
+      "isDiscontinued": false,
+      "isCurrentRetracted": false,
+      "isCurrentAffectedByAdvisory": false,
+      "current": {
+        "version": "2.1.3"
+      },
+      "upgradable": {
+        "version": "2.2.0"
+      },
+      "resolvable": {
+        "version": "2.2.0"
+      },
+      "latest": {
+        "version": "2.2.0"
+      }
+    },
+    {
+      "package": "go_router",
+      "kind": "direct",
+      "isDiscontinued": false,
+      "isCurrentRetracted": false,
+      "isCurrentAffectedByAdvisory": false,
+      "current": {
+        "version": "17.3.0"
+      },
+      "upgradable": {
+        "version": "17.5.0"
+      },
+      "resolvable": {
+        "version": "17.5.0"
+      },
+      "latest": {
+        "version": "18.1.5"
+      }
+    },
+    {
+      "package": "google_fonts",
+      "kind": "direct",
+      "isDiscontinued": false,
+      "isCurrentRetracted": false,
+      "isCurrentAffectedByAdvisory": false,
+      "current": {
+        "version": "8.2.0"
+      },
+      "upgradable": {
+        "version": "8.2.1"
+      },
+      "resolvable": {
+        "version": "8.2.1"
+      },
+      "latest": {
+        "version": "9.0.0"
+      }
+    },
+    {
+      "package": "google_maps_flutter",
+      "kind": "transitive",
+      "isDiscontinued": false,
+      "isCurrentRetracted": false,
+      "isCurrentAffectedByAdvisory": false,
+      "current": {
+        "version": "2.18.1"
+      },
+      "upgradable": {
+        "version": "2.18.1"
+      },
+      "resolvable": {
+        "version": "2.18.1"
+      },
+      "latest": {
+        "version": "2.20.0"
+      }
+    },
+    {
+      "package": "google_maps_flutter_android",
+      "kind": "transitive",
+      "isDiscontinued": false,
+      "isCurrentRetracted": false,
+      "isCurrentAffectedByAdvisory": false,
+      "current": {
+        "version": "2.19.10"
+      },
+      "upgradable": {
+        "version": "2.19.10"
+      },
+      "resolvable": {
+        "version": "2.19.10"
+      },
+      "latest": {
+        "version": "2.21.0"
+      }
+    },
+    {
+      "package": "google_maps_flutter_ios",
+      "kind": "transitive",
+      "isDiscontinued": true,
+      "isCurrentRetracted": false,
+      "isCurrentAffectedByAdvisory": false,
+      "current": {
+        "version": "2.18.6"
+      },
+      "upgradable": {
+        "version": "2.18.6"
+      },
+      "resolvable": {
+        "version": "2.18.6"
+      },
+      "latest": {
+        "version": "2.18.7"
+      }
+    },
+    {
+      "package": "google_maps_flutter_platform_interface",
+      "kind": "transitive",
+      "isDiscontinued": false,
+      "isCurrentRetracted": false,
+      "isCurrentAffectedByAdvisory": false,
+      "current": {
+        "version": "2.17.0"
+      },
+      "upgradable": {
+        "version": "2.17.0"
+      },
+      "resolvable": {
+        "version": "2.17.0"
+      },
+      "latest": {
+        "version": "2.18.0"
+      }
+    },
+    {
+      "package": "google_maps_flutter_web",
+      "kind": "transitive",
+      "isDiscontinued": false,
+      "isCurrentRetracted": false,
+      "isCurrentAffectedByAdvisory": false,
+      "current": {
+        "version": "0.6.3+1"
+      },
+      "upgradable": {
+        "version": "0.6.3+1"
+      },
+      "resolvable": {
+        "version": "0.6.3+1"
+      },
+      "latest": {
+        "version": "0.6.5"
+      }
+    },
+    {
+      "package": "gsettings",
+      "kind": "transitive",
+      "isDiscontinued": false,
+      "isCurrentRetracted": false,
+      "isCurrentAffectedByAdvisory": false,
+      "current": {
+        "version": "0.2.8"
+      },
+      "upgradable": {
+        "version": "0.2.8"
+      },
+      "resolvable": {
+        "version": "0.2.8"
+      },
+      "latest": {
+        "version": "0.2.9"
+      }
+    },
+    {
+      "package": "hooks",
+      "kind": "transitive",
+      "isDiscontinued": false,
+      "isCurrentRetracted": false,
+      "isCurrentAffectedByAdvisory": false,
+      "current": {
+        "version": "2.0.2"
+      },
+      "upgradable": {
+        "version": "2.0.2"
+      },
+      "resolvable": {
+        "version": "2.0.2"
+      },
+      "latest": {
+        "version": "2.2.0"
+      }
+    },
+    {
+      "package": "http_multi_server",
+      "kind": "transitive",
+      "isDiscontinued": false,
+      "isCurrentRetracted": false,
+      "isCurrentAffectedByAdvisory": false,
+      "current": {
+        "version": "3.2.2"
+      },
+      "upgradable": {
+        "version": "3.2.3"
+      },
+      "resolvable": {
+        "version": "3.2.3"
+      },
+      "latest": {
+        "version": "3.2.3"
+      }
+    },
+    {
+      "package": "io",
+      "kind": "transitive",
+      "isDiscontinued": false,
+      "isCurrentRetracted": false,
+      "isCurrentAffectedByAdvisory": false,
+      "current": {
+        "version": "1.0.5"
+      },
+      "upgradable": {
+        "version": "1.1.0"
+      },
+      "resolvable": {
+        "version": "1.1.0"
+      },
+      "latest": {
+        "version": "1.1.0"
+      }
+    },
+    {
+      "package": "jni",
+      "kind": "transitive",
+      "isDiscontinued": false,
+      "isCurrentRetracted": false,
+      "isCurrentAffectedByAdvisory": false,
+      "current": {
+        "version": "1.0.0"
+      },
+      "upgradable": {
+        "version": "1.2.1"
+      },
+      "resolvable": {
+        "version": "1.2.1"
+      },
+      "latest": {
+        "version": "1.2.1"
+      }
+    },
+    {
+      "package": "jni_flutter",
+      "kind": "transitive",
+      "isDiscontinued": false,
+      "isCurrentRetracted": false,
+      "isCurrentAffectedByAdvisory": false,
+      "current": {
+        "version": "1.0.1"
+      },
+      "upgradable": {
+        "version": "1.1.0"
+      },
+      "resolvable": {
+        "version": "1.1.0"
+      },
+      "latest": {
+        "version": "1.1.0"
+      }
+    },
+    {
+      "package": "jni_util",
+      "kind": "transitive",
+      "isDiscontinued": false,
+      "isCurrentRetracted": false,
+      "isCurrentAffectedByAdvisory": false,
+      "current": null,
+      "upgradable": {
+        "version": "1.0.0"
+      },
+      "resolvable": {
+        "version": "1.0.0"
+      },
+      "latest": {
+        "version": "1.0.0"
+      }
+    },
+    {
+      "package": "json_serializable",
+      "kind": "dev",
+      "isDiscontinued": false,
+      "isCurrentRetracted": false,
+      "isCurrentAffectedByAdvisory": false,
+      "current": {
+        "version": "6.14.0"
+      },
+      "upgradable": {
+        "version": "6.14.1"
+      },
+      "resolvable": {
+        "version": "6.14.1"
+      },
+      "latest": {
+        "version": "6.15.2"
+      }
+    },
+    {
+      "package": "matcher",
+      "kind": "transitive",
+      "isDiscontinued": false,
+      "isCurrentRetracted": false,
+      "isCurrentAffectedByAdvisory": false,
+      "current": {
+        "version": "0.12.17"
+      },
+      "upgradable": {
+        "version": "0.12.17"
+      },
+      "resolvable": {
+        "version": "0.12.17"
+      },
+      "latest": {
+        "version": "0.12.20"
+      }
+    },
+    {
+      "package": "material_color_utilities",
+      "kind": "transitive",
+      "isDiscontinued": false,
+      "isCurrentRetracted": false,
+      "isCurrentAffectedByAdvisory": false,
+      "current": {
+        "version": "0.11.1"
+      },
+      "upgradable": {
+        "version": "0.11.1"
+      },
+      "resolvable": {
+        "version": "0.11.1"
+      },
+      "latest": {
+        "version": "0.13.1"
+      }
+    },
+    {
+      "package": "meta",
+      "kind": "transitive",
+      "isDiscontinued": false,
+      "isCurrentRetracted": false,
+      "isCurrentAffectedByAdvisory": false,
+      "current": {
+        "version": "1.17.0"
+      },
+      "upgradable": {
+        "version": "1.17.0"
+      },
+      "resolvable": {
+        "version": "1.17.0"
+      },
+      "latest": {
+        "version": "1.19.0"
+      }
+    },
+    {
+      "package": "mime",
+      "kind": "transitive",
+      "isDiscontinued": false,
+      "isCurrentRetracted": false,
+      "isCurrentAffectedByAdvisory": false,
+      "current": {
+        "version": "2.0.0"
+      },
+      "upgradable": {
+        "version": "2.1.0"
+      },
+      "resolvable": {
+        "version": "2.1.0"
+      },
+      "latest": {
+        "version": "2.1.0"
+      }
+    },
+    {
+      "package": "nm",
+      "kind": "transitive",
+      "isDiscontinued": false,
+      "isCurrentRetracted": false,
+      "isCurrentAffectedByAdvisory": false,
+      "current": {
+        "version": "0.5.0"
+      },
+      "upgradable": {
+        "version": "0.5.0"
+      },
+      "resolvable": {
+        "version": "0.5.0"
+      },
+      "latest": {
+        "version": "0.6.0"
+      }
+    },
+    {
+      "package": "objective_c",
+      "kind": "transitive",
+      "isDiscontinued": false,
+      "isCurrentRetracted": false,
+      "isCurrentAffectedByAdvisory": false,
+      "current": {
+        "version": "9.4.1"
+      },
+      "upgradable": {
+        "version": "9.5.0"
+      },
+      "resolvable": {
+        "version": "9.5.0"
+      },
+      "latest": {
+        "version": "9.6.4"
+      }
+    },
+    {
+      "package": "package_config",
+      "kind": "transitive",
+      "isDiscontinued": false,
+      "isCurrentRetracted": false,
+      "isCurrentAffectedByAdvisory": false,
+      "current": {
+        "version": "2.2.0"
+      },
+      "upgradable": {
+        "version": "2.2.0"
+      },
+      "resolvable": {
+        "version": "2.2.0"
+      },
+      "latest": {
+        "version": "3.0.0"
+      }
+    },
+    {
+      "package": "package_info_plus",
+      "kind": "direct",
+      "isDiscontinued": false,
+      "isCurrentRetracted": false,
+      "isCurrentAffectedByAdvisory": false,
+      "current": {
+        "version": "8.3.1"
+      },
+      "upgradable": {
+        "version": "8.3.1"
+      },
+      "resolvable": {
+        "version": "8.3.1"
+      },
+      "latest": {
+        "version": "10.2.2"
+      }
+    },
+    {
+      "package": "package_info_plus_platform_interface",
+      "kind": "transitive",
+      "isDiscontinued": false,
+      "isCurrentRetracted": false,
+      "isCurrentAffectedByAdvisory": false,
+      "current": {
+        "version": "3.2.1"
+      },
+      "upgradable": {
+        "version": "3.2.1"
+      },
+      "resolvable": {
+        "version": "3.2.1"
+      },
+      "latest": {
+        "version": "4.1.0"
+      }
+    },
+    {
+      "package": "permission_handler",
+      "kind": "transitive",
+      "isDiscontinued": false,
+      "isCurrentRetracted": false,
+      "isCurrentAffectedByAdvisory": false,
+      "current": {
+        "version": "12.0.3"
+      },
+      "upgradable": {
+        "version": "12.0.3"
+      },
+      "resolvable": {
+        "version": "12.0.3"
+      },
+      "latest": {
+        "version": "13.0.2"
+      }
+    },
+    {
+      "package": "permission_handler_android",
+      "kind": "transitive",
+      "isDiscontinued": false,
+      "isCurrentRetracted": false,
+      "isCurrentAffectedByAdvisory": false,
+      "current": {
+        "version": "13.0.1"
+      },
+      "upgradable": {
+        "version": "13.0.1"
+      },
+      "resolvable": {
+        "version": "13.0.1"
+      },
+      "latest": {
+        "version": "14.1.1"
+      }
+    },
+    {
+      "package": "permission_handler_platform_interface",
+      "kind": "transitive",
+      "isDiscontinued": false,
+      "isCurrentRetracted": false,
+      "isCurrentAffectedByAdvisory": false,
+      "current": {
+        "version": "4.4.1"
+      },
+      "upgradable": {
+        "version": "4.4.1"
+      },
+      "resolvable": {
+        "version": "4.4.1"
+      },
+      "latest": {
+        "version": "4.5.0"
+      }
+    },
+    {
+      "package": "petitparser",
+      "kind": "transitive",
+      "isDiscontinued": false,
+      "isCurrentRetracted": false,
+      "isCurrentAffectedByAdvisory": false,
+      "current": {
+        "version": "7.0.2"
+      },
+      "upgradable": {
+        "version": "7.0.2"
+      },
+      "resolvable": {
+        "version": "7.0.2"
+      },
+      "latest": {
+        "version": "7.1.0"
+      }
+    },
+    {
+      "package": "platform",
+      "kind": "transitive",
+      "isDiscontinued": false,
+      "isCurrentRetracted": false,
+      "isCurrentAffectedByAdvisory": false,
+      "current": {
+        "version": "3.1.6"
+      },
+      "upgradable": {
+        "version": "3.1.6"
+      },
+      "resolvable": {
+        "version": "3.1.6"
+      },
+      "latest": {
+        "version": "3.2.0"
+      }
+    },
+    {
+      "package": "pool",
+      "kind": "transitive",
+      "isDiscontinued": false,
+      "isCurrentRetracted": false,
+      "isCurrentAffectedByAdvisory": false,
+      "current": {
+        "version": "1.5.2"
+      },
+      "upgradable": {
+        "version": "1.5.3"
+      },
+      "resolvable": {
+        "version": "1.5.3"
+      },
+      "latest": {
+        "version": "1.5.3"
+      }
+    },
+    {
+      "package": "pub_semver",
+      "kind": "transitive",
+      "isDiscontinued": false,
+      "isCurrentRetracted": false,
+      "isCurrentAffectedByAdvisory": false,
+      "current": {
+        "version": "2.2.0"
+      },
+      "upgradable": {
+        "version": "2.2.1"
+      },
+      "resolvable": {
+        "version": "2.2.1"
+      },
+      "latest": {
+        "version": "2.2.1"
+      }
+    },
+    {
+      "package": "pubspec_parse",
+      "kind": "transitive",
+      "isDiscontinued": false,
+      "isCurrentRetracted": false,
+      "isCurrentAffectedByAdvisory": false,
+      "current": {
+        "version": "1.5.0"
+      },
+      "upgradable": {
+        "version": "1.7.0"
+      },
+      "resolvable": {
+        "version": "1.7.0"
+      },
+      "latest": {
+        "version": "1.7.0"
+      }
+    },
+    {
+      "package": "record_use",
+      "kind": "transitive",
+      "isDiscontinued": false,
+      "isCurrentRetracted": false,
+      "isCurrentAffectedByAdvisory": false,
+      "current": {
+        "version": "0.6.0"
+      },
+      "upgradable": {
+        "version": "0.6.0"
+      },
+      "resolvable": {
+        "version": "0.6.0"
+      },
+      "latest": {
+        "version": "1.1.1"
+      }
+    },
+    {
+      "package": "riverpod",
+      "kind": "transitive",
+      "isDiscontinued": false,
+      "isCurrentRetracted": false,
+      "isCurrentAffectedByAdvisory": false,
+      "current": {
+        "version": "2.6.1"
+      },
+      "upgradable": {
+        "version": "2.6.1"
+      },
+      "resolvable": {
+        "version": "2.6.1"
+      },
+      "latest": {
+        "version": "3.5.0"
+      }
+    },
+    {
+      "package": "shared_preferences",
+      "kind": "direct",
+      "isDiscontinued": false,
+      "isCurrentRetracted": false,
+      "isCurrentAffectedByAdvisory": false,
+      "current": {
+        "version": "2.5.5"
+      },
+      "upgradable": {
+        "version": "2.5.5"
+      },
+      "resolvable": {
+        "version": "2.5.5"
+      },
+      "latest": {
+        "version": "2.5.6"
+      }
+    },
+    {
+      "package": "shared_preferences_android",
+      "kind": "transitive",
+      "isDiscontinued": false,
+      "isCurrentRetracted": false,
+      "isCurrentAffectedByAdvisory": false,
+      "current": {
+        "version": "2.4.23"
+      },
+      "upgradable": {
+        "version": "2.4.23"
+      },
+      "resolvable": {
+        "version": "2.4.23"
+      },
+      "latest": {
+        "version": "2.5.5"
+      }
+    },
+    {
+      "package": "shared_preferences_foundation",
+      "kind": "transitive",
+      "isDiscontinued": false,
+      "isCurrentRetracted": false,
+      "isCurrentAffectedByAdvisory": false,
+      "current": {
+        "version": "2.5.6"
+      },
+      "upgradable": {
+        "version": "2.5.7"
+      },
+      "resolvable": {
+        "version": "2.5.7"
+      },
+      "latest": {
+        "version": "2.6.2"
+      }
+    },
+    {
+      "package": "shelf",
+      "kind": "transitive",
+      "isDiscontinued": false,
+      "isCurrentRetracted": false,
+      "isCurrentAffectedByAdvisory": false,
+      "current": {
+        "version": "1.4.2"
+      },
+      "upgradable": {
+        "version": "1.4.3"
+      },
+      "resolvable": {
+        "version": "1.4.3"
+      },
+      "latest": {
+        "version": "1.4.3"
+      }
+    },
+    {
+      "package": "source_gen",
+      "kind": "transitive",
+      "isDiscontinued": false,
+      "isCurrentRetracted": false,
+      "isCurrentAffectedByAdvisory": false,
+      "current": {
+        "version": "4.2.3"
+      },
+      "upgradable": {
+        "version": "4.2.4"
+      },
+      "resolvable": {
+        "version": "4.2.4"
+      },
+      "latest": {
+        "version": "4.3.1"
+      }
+    },
+    {
+      "package": "source_helper",
+      "kind": "transitive",
+      "isDiscontinued": false,
+      "isCurrentRetracted": false,
+      "isCurrentAffectedByAdvisory": false,
+      "current": {
+        "version": "1.3.12"
+      },
+      "upgradable": {
+        "version": "1.3.13"
+      },
+      "resolvable": {
+        "version": "1.3.13"
+      },
+      "latest": {
+        "version": "1.4.0"
+      }
+    },
+    {
+      "package": "sqflite",
+      "kind": "transitive",
+      "isDiscontinued": false,
+      "isCurrentRetracted": false,
+      "isCurrentAffectedByAdvisory": false,
+      "current": {
+        "version": "2.4.2+1"
+      },
+      "upgradable": {
+        "version": "2.4.2+1"
+      },
+      "resolvable": {
+        "version": "2.4.2+1"
+      },
+      "latest": {
+        "version": "2.4.6"
+      }
+    },
+    {
+      "package": "sqflite_android",
+      "kind": "transitive",
+      "isDiscontinued": false,
+      "isCurrentRetracted": false,
+      "isCurrentAffectedByAdvisory": false,
+      "current": {
+        "version": "2.4.2+3"
+      },
+      "upgradable": {
+        "version": "2.4.2+3"
+      },
+      "resolvable": {
+        "version": "2.4.2+3"
+      },
+      "latest": {
+        "version": "2.4.6"
+      }
+    },
+    {
+      "package": "sqflite_common",
+      "kind": "transitive",
+      "isDiscontinued": false,
+      "isCurrentRetracted": false,
+      "isCurrentAffectedByAdvisory": false,
+      "current": {
+        "version": "2.5.8"
+      },
+      "upgradable": {
+        "version": "2.5.8"
+      },
+      "resolvable": {
+        "version": "2.5.8"
+      },
+      "latest": {
+        "version": "2.5.17"
+      }
+    },
+    {
+      "package": "sqflite_darwin",
+      "kind": "transitive",
+      "isDiscontinued": false,
+      "isCurrentRetracted": false,
+      "isCurrentAffectedByAdvisory": false,
+      "current": {
+        "version": "2.4.2"
+      },
+      "upgradable": {
+        "version": "2.4.2"
+      },
+      "resolvable": {
+        "version": "2.4.2"
+      },
+      "latest": {
+        "version": "2.4.6"
+      }
+    },
+    {
+      "package": "sqflite_platform_interface",
+      "kind": "transitive",
+      "isDiscontinued": false,
+      "isCurrentRetracted": false,
+      "isCurrentAffectedByAdvisory": false,
+      "current": {
+        "version": "2.4.0"
+      },
+      "upgradable": {
+        "version": "2.4.0"
+      },
+      "resolvable": {
+        "version": "2.4.0"
+      },
+      "latest": {
+        "version": "2.4.4"
+      }
+    },
+    {
+      "package": "stack_trace",
+      "kind": "transitive",
+      "isDiscontinued": false,
+      "isCurrentRetracted": false,
+      "isCurrentAffectedByAdvisory": false,
+      "current": {
+        "version": "1.12.1"
+      },
+      "upgradable": {
+        "version": "1.12.1"
+      },
+      "resolvable": {
+        "version": "1.12.1"
+      },
+      "latest": {
+        "version": "1.12.2"
+      }
+    },
+    {
+      "package": "stream_transform",
+      "kind": "transitive",
+      "isDiscontinued": false,
+      "isCurrentRetracted": false,
+      "isCurrentAffectedByAdvisory": false,
+      "current": {
+        "version": "2.1.1"
+      },
+      "upgradable": {
+        "version": "2.1.2"
+      },
+      "resolvable": {
+        "version": "2.1.2"
+      },
+      "latest": {
+        "version": "2.1.2"
+      }
+    },
+    {
+      "package": "synchronized",
+      "kind": "transitive",
+      "isDiscontinued": false,
+      "isCurrentRetracted": false,
+      "isCurrentAffectedByAdvisory": false,
+      "current": {
+        "version": "3.4.0"
+      },
+      "upgradable": {
+        "version": "3.4.0"
+      },
+      "resolvable": {
+        "version": "3.4.0"
+      },
+      "latest": {
+        "version": "3.6.1+1"
+      }
+    },
+    {
+      "package": "test_api",
+      "kind": "transitive",
+      "isDiscontinued": false,
+      "isCurrentRetracted": false,
+      "isCurrentAffectedByAdvisory": false,
+      "current": {
+        "version": "0.7.7"
+      },
+      "upgradable": {
+        "version": "0.7.7"
+      },
+      "resolvable": {
+        "version": "0.7.7"
+      },
+      "latest": {
+        "version": "0.7.15"
+      }
+    },
+    {
+      "package": "timezone",
+      "kind": "transitive",
+      "isDiscontinued": false,
+      "isCurrentRetracted": false,
+      "isCurrentAffectedByAdvisory": false,
+      "current": {
+        "version": "0.10.1"
+      },
+      "upgradable": {
+        "version": "0.10.1"
+      },
+      "resolvable": {
+        "version": "0.10.1"
+      },
+      "latest": {
+        "version": "0.11.2"
+      }
+    },
+    {
+      "package": "upower",
+      "kind": "transitive",
+      "isDiscontinued": false,
+      "isCurrentRetracted": false,
+      "isCurrentAffectedByAdvisory": false,
+      "current": {
+        "version": "0.7.0"
+      },
+      "upgradable": {
+        "version": "0.7.0"
+      },
+      "resolvable": {
+        "version": "0.7.0"
+      },
+      "latest": {
+        "version": "0.8.0"
+      }
+    },
+    {
+      "package": "url_launcher",
+      "kind": "transitive",
+      "isDiscontinued": false,
+      "isCurrentRetracted": false,
+      "isCurrentAffectedByAdvisory": false,
+      "current": {
+        "version": "6.3.2"
+      },
+      "upgradable": {
+        "version": "6.3.2"
+      },
+      "resolvable": {
+        "version": "6.3.2"
+      },
+      "latest": {
+        "version": "6.3.3"
+      }
+    },
+    {
+      "package": "url_launcher_android",
+      "kind": "transitive",
+      "isDiscontinued": false,
+      "isCurrentRetracted": false,
+      "isCurrentAffectedByAdvisory": false,
+      "current": {
+        "version": "6.3.30"
+      },
+      "upgradable": {
+        "version": "6.3.30"
+      },
+      "resolvable": {
+        "version": "6.3.30"
+      },
+      "latest": {
+        "version": "6.3.35"
+      }
+    },
+    {
+      "package": "vector_math",
+      "kind": "transitive",
+      "isDiscontinued": false,
+      "isCurrentRetracted": false,
+      "isCurrentAffectedByAdvisory": false,
+      "current": {
+        "version": "2.2.0"
+      },
+      "upgradable": {
+        "version": "2.2.0"
+      },
+      "resolvable": {
+        "version": "2.2.0"
+      },
+      "latest": {
+        "version": "2.4.4"
+      }
+    },
+    {
+      "package": "vm_service",
+      "kind": "transitive",
+      "isDiscontinued": false,
+      "isCurrentRetracted": false,
+      "isCurrentAffectedByAdvisory": false,
+      "current": {
+        "version": "15.2.0"
+      },
+      "upgradable": {
+        "version": "15.4.0"
+      },
+      "resolvable": {
+        "version": "15.4.0"
+      },
+      "latest": {
+        "version": "15.4.0"
+      }
+    },
+    {
+      "package": "web",
+      "kind": "transitive",
+      "isDiscontinued": false,
+      "isCurrentRetracted": false,
+      "isCurrentAffectedByAdvisory": false,
+      "current": {
+        "version": "1.1.1"
+      },
+      "upgradable": {
+        "version": "1.1.1"
+      },
+      "resolvable": {
+        "version": "1.1.1"
+      },
+      "latest": {
+        "version": "1.1.2"
+      }
+    },
+    {
+      "package": "win32",
+      "kind": "transitive",
+      "isDiscontinued": false,
+      "isCurrentRetracted": false,
+      "isCurrentAffectedByAdvisory": false,
+      "current": {
+        "version": "5.15.0"
+      },
+      "upgradable": {
+        "version": "5.15.0"
+      },
+      "resolvable": {
+        "version": "5.15.0"
+      },
+      "latest": {
+        "version": "6.4.0"
+      }
+    },
+    {
+      "package": "xml",
+      "kind": "transitive",
+      "isDiscontinued": false,
+      "isCurrentRetracted": false,
+      "isCurrentAffectedByAdvisory": false,
+      "current": {
+        "version": "6.6.1"
+      },
+      "upgradable": {
+        "version": "6.6.1"
+      },
+      "resolvable": {
+        "version": "6.6.1"
+      },
+      "latest": {
+        "version": "7.1.0"
+      }
+    },
+    {
+      "package": "yaml",
+      "kind": "transitive",
+      "isDiscontinued": false,
+      "isCurrentRetracted": false,
+      "isCurrentAffectedByAdvisory": false,
+      "current": {
+        "version": "3.1.3"
+      },
+      "upgradable": {
+        "version": "3.1.4"
+      },
+      "resolvable": {
+        "version": "3.1.4"
+      },
+      "latest": {
+        "version": "3.1.4"
+      }
+    }
+  ]
+}

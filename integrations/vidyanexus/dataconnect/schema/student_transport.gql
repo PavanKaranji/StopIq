@@ -1,0 +1,13 @@
+# Additive schema fragment. No ERP master table definitions or mutations.
+# Scalar references deliberately avoid assuming the host ERP's primary-key types.
+# Validate student/branch/academic-year references in the host assignment workflow.
+type StudentTransport @table(name: "student_transport", key: ["tenantId", "branchId", "studentId", "academicYearId"]) {
+  studentId: String!
+  tenantId: String!
+  branchId: String!
+  routeId: String!
+  pickupStopId: String!
+  dropStopId: String!
+  academicYearId: String!
+  status: String!
+}

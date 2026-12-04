@@ -1,0 +1,99 @@
+{
+  "asOf": "2026-12-02",
+  "assumptions": {
+    "buses": 20,
+    "students": 600,
+    "schoolDays": 22,
+    "tripsPerDay": 2,
+    "tripMinutes": 60,
+    "gpsSeconds": 5,
+    "etaSeconds": 10,
+    "remainingStopsAverage": 5,
+    "studentsPerBus": 30,
+    "guardianDevicesPerStudent": 1,
+    "eventsPerStudentTrip": 6,
+    "retentionDays": 90,
+    "pointBytes": 500,
+    "etaBytes": 1000,
+    "functionSeconds": 0.15,
+    "functionGiB": 0.5
+  },
+  "rates": {
+    "firestoreReadPer100k": 0.06,
+    "firestoreWritePer100k": 0.18,
+    "rtdbStoredGB": 5,
+    "rtdbDownloadedGB": 1,
+    "functionInvocationsPerMillion": 0.4,
+    "functionVcpuSecond": 0.000024,
+    "functionGiBSecond": 0.0000025,
+    "pubsubPerTiB": 40
+  },
+  "scenarios": [
+    {
+      "schools": 1,
+      "points": 633600,
+      "notifications": 158400,
+      "invocations": 1900800,
+      "estimatedFirestoreReads": 43401600,
+      "estimatedFirestoreWrites": 4435200,
+      "downloadedGB": 25.6608,
+      "storedGB": 1.296,
+      "usd": {
+        "firestoreReads": 26.04,
+        "firestoreWrites": 7.98,
+        "rtdbStorage": 6.48,
+        "rtdbDownload": 25.66,
+        "functions": 7.96,
+        "pubsub": 0.01
+      },
+      "subtotalUSD": 74.14,
+      "with30PercentContingencyUSD": 96.38
+    },
+    {
+      "schools": 5,
+      "points": 3168000,
+      "notifications": 792000,
+      "invocations": 9504000,
+      "estimatedFirestoreReads": 217008000,
+      "estimatedFirestoreWrites": 22176000,
+      "downloadedGB": 128.304,
+      "storedGB": 6.48,
+      "usd": {
+        "firestoreReads": 130.2,
+        "firestoreWrites": 39.92,
+        "rtdbStorage": 32.4,
+        "rtdbDownload": 128.3,
+        "functions": 39.8,
+        "pubsub": 0.06
+      },
+      "subtotalUSD": 370.68,
+      "with30PercentContingencyUSD": 481.89
+    },
+    {
+      "schools": 20,
+      "points": 12672000,
+      "notifications": 3168000,
+      "invocations": 38016000,
+      "estimatedFirestoreReads": 868032000,
+      "estimatedFirestoreWrites": 88704000,
+      "downloadedGB": 513.216,
+      "storedGB": 25.92,
+      "usd": {
+        "firestoreReads": 520.82,
+        "firestoreWrites": 159.67,
+        "rtdbStorage": 129.6,
+        "rtdbDownload": 513.22,
+        "functions": 159.19,
+        "pubsub": 0.24
+      },
+      "subtotalUSD": 1482.73,
+      "with30PercentContingencyUSD": 1927.55
+    }
+  ],
+  "limitations": [
+    "No free-tier discounts assumed; named transport DB may not receive the project free tier.",
+    "Planning rates must be replaced with region-specific SKUs before budget approval.",
+    "Excludes ERP SQL/Data Connect baseline, Maps, SMS/OTP, Storage documents/PDF, backups, logs, taxes and support.",
+    "Handler latency/read amplification and simultaneous guardian sessions must be measured in staging."
+  ]
+}

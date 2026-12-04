@@ -1,0 +1,23 @@
+query StopIQListStudentTransport($academicYearId: String!, $afterStudentId: String = "", $limit: Int = 100)
+  @auth(expr: "auth != null && auth.token.transport.role == 'transport_admin' && vars.limit > 0 && vars.limit <= 100") {
+  studentTransports(where: {
+    tenantId: {eq_expr: "auth.token.transport.tenantId"}
+    branchId: {eq_expr: "auth.token.transport.branchId"}
+    academicYearId: {eq: $academicYearId}
+    studentId: {gt: $afterStudentId}
+  }, orderBy: {studentId: ASC}, limit: $limit) {
+    studentId tenantId branchId routeId pickupStopId dropStopId academicYearId status
+  }
+}
+
+query StopIQGetStudentTransport($studentId: String!, $academicYearId: String!)
+  @auth(expr: "auth != null && auth.token.transport.role == 'transport_admin'") {
+  studentTransports(where: {
+    tenantId: {eq_expr: "auth.token.transport.tenantId"}
+    branchId: {eq_expr: "auth.token.transport.branchId"}
+    studentId: {eq: $studentId}
+    academicYearId: {eq: $academicYearId}
+  }, limit: 1) {
+    studentId tenantId branchId routeId pickupStopId dropStopId academicYearId status
+  }
+}

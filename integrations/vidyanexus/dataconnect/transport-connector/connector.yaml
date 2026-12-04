@@ -1,0 +1,3 @@
+connectorId: stopiq-transport
+# Merge this directory into the EXISTING VidyaNexus Data Connect service.
+# SDK generation is host-owned; no new Firebase project or SQL service is created.

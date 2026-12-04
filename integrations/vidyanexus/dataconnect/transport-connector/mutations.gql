@@ -1,0 +1,19 @@
+# M6: server-only. Use the validated ERP gateway and relationship checks; no direct client link writes.
+# Only the transport link can be written. Tenant/branch are token-derived.
+# Before exposing this to clients, add the host's student-in-branch and year
+# existence @check query, using the host's real table/key names (see README).
+mutation StopIQUpsertStudentTransport(
+  $studentId: String!, $routeId: String!, $pickupStopId: String!,
+  $dropStopId: String!, $academicYearId: String!, $status: String!
+) @auth(level: NO_ACCESS) {
+  studentTransport_upsert(data: {
+    tenantId_expr: "auth.token.transport.tenantId"
+    branchId_expr: "auth.token.transport.branchId"
+    studentId: $studentId
+    routeId: $routeId
+    pickupStopId: $pickupStopId
+    dropStopId: $dropStopId
+    academicYearId: $academicYearId
+    status: $status
+  })
+}

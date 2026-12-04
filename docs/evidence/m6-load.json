@@ -1,0 +1,62 @@
+{
+  "environment": "local Firebase emulators; handlers invoked in-process, not deployed Functions",
+  "buses": 20,
+  "students": 600,
+  "ticks": 12,
+  "configuredIntervalMs": 5000,
+  "peakSeconds": 55.149358417,
+  "atomicGpsWrites": 240,
+  "rtdbChildWrites": 480,
+  "observedChildWritesPerSecond": 8.703637064471055,
+  "targetAtomicWritesPerSecond": 4,
+  "events": 60,
+  "deliveries": 1800,
+  "backlog": {
+    "kind": "durable outbox; Pub/Sub metrics unavailable in this local rehearsal",
+    "peak": 1800,
+    "oldestAgeSecondsBeforeDrain": 0.941,
+    "remaining": 0
+  },
+  "handlers": {
+    "trip_detection": {
+      "invocations": 20,
+      "p50Ms": 32.04708400000004,
+      "p95Ms": 32.74279200000001,
+      "maxMs": 32.74279200000001
+    },
+    "rtdb_atomic_write": {
+      "invocations": 240,
+      "p50Ms": 13.130374999999958,
+      "p95Ms": 23.640791999998328,
+      "maxMs": 26.85729199999969
+    },
+    "eta_handler": {
+      "invocations": 240,
+      "p50Ms": 52.21291599999677,
+      "p95Ms": 126.10300000000007,
+      "maxMs": 153.03308300000003
+    },
+    "position_detection": {
+      "invocations": 240,
+      "p50Ms": 43.460957999999664,
+      "p95Ms": 89.35316699999998,
+      "maxMs": 104.07608299999993
+    },
+    "fanout_handler": {
+      "invocations": 60,
+      "p50Ms": 333.60583300000144,
+      "p95Ms": 431.3903749999954,
+      "maxMs": 431.9325000000026
+    },
+    "send_handler_dry_run": {
+      "invocations": 1800,
+      "p50Ms": 34.53820799999812,
+      "p95Ms": 79.86037500000384,
+      "maxMs": 127.4955420000042
+    }
+  },
+  "realPushes": 0,
+  "transientRetries": 0,
+  "cloudFunctionLatency": null,
+  "pubsubBacklog": null
+}

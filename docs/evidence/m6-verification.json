@@ -1,0 +1,42 @@
+{
+  "verifiedOn": "2026-12-03",
+  "timezone": "Asia/Kolkata",
+  "scope": "local emulator and compilation only",
+  "functions": {
+    "lint": "pass",
+    "build": "pass",
+    "connectorStaticChecks": "pass",
+    "mainEmulatorTests": {
+      "passed": 62,
+      "failed": 0
+    },
+    "strictHostReadinessTests": {
+      "passed": 9,
+      "failed": 0,
+      "overlapWithMainSuite": true,
+      "includesFinalHistoryRollbackGuard": true
+    },
+    "operationsSmoke": "pass",
+    "fullTripPubSubDryRunSmoke": "pass"
+  },
+  "flutter": {
+    "mobileAnalyze": "clean",
+    "packageAnalyze": "clean",
+    "mobileTestsPassed": 16,
+    "packageTestsPassed": 22
+  },
+  "builds": {
+    "webRelease": "pass",
+    "androidDebugApk": "pass",
+    "unsignedIosSimulator": "pass",
+    "signedStoreBuilds": "not run"
+  },
+  "realPushes": 0,
+  "productionChanges": false,
+  "liveErpParity": "not run",
+  "realCloudLoad": "not run",
+  "managedIndependentSecurityScan": "launcher timed out before scan ID",
+  "loadEvidence": "m6-load.json",
+  "auditEvidence": "m6-npm-audit.json",
+  "remainingGates": "../GO_NO_GO.md"
+}

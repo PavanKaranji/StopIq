@@ -1,0 +1,119 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function claims() { return request.auth.token.get('transport', request.auth.token); }
+    function scoped(t, b) {
+      return database == 'transport' && request.auth != null &&
+        claims().tenantId == t && claims().branchId == b &&
+        claims().role in ['transport_admin', 'driver', 'parent'] &&
+        (claims().role != 'parent' || !exists(/databases/$(database)/documents/guardianAccess/$(request.auth.uid)) || get(/databases/$(database)/documents/guardianAccess/$(request.auth.uid)).data.active == true) &&
+        (claims().role != 'driver' || !exists(/databases/$(database)/documents/driverAccess/$(request.auth.uid)) || get(/databases/$(database)/documents/driverAccess/$(request.auth.uid)).data.active == true);
+    }
+    function admin(t,b) { return scoped(t,b) && claims().role == 'transport_admin'; }
+    function stamped(t,b) { return request.resource.data.tenantId == t && request.resource.data.branchId == b; }
+    function reader(t,b) {
+      return scoped(t,b) && (admin(t,b) ||
+        (claims().role == 'driver' && resource.data.driverId == request.auth.uid) ||
+        (claims().role == 'parent' && request.auth.uid in resource.data.guardianUids));
+    }
+    match /tenants/{t}/branches/{b} {
+      allow read: if admin(t,b);
+      match /users/{uid} {
+        allow read: if scoped(t,b) && (admin(t,b) || uid == request.auth.uid);
+        allow write: if false;
+        match /devices/{deviceId} {
+          allow read: if scoped(t,b) && uid == request.auth.uid;
+          allow write: if false;
+        }
+        match /preferences/{preferenceId} {
+          allow read: if scoped(t,b) && uid == request.auth.uid;
+          allow write: if false;
+        }
+        match /inbox/{eventKey} {
+          allow read: if scoped(t,b) && uid == request.auth.uid;
+          allow update: if scoped(t,b) && uid == request.auth.uid &&
+            request.resource.data.diff(resource.data).affectedKeys().hasOnly(['read']) && request.resource.data.read is bool;
+          allow create, delete: if false;
+        }
+      }
+      match /drivers/{id} { allow read: if admin(t,b); allow write: if false; }
+      match /reportFacts/{id} { allow read: if admin(t,b); allow write: if false; }
+      match /reportDays/{id} { allow read: if admin(t,b); allow write: if false; }
+      match /reportExports/{id} { allow read: if admin(t,b); allow write: if false; }
+      match /audit/{id} { allow read: if admin(t,b); allow write: if false; }
+      match /incidents/{id} {
+        allow read: if admin(t,b); allow write: if false;
+        match /timeline/{note} { allow read: if admin(t,b); allow write: if false; }
+      }
+      match /notificationEvents/{eventKey} {
+        allow read: if admin(t,b);
+        allow write: if false;
+        match /{nested=**} { allow read: if admin(t,b); allow write: if false; }
+      }
+      match /config/{id} {
+        allow read: if scoped(t,b) && claims().role != 'parent';
+        allow write: if id != 'operations' && admin(t,b) && stamped(t,b);
+      }
+      match /buses/{id} {
+        allow read: if reader(t,b);
+        allow write: if false; // M5 callables enforce capacity, assignment locks and active-trip guards.
+      }
+      match /routes/{id} {
+        allow read: if reader(t,b);
+        allow write: if false; // M5 callables enforce capacity, assignment locks and active-trip guards.
+      }
+      match /students/{id} {
+        // ERP-derived snapshots and membership are trusted-server-only.
+        allow read: if reader(t,b);
+        allow write: if false;
+      }
+      match /{invites}/{id} {
+        allow read: if invites in ['driverInvites','parentInvites'] && admin(t,b);
+        allow create: if invites in ['driverInvites','parentInvites'] && admin(t,b) && stamped(t,b) &&
+          request.resource.data.status == 'pending';
+      }
+      match /overrides/{id} {
+        allow read: if scoped(t,b) && (admin(t,b) ||
+          (claims().role == 'parent' && resource.data.parentId == request.auth.uid));
+        allow create: if scoped(t,b) && claims().role == 'parent' && stamped(t,b) &&
+          request.resource.data.parentId == request.auth.uid && request.resource.data.status == 'pending' &&
+          request.auth.uid in get(/databases/$(database)/documents/tenants/$(t)/branches/$(b)/students/$(request.resource.data.studentId)).data.guardianUids &&
+          request.resource.data.keys().hasOnly(['tenantId','branchId','overrideId','studentId','studentName','parentId','parentName','date','status','originalStopId','overrideStopId','reason']) &&
+          request.resource.data.date.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$');
+        // Approval validates the stop and applies it only to the matching day's trip roster.
+        allow update: if false;
+      }
+      match /routeSubmissions/{id} {
+        allow read: if scoped(t,b) && (admin(t,b) || (claims().role == 'driver' && resource.data.submittedBy == request.auth.uid));
+        allow create: if scoped(t,b) && claims().role == 'driver' && stamped(t,b) &&
+          request.resource.data.submissionId == id && request.resource.data.submittedBy == request.auth.uid &&
+          request.resource.data.status == 'pending_approval' &&
+          request.resource.data.get('reviewedBy',null) == null && request.resource.data.get('reviewedAt',null) == null;
+        allow update: if false; // review callable validates/publishes atomically
+      }
+      match /trips/{tripId} {
+        allow read: if reader(t,b);
+        allow write: if false; // authenticated, scoped callable transactions only
+        match /attendance/{studentId} {
+          allow read: if reader(t,b);
+          allow write: if false;
+        }
+        match /events/{eventId} {
+          allow read: if reader(t,b);
+          allow write: if false;
+        }
+        match /geofenceEvents/{stopId} {
+          allow read: if reader(t,b);
+          allow write: if false;
+        }
+        match /etas/{stopId} {
+          allow read: if scoped(t,b) && (admin(t,b) ||
+            (claims().role == 'driver' && get(/databases/$(database)/documents/tenants/$(t)/branches/$(b)/trips/$(tripId)).data.driverId == request.auth.uid) ||
+            (claims().role == 'parent' && request.auth.uid in resource.data.guardianUids));
+          allow write: if false;
+        }
+      }
+    }
+    match /{path=**} { allow read, write: if false; }
+  }
+}

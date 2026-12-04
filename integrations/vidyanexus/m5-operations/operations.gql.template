@@ -1,0 +1,17 @@
+# Merge into the host connector after mapping Staff fields. No ERP master writes.
+# Admin SDK runs this server-only contract after StopIQ tenant/branch authorization.
+query StopIQGetStaff($tenantId: String!, $branchId: String!, $afterStaffId: String!, $limit: Int!) @auth(level: NO_ACCESS) {
+  items: staff(where: {tenantId: {eq: $tenantId}, branchId: {eq: $branchId}, id: {gt: $afterStaffId}, active: {eq: true}}, orderBy: {id: ASC}, limit: $limit) {
+    staffId: id
+    uid: authUid
+    displayName
+    phone
+  }
+}
+# StudentTransport is the additive M2 table. All provided rows have server-validated scope.
+# @allow restricts writable fields and bounds the bulk operation; @transaction keeps the batch atomic.
+mutation StopIQAssignStudentTransportBatch(
+  $links: [StudentTransport_Data!]! @allow(fields: "studentId tenantId branchId routeId pickupStopId dropStopId academicYearId status", maxCount: 100)
+) @auth(level: NO_ACCESS) @transaction {
+  studentTransport_upsertMany(data: $links)
+}

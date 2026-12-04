@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "680135345365",
+    "project_id": "stop-iq",
+    "storage_bucket": "stop-iq.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:680135345365:android:f4ddae06ececebe9ae0e5c",
+        "android_client_info": {
+          "package_name": "com.stopiq.stopiq"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDrFXPZLn_mC4IaZ_ASoDRxUN7sQRfOjRI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

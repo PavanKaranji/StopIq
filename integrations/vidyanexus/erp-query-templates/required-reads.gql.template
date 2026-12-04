@@ -1,0 +1,28 @@
+# HOST MAPPING REQUIRED. These are read-only connector operation templates,
+# NOT definitions of ERP master tables. Adapt ONLY master field/table names and
+# ID scalar types. Preserve operation names and response aliases below.
+# StudentTransport is the additive table in ../dataconnect/schema/.
+# All four operations are server-only: the privileged gateway executes them.
+
+query StopIQGetStudentsByBranch($tenantId: String!, $branchId: String!, $academicYearId: String!, $afterStudentId: String!, $limit: Int!) @auth(level: NO_ACCESS) {
+  students(where: {tenantId: {eq: $tenantId}, branchId: {eq: $branchId}, id: {gt: $afterStudentId}}, orderBy: {id: ASC}, limit: $limit) {
+    studentId: id tenantId branchId displayName classId photoUrl revision active
+  }
+  studentTransports(where: {tenantId: {eq: $tenantId}, branchId: {eq: $branchId}, academicYearId: {eq: $academicYearId}, studentId: {gt: $afterStudentId}}, orderBy: {studentId: ASC}, limit: $limit) {
+    studentId routeId pickupStopId dropStopId academicYearId status
+  }
+}
+
+query StopIQGetGuardiansForStudent($tenantId: String!, $branchId: String!, $studentId: String!) @auth(level: NO_ACCESS) {
+  guardians: studentGuardians(where: {tenantId: {eq: $tenantId}, branchId: {eq: $branchId}, studentId: {eq: $studentId}, active: {eq: true}}) {
+    uid: guardianAuthUid
+  }
+}
+
+query StopIQGetBranch($tenantId: String!, $branchId: String!) @auth(level: NO_ACCESS) {
+  branch(key: {tenantId: $tenantId, id: $branchId}) { tenantId branchId: id name academicYearId revision }
+}
+
+query StopIQGetClassList($tenantId: String!, $branchId: String!) @auth(level: NO_ACCESS) {
+  classes: schoolClasses(where: {tenantId: {eq: $tenantId}, branchId: {eq: $branchId}}) { tenantId branchId classId: id name }
+}

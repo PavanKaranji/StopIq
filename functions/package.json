@@ -1,0 +1,54 @@
+{
+  "name": "functions",
+  "scripts": {
+    "lint": "eslint src",
+    "build": "tsc",
+    "serve": "npm run build && firebase emulators:start --config ../firebase.emulators.json --project demo-stopiq",
+    "shell": "npm run build && firebase functions:shell",
+    "start": "npm run shell",
+    "deploy": "firebase deploy --only functions",
+    "logs": "firebase functions:log",
+    "test": "npm run build && node --test --test-concurrency=1 test/*.test.cjs",
+    "test:emulators": "firebase emulators:exec --config ../firebase.emulators.json --project demo-stopiq --only auth,firestore,database,storage \"npm test\"",
+    "seed": "node scripts/seed-operations.cjs",
+    "test:smoke": "npm run build && firebase emulators:exec --config ../firebase.emulators.json --project demo-stopiq --only auth,functions,firestore,database,pubsub \"node scripts/smoke.cjs\"",
+    "test:contracts": "node scripts/check-dataconnect.cjs",
+    "reconcile": "node scripts/reconcile.cjs",
+    "seed:legacy": "node scripts/seed-legacy-migration.cjs",
+    "migrate:emulator": "node scripts/migrate-database.cjs",
+    "replay:gps": "node scripts/replay-gps.cjs",
+    "test:notifications": "npm run build && firebase emulators:exec --config ../firebase.emulators.json --project demo-stopiq --only auth,functions,firestore,database,pubsub \"node scripts/notification-smoke.cjs\"",
+    "push:test": "node scripts/send-test-push.cjs",
+    "seed:base": "node scripts/seed.cjs",
+    "test:operations": "npm run build && firebase emulators:exec --config ../firebase.emulators.json --project demo-stopiq --only auth,functions,firestore,database,storage,pubsub \"node scripts/operations-smoke.cjs\"",
+    "test:gateway": "node scripts/erp-contract.cjs",
+    "test:load": "npm run build && firebase emulators:exec --config ../firebase.emulators.json --project demo-stopiq --only auth,firestore,database,storage \"node scripts/load-rehearsal.cjs --out ../docs/evidence/m6-load.json\"",
+    "cost:model": "node scripts/cost-model.cjs ../docs/evidence/m6-cost-model.json",
+    "migrate:history": "node scripts/history-migration.cjs",
+    "test:strict-rules": "npm run build && firebase emulators:exec --config ../firebase.strict-emulators.json --project demo-stopiq --only auth,firestore,database,storage \"STOPIQ_STRICT_RULES=true node --test test/readiness.test.cjs\""
+  },
+  "engines": {
+    "node": "22"
+  },
+  "main": "lib/index.js",
+  "dependencies": {
+    "firebase-admin": "^14.5.1",
+    "firebase-functions": "^7.4.0",
+    "zod": "^4.6.7",
+    "@google-cloud/pubsub": "^5.0.0",
+    "pdfkit": "^0.17.2"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "@firebase/rules-unit-testing": "^5.0.2",
+    "eslint": "^9.39.5",
+    "firebase": "^12.19.0",
+    "firebase-tools": "^15.37.0",
+    "graphql": "^16.15.0",
+    "prettier": "^3.10.1",
+    "typescript": "^5.0.0",
+    "typescript-eslint": "^8.74.0",
+    "@types/pdfkit": "^0.17.3"
+  },
+  "private": true
+}
