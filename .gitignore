@@ -30,3 +30,4 @@ Pods/
 *.p8
 *.jks
 *.keystore
+.flutter-plugins-dependencies
