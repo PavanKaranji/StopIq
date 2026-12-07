@@ -22,6 +22,13 @@ for (const name of [
   "issueTransportIdentityAssertion",
   "receiveErpOutbox",
   "exchangeErpIdentity",
+  "emergencyRevokeTransport",
+  "listTransportAccess",
+  "setTransportCapability",
+  "registerTransportDriver",
+  "issueDriverPhoneAssertion",
+  "exchangeDriverPhone",
+  "revokeTransportSession",
 ])
   assert.ok(operations.includes(name), name);
 assert.equal(new Set(operations).size, operations.length);
@@ -54,7 +61,14 @@ assert.ok(
   ),
 );
 console.log(
-  "PASS B1: 11 API operations, schema references, identity scopes, revisions, token expiry and retirement checked. This is structural validation, not ERP implementation certification.",
+  "PASS B3.1: 18 API operations, schema references, identity scopes, revisions, token expiry and retirement checked. This is structural validation, not ERP implementation certification.",
 );
 
-assert.ok(!fs.readFileSync(require("node:path").join(__dirname,"../src/index.ts"),"utf8").includes("export { onErpTransportChange"));
+assert.ok(
+  !fs
+    .readFileSync(
+      require("node:path").join(__dirname, "../src/index.ts"),
+      "utf8",
+    )
+    .includes("export { onErpTransportChange"),
+);

@@ -1,0 +1,92 @@
+{
+  "date": "2026-12-07",
+  "scope": "B3.1 only",
+  "node": "v22.23.5",
+  "environment": "Local PostgreSQL 16.16 and demo-stopiq Firebase emulators; synthetic data and throwaway keys",
+  "quantiles": "Nearest-rank p50/p95; p95 equals max for 10 samples. Raw median field is nearest-rank p50.",
+  "outbox": {
+    "node": "v22.23.5",
+    "samples": 10,
+    "unit": "ms",
+    "boundary": "COMMIT submission through real signed receiver to cached RTDB token denied",
+    "median": 30.93762499999957,
+    "p95": 109.97495799999979,
+    "max": 109.97495799999979,
+    "samplesMs": [
+      109.97495799999979,
+      37.73558300000059,
+      35.216207999999824,
+      33.69270800000049,
+      32.26116599999932,
+      30.84362500000043,
+      30.93762499999957,
+      29.702791999999135,
+      29.24225000000024,
+      29.73004200000014
+    ],
+    "immediateFailureRecoveryMs": 8673.948958,
+    "pollMs": 5000,
+    "httpTimeoutMs": 5000,
+    "leaseRecoveryMs": 120000
+  },
+  "emergency": {
+    "samples": 10,
+    "unit": "ms",
+    "boundary": "emergency invocation to cached RTDB token denied",
+    "median": 15.73004200000014,
+    "p95": 22.622499999999945,
+    "max": 22.622499999999945,
+    "samplesMs": [
+      22.622499999999945,
+      16.752125000000206,
+      15.03408400000012,
+      16.99666699999989,
+      15.73004200000014,
+      15.160916000000043,
+      15.671082999999953,
+      15.179791999999907,
+      16.36350000000016,
+      18.55641700000001
+    ],
+    "node": "v22.23.5"
+  },
+  "verification": {
+    "functionsEmulator": {
+      "passed": 86,
+      "failed": 0
+    },
+    "erpIntegrationAndWorker": {
+      "passed": 30,
+      "failed": 0
+    },
+    "postgresB3": {
+      "passed": 9,
+      "failed": 0
+    },
+    "postgresB21Regression": {
+      "passed": 12,
+      "failed": 0
+    },
+    "existingErpFlagOff": {
+      "passed": 167,
+      "failed": 0
+    },
+    "existingErpFlagOn": {
+      "passed": 167,
+      "failed": 0
+    },
+    "existingAdditionalChecks": "Web fee regression and API structural checks pass in both states",
+    "functionsBuild": "pass",
+    "functionsLint": "pass",
+    "openApiStructural": {
+      "operations": 18,
+      "result": "pass"
+    }
+  },
+  "limits": [
+    "Local observations are not cloud latency guarantees.",
+    "No finite delivery or emergency-completion bound during sustained outage.",
+    "No cloud, Neon, deployment, downloads or real credentials used.",
+    "Flutter was unchanged in B3.1 and its tests were not rerun."
+  ]
+}

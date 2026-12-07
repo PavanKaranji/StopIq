@@ -1,3 +1,4 @@
+import '../integration/erp_session.dart';
 import 'package:firebase_app_check/firebase_app_check.dart';
 import 'dart:async';
 import 'dart:convert';
@@ -224,6 +225,7 @@ class TrackingWorker {
   StreamSubscription<List<ConnectivityResult>>? connectivity;
   StreamSubscription<ServiceStatus>? gps;
   Timer? retry;
+  UploadLease? uploadLease;
   SqlitePointStore? store;
   OfflinePointQueue? queue;
   Future<void> capture = Future.value();
@@ -240,36 +242,42 @@ class TrackingWorker {
     retry = null;
     try {
       final auth = FirebaseAuth.instanceFor(app: app);
-      final user =
-          auth.currentUser ??
-          await auth
-              .authStateChanges()
-              .firstWhere((u) => u != null)
-              .timeout(const Duration(seconds: 10));
-      if (user?.uid != session['uid']) {
+      final user = erpAccessEnabled
+          ? auth.currentUser
+          : auth.currentUser ??
+                await auth
+                    .authStateChanges()
+                    .firstWhere((u) => u != null)
+                    .timeout(const Duration(seconds: 10));
+      if (!erpAccessEnabled && user?.uid != session['uid']) {
         throw StateError('Sign in as the assigned driver to resume tracking.');
       }
-      final trip =
-          await FirebaseFirestore.instanceFor(app: app, databaseId: 'transport')
-              .doc(
-                'tenants/${session['tenantId']}/branches/${session['branchId']}/trips/$tripId',
-              )
-              .get();
-      if (trip.data()?['status'] == 'completed') {
-        await _complete();
-        return;
-      }
-      if (trip.data()?['driverId'] != session['uid']) {
-        throw StateError('Trip assignment changed.');
-      }
-      // A closing trip already flushed before requesting end; its RTDB grant may
-      // be revoked. Recover the server's two-phase close without reopening GPS.
-      if (trip.data()?['status'] == 'closing') {
-        await FirebaseFunctions.instanceFor(
-          app: app,
-        ).httpsCallable('endTrip').call({'tripId': tripId});
-        await _complete();
-        return;
+      if (!erpAccessEnabled) {
+        final trip =
+            await FirebaseFirestore.instanceFor(
+                  app: app,
+                  databaseId: 'transport',
+                )
+                .doc(
+                  'tenants/${session['tenantId']}/branches/${session['branchId']}/trips/$tripId',
+                )
+                .get();
+        if (trip.data()?['status'] == 'completed') {
+          await _complete();
+          return;
+        }
+        if (trip.data()?['driverId'] != session['uid']) {
+          throw StateError('Trip assignment changed.');
+        }
+        // A closing trip already flushed before requesting end; its RTDB grant may
+        // be revoked. Recover the server's two-phase close without reopening GPS.
+        if (trip.data()?['status'] == 'closing') {
+          await FirebaseFunctions.instanceFor(
+            app: app,
+          ).httpsCallable('endTrip').call({'tripId': tripId});
+          await _complete();
+          return;
+        }
       }
       store ??= await SqlitePointStore.open();
       final rt = FirebaseDatabase.instanceFor(
@@ -278,7 +286,7 @@ class TrackingWorker {
       );
       // A resumed trip may have samples from the emulator replay or a prior device.
       // Never move an existing offline queue ahead of its own unacknowledged rows.
-      if ((await store!.pending(tripId)).isEmpty) {
+      if (!erpAccessEnabled && (await store!.pending(tripId)).isEmpty) {
         try {
           final last = await rt
               .ref('liveTrips/${session['tenantId']}/$tripId/position')
@@ -292,7 +300,24 @@ class TrackingWorker {
           /* Offline same-device recovery retains the SQLite counter. */
         }
       }
+      if (erpAccessEnabled) {
+        uploadLease = UploadLease(() async {
+          final result = await exchangeDriverSession(
+            auth,
+            session['tenantId'] as String,
+            session['branchId'] as String,
+          );
+          return (result['grantExpiresAt'] as num).toInt();
+        });
+      }
       queue = OfflinePointQueue(store!, (point) async {
+        if (erpAccessEnabled) {
+          await uploadLease!.authorize(
+            online: !(await Connectivity().checkConnectivity()).contains(
+              ConnectivityResult.none,
+            ),
+          );
+        }
         final data = {
           ...point.data,
           'seq': point.sequence,
@@ -354,8 +379,9 @@ class TrackingWorker {
       (position) async {
         if (ending ||
             position.accuracy > 100 ||
-            FirebaseAuth.instanceFor(app: app).currentUser?.uid !=
-                session['uid']) {
+            (!erpAccessEnabled &&
+                FirebaseAuth.instanceFor(app: app).currentUser?.uid !=
+                    session['uid'])) {
           return;
         }
         final now = position.timestamp;
@@ -414,8 +440,9 @@ class TrackingWorker {
       final changed = (battery < 20) != (level < 20);
       battery = level;
       if (changed && !ending) await _subscribe();
-      if (FirebaseAuth.instanceFor(app: app).currentUser?.uid !=
-          session['uid']) {
+      if (!erpAccessEnabled &&
+          FirebaseAuth.instanceFor(app: app).currentUser?.uid !=
+              session['uid']) {
         await positions?.cancel();
         positions = null;
         emit({'warning': 'Sign in as the assigned driver to resume tracking.'});
@@ -447,6 +474,28 @@ class TrackingWorker {
           'pending': (await store!.pending(tripId)).length,
         });
         return;
+      }
+      if (erpAccessEnabled) {
+        await uploadLease!.authorize(online: true);
+        final trip =
+            await FirebaseFirestore.instanceFor(
+                  app: app,
+                  databaseId: 'transport',
+                )
+                .doc(
+                  'tenants/${session['tenantId']}/branches/${session['branchId']}/trips/$tripId',
+                )
+                .get(const GetOptions(source: Source.server));
+        if (trip.data()?['status'] == 'completed') {
+          await _complete();
+          return;
+        }
+        if (trip.data()?['driverId'] != session['uid'] ||
+            !['in_progress', 'closing'].contains(trip.data()?['status'])) {
+          throw StateError(
+            'Trip no longer assigned or active. Buffered points are retained.',
+          );
+        }
       }
       await queue!.flush(tripId);
       emit({

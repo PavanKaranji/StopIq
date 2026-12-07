@@ -1,0 +1,44 @@
+{
+  "date": "2026-12-06",
+  "scope": "B3 only",
+  "branches": "stopiq-integration",
+  "node": "22.23.5",
+  "postgresql": "16.16",
+  "noCloud": true,
+  "noDownloads": true,
+  "results": {
+    "functionsEmulatorTests": {
+      "passed": 83,
+      "failed": 0,
+      "log": "/tmp/stopiq-b3-emulator-final.log"
+    },
+    "functionsBuild": "passed",
+    "functionsLint": "passed",
+    "contractOperations": 17,
+    "erpExistingTestsPerFlag": 167,
+    "erpExistingFlags": [
+      "OFF",
+      "ON"
+    ],
+    "erpIntegrationTests": 27,
+    "postgresTests": {
+      "b3": 8,
+      "b21Regression": 12,
+      "runner": "scripts/stopiq/rehearse-b3.cjs"
+    },
+    "flutterPackageTests": 27,
+    "flutterMobileTests": 16,
+    "flutterAnalyze": "passed",
+    "webTypecheck": "passed",
+    "webBundle": "passed; development mode, loopback API"
+  },
+  "unverified": [
+    "physical phone/GPS/background auth",
+    "real SMS/APNs/App Check",
+    "browser UI and CORS",
+    "staging signer/IAM/runtime binding",
+    "zero-delay SQL-to-Firebase revocation",
+    "revoked-worker recovery UX"
+  ],
+  "safety": "All runtime access flags default OFF; cloud exchange binding remains deliberately disabled."
+}

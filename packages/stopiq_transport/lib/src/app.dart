@@ -1,3 +1,4 @@
+import 'integration/erp_session.dart';
 import 'notifications/notification_lifecycle.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -15,6 +16,7 @@ class StopIQApp extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final session = erpAccessEnabled ? ref.watch(erpSessionProvider) : null;
     final router = ref.watch(routerProvider);
     final themeMode = ref.watch(themeModeProvider);
 
@@ -27,7 +29,22 @@ class StopIQApp extends ConsumerWidget {
       builder: (context, child) {
         // Automatically sync system or manual preference brightness
         AppColors.isDark = Theme.of(context).brightness == Brightness.dark;
-        return NotificationLifecycle(child: child!);
+        return Column(
+          children: [
+            if (session?.message != null)
+              Material(
+                color: Theme.of(context).colorScheme.errorContainer,
+                child: SafeArea(
+                  bottom: false,
+                  child: Padding(
+                    padding: const EdgeInsets.all(12),
+                    child: Text(session!.message!),
+                  ),
+                ),
+              ),
+            Expanded(child: NotificationLifecycle(child: child!)),
+          ],
+        );
       },
       routerConfig: router,
     );

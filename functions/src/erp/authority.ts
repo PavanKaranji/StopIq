@@ -6,6 +6,8 @@ export async function notificationAuthority(
   uid: string,
   legacy: Record<string, unknown> = {},
 ): Promise<Record<string, unknown>> {
+  if ((await db.doc(`transportEmergencyRevocations/${uid}`).get()).exists)
+    return {};
   if (!uid.startsWith("vn_")) return transportClaims(legacy);
   const state = (await db.doc(`erpBridgeIdentities/${uid}`).get()).data();
   return state?.active === true ? state : {};

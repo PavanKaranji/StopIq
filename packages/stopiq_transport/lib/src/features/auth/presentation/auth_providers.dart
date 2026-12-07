@@ -1,3 +1,5 @@
+import 'package:shared_preferences/shared_preferences.dart';
+import '../../../integration/erp_session.dart';
 import 'package:flutter/material.dart';
 import '../../../notifications/notification_client.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -9,7 +11,21 @@ final authRepositoryProvider = Provider<AuthRepository>((ref) {
   final auth = ref.watch(firebaseAuthProvider);
   return AuthRepository(
     auth,
-    beforeLogout: () => ref.read(notificationClientProvider).beforeLogout(),
+    beforeLogout: () async {
+      if (erpAccessEnabled &&
+          await SharedPreferencesAsync().getString(
+                'stopiq.activeTrackingSession',
+              ) !=
+              null) {
+        throw StateError(
+          'Finish the active trip before signing out. Offline GPS points remain on this device.',
+        );
+      }
+      await ref.read(notificationClientProvider).beforeLogout();
+      if (erpAccessEnabled) {
+        await ref.read(erpSessionProvider.notifier).logout();
+      }
+    },
   );
 });
 

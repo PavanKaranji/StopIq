@@ -1,3 +1,5 @@
+> B3 update (6 December 2026): staging/cutover is still not authorized. Use ERP contract 1.1.0-b3 and [B3_REPORT.md](B3_REPORT.md). Migration 023 adds scoped phone registrations and assignment-derived guardian grants; review new `vn_<registration UUID>` history mappings before cutover. Existing ERP users retain their UUIDs. Enable all access flags only after isolated staging verification. Outbox-based revocation is bounded, not an atomic SQL/Firebase transition; resolve any zero-delay requirement before enabling access.
+
 # B1 cutover update — no cutover authorized
 
 The accepted ERP boundary is Neon API + durable outbox + transport-only Firebase identity bridge. Data Connect kit installation is retired. Use [ERP_CONTRACT.md](ERP_CONTRACT.md) and [erp.openapi.json](erp.openapi.json) for the B2 work; do not apply archived connector patches or reuse shared-project claims assumptions.

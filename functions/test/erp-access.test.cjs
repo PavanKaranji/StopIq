@@ -1,0 +1,271 @@
+const { test, before, after } = require("node:test"),
+  assert = require("node:assert/strict");
+const { seed } = require("../scripts/seed.cjs");
+const { mockErp } = require("./fixtures/erp-server.cjs");
+const { IdentityBridge, emulatorTokenSigner } = require("../lib/erp/bridge");
+const { exchangeDriverPhone, accessHandler } = require("../lib/erp/access");
+const { OutboxReceiver } = require("../lib/erp/inbound");
+let state, f, bridge, phoneToken, phoneUid;
+const phone = "+15555550123";
+async function authPost(operation, body) {
+  const r = await fetch(
+    `http://127.0.0.1:9099/identitytoolkit.googleapis.com/v1/accounts:${operation}?key=synthetic`,
+    {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify(body),
+    },
+  );
+  assert.equal(r.status, 200, await r.clone().text());
+  return r.json();
+}
+before(async () => {
+  state = await seed();
+  f = await mockErp();
+  f.state.identity = {
+    ...f.state.identity,
+    role: "driver",
+    guardianLinks: [],
+    revision: 1,
+  };
+  await state.db
+    .doc("erpSyncScopes/tenantA_branchA")
+    .set({ ...f.scope, enabled: true });
+  bridge = new IdentityBridge(
+    state.db,
+    state.rt,
+    state.auth,
+    f.keys,
+    "stopiq:demo-stopiq",
+    async (s) => ({ ...f.state.identity, ...s }),
+    async () => {},
+    emulatorTokenSigner(),
+  );
+  const challenge = await authPost("sendVerificationCode", {
+    phoneNumber: phone,
+  });
+  const codes = await (
+    await fetch(
+      "http://127.0.0.1:9099/emulator/v1/projects/demo-stopiq/verificationCodes",
+    )
+  ).json();
+  const code = codes.verificationCodes.find(
+    (c) => c.sessionInfo === challenge.sessionInfo,
+  ).code;
+  const signed = await authPost("signInWithPhoneNumber", {
+    sessionInfo: challenge.sessionInfo,
+    code,
+  });
+  phoneToken = signed.idToken;
+  phoneUid = signed.localId;
+});
+after(async () => {
+  if (state && f) {
+    for (const name of [
+      "bridgeAccess",
+      "erpBridgeIdentities",
+      "erpIdentityLocks",
+      "erpPhoneSessions",
+    ])
+      await state.db.doc(`${name}/${f.firebaseUid}`).delete();
+    await state.rt.ref(`bridgeAccess/${f.firebaseUid}`).remove();
+    await state.auth.deleteUser(f.firebaseUid).catch(() => {});
+    if (phoneUid) await state.auth.deleteUser(phoneUid).catch(() => {});
+  }
+  await f?.close();
+  await state?.app.delete();
+});
+const gateway = {
+  async driverAssertion(s, p) {
+    if (
+      s.tenantId !== f.scope.tenantId ||
+      s.branchId !== f.scope.branchId ||
+      p !== phone
+    )
+      throw Error("scope_denied");
+    return f.token("identity");
+  },
+};
+test("B3 endpoints default OFF", async () => {
+  const previous = process.env.STOPIQ_ACCESS_ENABLED;
+  delete process.env.STOPIQ_ACCESS_ENABLED;
+  let status;
+  try {
+    await accessHandler("phone", () => {
+      throw Error("must not construct runtime");
+    })(
+      { method: "POST", body: {}, headers: {} },
+      {
+        setHeader() {},
+        status(n) {
+          status = n;
+          return { json() {} };
+        },
+      },
+    );
+    assert.equal(status, 404);
+  } finally {
+    if (previous !== undefined) process.env.STOPIQ_ACCESS_ENABLED = previous;
+  }
+});
+test("B3 real emulator phone proof checks tenant and role, rejects forged proof", async () => {
+  const result = await exchangeDriverPhone(
+    state.auth,
+    gateway,
+    bridge,
+    phoneToken,
+    f.scope,
+  );
+  assert.equal(result.uid, f.firebaseUid);
+  await assert.rejects(
+    exchangeDriverPhone(state.auth, gateway, bridge, phoneToken, {
+      ...f.scope,
+      tenantId: "foreign",
+    }),
+  );
+  await assert.rejects(
+    exchangeDriverPhone(state.auth, gateway, bridge, "forged", f.scope),
+    /invalid_phone_session/,
+  );
+  const custom = await state.auth.createCustomToken(phoneUid);
+  const signed = await authPost("signInWithCustomToken", {
+    token: custom,
+    returnSecureToken: true,
+  });
+  await assert.rejects(
+    exchangeDriverPhone(state.auth, gateway, bridge, signed.idToken, f.scope),
+    /phone_auth_required/,
+  );
+});
+test("B3 assertions reject expiry/replay and driver revoked mid-trip cannot flush telemetry", async () => {
+  const token = f.token("identity");
+  const result = await bridge.exchange(token, f.scope);
+  await assert.rejects(bridge.exchange(token, f.scope), /assertion_replayed/);
+  const now = Math.floor(Date.now() / 1000);
+  await assert.rejects(
+    bridge.exchange(
+      f.token("identity", { iat: now - 61, exp: now - 1 }),
+      f.scope,
+    ),
+  );
+  const signed = await authPost("signInWithCustomToken", {
+    token: result.customToken,
+    returnSecureToken: true,
+  });
+  const trip = "b3-live";
+  await state.rt.ref(`liveTrips/tenantA/${trip}/access`).set({
+    ...f.scope,
+    driverId: f.firebaseUid,
+    status: "active",
+    expiresAt: Date.now() + 3600000,
+  });
+  const write = async (seq) =>
+    fetch(
+      `http://127.0.0.1:9000/liveTrips/tenantA/${trip}.json?ns=demo-stopiq-default-rtdb&auth=${encodeURIComponent(signed.idToken)}`,
+      {
+        method: "PATCH",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify(
+          ((data) => ({ position: data, [`points/${data.pointId}`]: data }))({
+            ...f.scope,
+            tripId: trip,
+            lat: 12,
+            lng: 77,
+            speed: 2,
+            heading: 0,
+            ts: { ".sv": "timestamp" },
+            capturedAt: Date.now(),
+            accuracy: 5,
+            status: "en_route",
+            seq,
+            pointId: String(seq).padStart(12, "0"),
+          }),
+        ),
+      },
+    );
+  const allowed = await write(1);
+  assert.equal(allowed.status, 200, await allowed.text());
+  f.state.identity = { ...f.state.identity, active: false, revision: 2 };
+  const receiver = new OutboxReceiver(
+    state.db,
+    f.keys,
+    "stopiq:demo-stopiq",
+    async () => {},
+    async () => bridge.invalidate(f.state.identity),
+  );
+  await receiver.receive(
+    f.token("outbox", {
+      entity: "identity",
+      subject: f.subject,
+      eventId: "b3-revoke",
+      revision: 2,
+    }),
+  );
+  assert.equal((await write(2)).status, 401);
+  await assert.rejects(
+    exchangeDriverPhone(state.auth, gateway, bridge, phoneToken, f.scope),
+    /identity_changed_or_revoked/,
+  );
+  const position = (
+    await state.rt.ref(`liveTrips/tenantA/${trip}/position`).get()
+  ).val();
+  assert.equal(position.seq, 1);
+});
+test("B3 disabled phone account cannot exchange", async () => {
+  await state.auth.updateUser(phoneUid, { disabled: true });
+  await assert.rejects(
+    exchangeDriverPhone(state.auth, gateway, bridge, phoneToken, f.scope),
+    /invalid_phone_session|phone_session_revoked/,
+  );
+});
+test("B3 logout is scoped to the authenticated uid and revokes server grants", async () => {
+  const before = process.env.STOPIQ_ACCESS_ENABLED;
+  process.env.STOPIQ_ACCESS_ENABLED = "true";
+  try {
+    f.state.identity = { ...f.state.identity, active: true, revision: 3 };
+    const minted = await bridge.exchange(f.token("identity"), f.scope);
+    const signed = await authPost("signInWithCustomToken", {
+      token: minted.customToken,
+      returnSecureToken: true,
+    });
+    const call = async (body) => {
+      let status, value;
+      await accessHandler("logout", () => ({ bridge, gateway }))(
+        {
+          method: "POST",
+          body,
+          headers: { authorization: `Bearer ${signed.idToken}` },
+        },
+        {
+          setHeader() {},
+          status(n) {
+            status = n;
+            return {
+              json(v) {
+                value = v;
+              },
+            };
+          },
+        },
+      );
+      return { status, value };
+    };
+    assert.equal((await call({ uid: "someone-else" })).status, 422);
+    assert.equal(
+      (await state.db.doc(`bridgeAccess/${f.firebaseUid}`).get()).data().active,
+      true,
+    );
+    assert.equal((await call({})).status, 200);
+    assert.equal(
+      (await state.db.doc(`bridgeAccess/${f.firebaseUid}`).get()).data().active,
+      false,
+    );
+    assert.equal(
+      (await state.rt.ref(`bridgeAccess/${f.firebaseUid}/active`).get()).val(),
+      false,
+    );
+  } finally {
+    if (before === undefined) delete process.env.STOPIQ_ACCESS_ENABLED;
+    else process.env.STOPIQ_ACCESS_ENABLED = before;
+  }
+});

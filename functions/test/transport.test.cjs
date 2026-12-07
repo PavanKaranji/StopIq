@@ -1044,7 +1044,8 @@ test("M2 ERP event and nightly reconciliation read authoritative source and dedu
   );
   await source.update({ displayName: "Changed in ERP", revision: 2 });
   await admin.db.doc("_erpFixtures/tenantA_branchB").update({ revision: 2 });
-  const { onErpTransportChange, reconcileErpNightly } = require("../lib/index");
+  // Legacy synthetic handler is intentionally not a deployed B1+ export.
+  const { onErpTransportChange, reconcileErpNightly } = require("../lib/erp/triggers");
   const event = {
     id: "m2-pubsub",
     data: {
@@ -1303,7 +1304,7 @@ test("M2 default-to-transport rehearsal counts, dry-run, rerun, conflict protect
 });
 
 test("M2 malformed and unregistered ERP events are quarantined without snapshot writes", async () => {
-  const { onErpTransportChange } = require("../lib/index");
+  const { onErpTransportChange } = require("../lib/erp/triggers");
   await onErpTransportChange.run({
     id: "m2-bad-json",
     data: {

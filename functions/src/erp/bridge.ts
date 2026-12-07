@@ -61,6 +61,11 @@ export async function assertBridgeAccess(
   db: Firestore,
   auth: { uid: string; token: Record<string, unknown> },
 ) {
+  if ((await db.doc(`transportEmergencyRevocations/${auth.uid}`).get()).exists)
+    throw new HttpsError(
+      "permission-denied",
+      "Transport access emergency-revoked.",
+    );
   const doc = await db.doc(`bridgeAccess/${auth.uid}`).get();
   if (!auth.uid.startsWith("vn_") && !doc.exists) return;
   const c = transportClaims(auth.token),
@@ -156,11 +161,15 @@ export class IdentityBridge {
       lock = this.db.doc(`erpIdentityLocks/${current.firebaseUid}`),
       owner = randomUUID();
     const reusableGrant = await this.db.runTransaction(async (tx) => {
-      const [n, l, a] = await Promise.all([
+      const [n, l, a, emergency] = await Promise.all([
         tx.get(nonce),
         tx.get(lock),
         tx.get(this.db.doc(`bridgeAccess/${current.firebaseUid}`)),
+        tx.get(
+          this.db.doc(`transportEmergencyRevocations/${current.firebaseUid}`),
+        ),
       ]);
+      if (emergency.exists) throw new SignedError("emergency_revoked", 403);
       if (n.exists) throw new SignedError("assertion_replayed", 409);
       if (l.data()?.expiresAt > Date.now())
         throw new SignedError("identity_busy", 409);
@@ -242,6 +251,16 @@ export class IdentityBridge {
         const ref = this.db.doc(`bridgeAccess/${current.firebaseUid}`),
           record = (await tx.get(ref)).data();
         const lease = (await tx.get(lock)).data();
+        if (
+          (
+            await tx.get(
+              this.db.doc(
+                `transportEmergencyRevocations/${current.firebaseUid}`,
+              ),
+            )
+          ).exists
+        )
+          throw new SignedError("emergency_revoked", 403);
         if (
           lease?.owner !== owner ||
           lease.expiresAt < Date.now() ||

@@ -2,8 +2,8 @@
   "openapi": "3.1.0",
   "info": {
     "title": "StopIQ \u2014 VidyaNexus ERP boundary",
-    "version": "1.0.0-b1",
-    "description": "Contract only for B2 ERP implementation; synthetic loopback examples. No production deployment authorization."
+    "version": "1.1.1-b3.1",
+    "description": "B3 default-off transport access, automatic guardian capabilities and Firebase phone identity exchange. Loopback rehearsals only."
   },
   "servers": [
     {
@@ -53,7 +53,7 @@
             }
           },
           "401": {
-            "description": "Invalid credential/signature",
+            "description": "Invalid signature/session or invalid, expired or revoked service credential",
             "content": {
               "application/json": {
                 "schema": {
@@ -63,7 +63,7 @@
             }
           },
           "403": {
-            "description": "Scope denied or revoked",
+            "description": "Scope/capability denied, unregistered scope, or revoked end-user authority",
             "content": {
               "application/json": {
                 "schema": {
@@ -122,7 +122,8 @@
               }
             }
           }
-        }
+        },
+        "x-max-response-bytes": 2000000
       }
     },
     "/api/integrations/stopiq/v1/tenants/{tenantId}/branches/{branchId}/students": {
@@ -191,7 +192,7 @@
             }
           },
           "401": {
-            "description": "Invalid credential/signature",
+            "description": "Invalid signature/session or invalid, expired or revoked service credential",
             "content": {
               "application/json": {
                 "schema": {
@@ -201,7 +202,7 @@
             }
           },
           "403": {
-            "description": "Scope denied or revoked",
+            "description": "Scope/capability denied, unregistered scope, or revoked end-user authority",
             "content": {
               "application/json": {
                 "schema": {
@@ -260,7 +261,8 @@
               }
             }
           }
-        }
+        },
+        "x-max-response-bytes": 2000000
       }
     },
     "/api/integrations/stopiq/v1/tenants/{tenantId}/branches/{branchId}/students/{studentId}/guardians": {
@@ -308,7 +310,7 @@
             }
           },
           "401": {
-            "description": "Invalid credential/signature",
+            "description": "Invalid signature/session or invalid, expired or revoked service credential",
             "content": {
               "application/json": {
                 "schema": {
@@ -318,7 +320,7 @@
             }
           },
           "403": {
-            "description": "Scope denied or revoked",
+            "description": "Scope/capability denied, unregistered scope, or revoked end-user authority",
             "content": {
               "application/json": {
                 "schema": {
@@ -377,7 +379,8 @@
               }
             }
           }
-        }
+        },
+        "x-max-response-bytes": 2000000
       }
     },
     "/api/integrations/stopiq/v1/tenants/{tenantId}/branches/{branchId}/classes": {
@@ -416,7 +419,7 @@
             }
           },
           "401": {
-            "description": "Invalid credential/signature",
+            "description": "Invalid signature/session or invalid, expired or revoked service credential",
             "content": {
               "application/json": {
                 "schema": {
@@ -426,7 +429,7 @@
             }
           },
           "403": {
-            "description": "Scope denied or revoked",
+            "description": "Scope/capability denied, unregistered scope, or revoked end-user authority",
             "content": {
               "application/json": {
                 "schema": {
@@ -485,7 +488,8 @@
               }
             }
           }
-        }
+        },
+        "x-max-response-bytes": 2000000
       }
     },
     "/api/integrations/stopiq/v1/tenants/{tenantId}/branches/{branchId}/students/{studentId}/transport": {
@@ -542,7 +546,7 @@
             }
           },
           "401": {
-            "description": "Invalid credential/signature",
+            "description": "Invalid signature/session or invalid, expired or revoked service credential",
             "content": {
               "application/json": {
                 "schema": {
@@ -552,7 +556,7 @@
             }
           },
           "403": {
-            "description": "Scope denied or revoked",
+            "description": "Scope/capability denied, unregistered scope, or revoked end-user authority",
             "content": {
               "application/json": {
                 "schema": {
@@ -611,13 +615,14 @@
               }
             }
           }
-        }
+        },
+        "x-max-response-bytes": 2000000
       }
     },
     "/api/integrations/stopiq/v1/tenants/{tenantId}/branches/{branchId}/transport-assignments": {
       "post": {
         "operationId": "assignStudentTransport",
-        "description": "Narrow assignment-write capability. Atomic same-scope/current-year validation, command hash journal and durable outbox. Same key/body returns original committed revision; changed body returns 409. No ERP master writes.",
+        "description": "Assignment-write credential/capability and exact scope grant are revalidated and locked inside the assignment transaction. Links, versions, outbox, command result and success audit commit atomically. Composite idempotency namespace is credential principal + tenantId + branchId + Idempotency-Key: same canonical body replays original result; changed body within that namespace is 409; different namespace is independent and separately authorized. Sort links by studentId for canonical hashing. Serialize/cap the response before commit.",
         "parameters": [
           {
             "name": "tenantId",
@@ -659,7 +664,7 @@
             }
           },
           "401": {
-            "description": "Invalid credential/signature",
+            "description": "Invalid signature/session or invalid, expired or revoked service credential",
             "content": {
               "application/json": {
                 "schema": {
@@ -669,7 +674,7 @@
             }
           },
           "403": {
-            "description": "Scope denied or revoked",
+            "description": "Scope/capability denied, unregistered scope, or revoked end-user authority",
             "content": {
               "application/json": {
                 "schema": {
@@ -738,7 +743,8 @@
               }
             }
           }
-        }
+        },
+        "x-max-response-bytes": 2000000
       }
     },
     "/api/integrations/stopiq/v1/tenants/{tenantId}/branches/{branchId}/staff": {
@@ -797,7 +803,7 @@
             }
           },
           "401": {
-            "description": "Invalid credential/signature",
+            "description": "Invalid signature/session or invalid, expired or revoked service credential",
             "content": {
               "application/json": {
                 "schema": {
@@ -807,7 +813,7 @@
             }
           },
           "403": {
-            "description": "Scope denied or revoked",
+            "description": "Scope/capability denied, unregistered scope, or revoked end-user authority",
             "content": {
               "application/json": {
                 "schema": {
@@ -866,13 +872,14 @@
               }
             }
           }
-        }
+        },
+        "x-max-response-bytes": 2000000
       }
     },
     "/api/integrations/stopiq/v1/tenants/{tenantId}/branches/{branchId}/identities/{subject}": {
       "get": {
         "operationId": "getCurrentTransportIdentity",
-        "description": "Dedicated identity-read capability. Return current state or an inactive tombstone, including old-scope revocation after a move. Never return a cached active record. Globally monotonic revision per subject.",
+        "description": "Dedicated identity-read capability. Read-only identity projection: return current captured state or inactive tombstone; never mutate identity, counters, revisions or outbox on GET. Compare live authority with captured fingerprint and return retryable 503 identity_refresh_required if stale. Capture/background work and POST assertion issuance own refresh. Security request audit/rate counters remain enabled.",
         "parameters": [
           {
             "name": "tenantId",
@@ -914,7 +921,7 @@
             }
           },
           "401": {
-            "description": "Invalid credential/signature",
+            "description": "Invalid signature/session or invalid, expired or revoked service credential",
             "content": {
               "application/json": {
                 "schema": {
@@ -924,7 +931,7 @@
             }
           },
           "403": {
-            "description": "Scope denied or revoked",
+            "description": "Scope/capability denied, unregistered scope, or revoked end-user authority",
             "content": {
               "application/json": {
                 "schema": {
@@ -983,13 +990,14 @@
               }
             }
           }
-        }
+        },
+        "x-max-response-bytes": 2000000
       }
     },
     "/api/integrations/stopiq/v1/identity/assertions": {
       "post": {
         "operationId": "issueTransportIdentityAssertion",
-        "description": "ERP user session endpoint. Validate JWT and live session chain, active memberships/branch/organization and chosen scope; derive role/guardian links server-side. No role/subject input. Sign Ed25519 assertion for StopIQ, <=60 seconds, fresh jti. Transport-only login policy is owned by B2; no service secret in an app.",
+        "description": "ERP user session endpoint. Validate JWT and live session chain, active memberships/branch/organization and chosen scope; derive role/guardian links server-side. No role/subject input. Sign Ed25519 assertion for StopIQ, <=60 seconds, fresh jti. Transport-only login policy is owned by B2; no service secret in an app. Uses the identity-only Ed25519 signing key. Signed kind=identity is purpose, aud is the transport project. May refresh identity state transactionally before issuance.",
         "parameters": [],
         "responses": {
           "200": {
@@ -1003,7 +1011,7 @@
             }
           },
           "401": {
-            "description": "Invalid credential/signature",
+            "description": "Invalid signature/session or invalid, expired or revoked service credential",
             "content": {
               "application/json": {
                 "schema": {
@@ -1013,7 +1021,7 @@
             }
           },
           "403": {
-            "description": "Scope denied or revoked",
+            "description": "Scope/capability denied, unregistered scope, or revoked end-user authority",
             "content": {
               "application/json": {
                 "schema": {
@@ -1087,7 +1095,8 @@
           {
             "erpSession": []
           }
-        ]
+        ],
+        "x-max-response-bytes": 2000000
       }
     },
     "/stopiqReceiveErpOutbox": {
@@ -1107,7 +1116,7 @@
             }
           },
           "401": {
-            "description": "Invalid credential/signature",
+            "description": "Invalid signature/session or invalid, expired or revoked service credential",
             "content": {
               "application/json": {
                 "schema": {
@@ -1117,7 +1126,7 @@
             }
           },
           "403": {
-            "description": "Scope denied or revoked",
+            "description": "Scope/capability denied, unregistered scope, or revoked end-user authority",
             "content": {
               "application/json": {
                 "schema": {
@@ -1192,7 +1201,8 @@
           {
             "url": "http://127.0.0.1:5001/demo-stopiq/us-central1"
           }
-        ]
+        ],
+        "x-max-response-bytes": 2000000
       }
     },
     "/stopiqExchangeErpIdentity": {
@@ -1212,7 +1222,7 @@
             }
           },
           "401": {
-            "description": "Invalid credential/signature",
+            "description": "Invalid signature/session or invalid, expired or revoked service credential",
             "content": {
               "application/json": {
                 "schema": {
@@ -1222,7 +1232,7 @@
             }
           },
           "403": {
-            "description": "Scope denied or revoked",
+            "description": "Scope/capability denied, unregistered scope, or revoked end-user authority",
             "content": {
               "application/json": {
                 "schema": {
@@ -1297,7 +1307,880 @@
           {
             "url": "http://127.0.0.1:5001/demo-stopiq/us-central1"
           }
+        ],
+        "x-max-response-bytes": 2000000
+      }
+    },
+    "/api/integrations/stopiq/v1/tenants/{tenantId}/branches/{branchId}/access": {
+      "get": {
+        "operationId": "listTransportAccess",
+        "description": "Live same-branch administrator/principal session. Includes revocation tombstones.",
+        "parameters": [
+          {
+            "name": "tenantId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{1,128}$"
+            }
+          },
+          {
+            "name": "branchId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{1,128}$"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 50
+            }
+          },
+          {
+            "name": "after",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "tenantId": {
+                      "type": "string"
+                    },
+                    "branchId": {
+                      "type": "string"
+                    },
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "type": "object"
+                      }
+                    },
+                    "nextCursor": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "tenantId",
+                    "branchId",
+                    "items",
+                    "nextCursor"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid signature/session or invalid, expired or revoked service credential",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Scope/capability denied, unregistered scope, or revoked end-user authority",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found in authorized scope",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Revision/idempotency/replay conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limited",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Retryable dependency/processing failure",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "erpSession": []
+          }
         ]
+      }
+    },
+    "/api/integrations/stopiq/v1/tenants/{tenantId}/branches/{branchId}/access/grants": {
+      "post": {
+        "operationId": "setTransportCapability",
+        "description": "Branch admin only. Transactional session, scope and capability checks; parent grants are derived only.",
+        "parameters": [
+          {
+            "name": "tenantId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{1,128}$"
+            }
+          },
+          {
+            "name": "branchId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{1,128}$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/IdentityState"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid signature/session or invalid, expired or revoked service credential",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Scope/capability denied, unregistered scope, or revoked end-user authority",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found in authorized scope",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Revision/idempotency/replay conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limited",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Retryable dependency/processing failure",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "erpSession": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "subject": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "role": {
+                    "enum": [
+                      "driver",
+                      "transport_admin"
+                    ]
+                  },
+                  "active": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "subject",
+                  "role",
+                  "active"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/integrations/stopiq/v1/tenants/{tenantId}/branches/{branchId}/access/drivers": {
+      "post": {
+        "operationId": "registerTransportDriver",
+        "description": "Registers name and E.164 phone and grants driver atomically. Same scoped phone returns same UUID; no ERP primary role or user creation.",
+        "parameters": [
+          {
+            "name": "tenantId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{1,128}$"
+            }
+          },
+          {
+            "name": "branchId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{1,128}$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/IdentityState"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid signature/session or invalid, expired or revoked service credential",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Scope/capability denied, unregistered scope, or revoked end-user authority",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found in authorized scope",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Revision/idempotency/replay conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limited",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Retryable dependency/processing failure",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "erpSession": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 120
+                  },
+                  "phone": {
+                    "type": "string",
+                    "pattern": "^\\+[1-9][0-9]{7,14}$"
+                  }
+                },
+                "required": [
+                  "name",
+                  "phone"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/integrations/stopiq/v1/tenants/{tenantId}/branches/{branchId}/identity/driver-assertions": {
+      "post": {
+        "operationId": "issueDriverPhoneAssertion",
+        "description": "Service-only transport.identity.read. Trusted caller first verifies Firebase phone proof; requires active same-scope driver grant.",
+        "parameters": [
+          {
+            "name": "tenantId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{1,128}$"
+            }
+          },
+          {
+            "name": "branchId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{1,128}$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "assertion": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "assertion"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid signature/session or invalid, expired or revoked service credential",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Scope/capability denied, unregistered scope, or revoked end-user authority",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found in authorized scope",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Revision/idempotency/replay conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limited",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Retryable dependency/processing failure",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "phone": {
+                    "type": "string",
+                    "pattern": "^\\+[1-9][0-9]{7,14}$"
+                  }
+                },
+                "required": [
+                  "phone"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/stopiqExchangeDriverPhone": {
+      "post": {
+        "operationId": "exchangeDriverPhone",
+        "description": "Current Firebase phone provider ID token; phone derived server-side. Scope checked in ERP. Default off and demo-runtime-only.",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExchangeResult"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid signature/session or invalid, expired or revoked service credential",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Scope/capability denied, unregistered scope, or revoked end-user authority",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found in authorized scope",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Revision/idempotency/replay conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limited",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Retryable dependency/processing failure",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "tenantId": {
+                    "type": "string"
+                  },
+                  "branchId": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "tenantId",
+                  "branchId"
+                ]
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "firebaseIdToken": []
+          }
+        ]
+      }
+    },
+    "/stopiqRevokeTransportSession": {
+      "post": {
+        "operationId": "revokeTransportSession",
+        "description": "Revokes authenticated UID transport leases and linked phone refresh sessions. Client separately revokes ERP session.",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "revoked": {
+                      "const": true
+                    }
+                  },
+                  "required": [
+                    "revoked"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid signature/session or invalid, expired or revoked service credential",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Scope/capability denied, unregistered scope, or revoked end-user authority",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found in authorized scope",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Revision/idempotency/replay conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limited",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Retryable dependency/processing failure",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {},
+                "required": []
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "firebaseIdToken": []
+          }
+        ]
+      }
+    },
+    "/transportEmergencyRevoke": {
+      "post": {
+        "operationId": "emergencyRevokeTransport",
+        "description": "Firebase callable; default-off, App Check outside emulator, active same-tenant/branch transport_admin only. Persistent block for a B3 vn_ transport identity; retry on partial provider failure.",
+        "security": [
+          {
+            "firebaseIdToken": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "data"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "data": {
+                    "type": "object",
+                    "required": [
+                      "uid",
+                      "reason"
+                    ],
+                    "additionalProperties": false,
+                    "properties": {
+                      "uid": {
+                        "type": "string",
+                        "pattern": "^vn_[A-Za-z0-9_-]+$",
+                        "maxLength": 128
+                      },
+                      "reason": {
+                        "enum": [
+                          "safety",
+                          "access_compromised",
+                          "staff_revoked",
+                          "other"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Callable result {uid, revoked:true, completedAt}; both data barriers and refresh-token cutoff completed."
+          },
+          "403": {
+            "description": "Unauthenticated/unauthorized, revoked caller or foreign tenant/branch."
+          },
+          "503": {
+            "description": "Partial cutoff; persistent block remains. Retry the same target."
+          }
+        }
       }
     }
   },
@@ -1319,6 +2202,11 @@
         "scheme": "bearer",
         "bearerFormat": "ERP JWT",
         "description": "End-user Neon JWT with live-session and membership validation; never accepted by Firebase directly."
+      },
+      "firebaseIdToken": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "Firebase ID token"
       }
     },
     "schemas": {
@@ -1927,7 +2815,8 @@
           },
           "aud": {
             "type": "string",
-            "example": "stopiq:demo-stopiq"
+            "example": "stopiq:demo-stopiq",
+            "description": "Signed audience; verifier must require the configured isolated transport project."
           },
           "jti": {
             "type": "string",
@@ -1940,7 +2829,8 @@
             "type": "integer"
           },
           "kind": {
-            "const": "identity"
+            "const": "identity",
+            "description": "Signed purpose discriminator; verifier must match its expected purpose and a key allowlisted only for that purpose."
           },
           "identity": {
             "$ref": "#/components/schemas/IdentityState"
@@ -1975,7 +2865,8 @@
           },
           "aud": {
             "type": "string",
-            "example": "stopiq:demo-stopiq"
+            "example": "stopiq:demo-stopiq",
+            "description": "Signed audience; verifier must require the configured isolated transport project."
           },
           "jti": {
             "type": "string",
@@ -1988,7 +2879,8 @@
             "type": "integer"
           },
           "kind": {
-            "const": "outbox"
+            "const": "outbox",
+            "description": "Signed purpose discriminator; verifier must match its expected purpose and a key allowlisted only for that purpose."
           },
           "eventId": {
             "type": "string",
@@ -2144,7 +3036,30 @@
     "maxLifetimeSeconds": 60,
     "allowedFutureSkewSeconds": 5,
     "issuer": "vidyanexus-erp",
-    "keyScope": "allowlisted tenant/branch and purpose; no remote JWKS URLs from input"
+    "keyScope": "Distinct key material and kid for each purpose; each public-key entry permits exactly one purpose and explicit tenant/branch scopes. No remote key URLs from input.",
+    "purposeField": "kind",
+    "audienceField": "aud",
+    "separatePurposeKeys": true,
+    "rotation": "Verifier accepts old/new kid for the same purpose during overlap; retire old key only after last issuance + 65 seconds + deployment/in-flight propagation; runbook minimum overlap 10 minutes.",
+    "replayReceiptRetention": "At least TTL plus skew (65 seconds); current repository retains assertion nonce receipts indefinitely, with no declared TTL/deletion policy."
   },
-  "x-b1-runtime": "Receivers bind only demo-stopiq loopback emulators and ephemeral synthetic token signer; no production signer is configured."
+  "x-b1-runtime": "Receivers bind only demo-stopiq loopback emulators and ephemeral synthetic token signer; no production signer is configured.",
+  "x-idempotency-policy": {
+    "namespace": [
+      "credentialPrincipal",
+      "tenantId",
+      "branchId",
+      "Idempotency-Key"
+    ],
+    "canonicalLinks": "Sort by studentId; canonical object keys",
+    "differentNamespace": "Independent command, requiring its own authorization"
+  },
+  "x-response-policy": {
+    "maximumUtf8Bytes": 2000000,
+    "oversizeStatus": 422,
+    "oversizeCode": "response_too_large",
+    "studentPageMaximum": 100,
+    "staffPageMaximum": 50,
+    "classListMaximum": 2000
+  }
 }

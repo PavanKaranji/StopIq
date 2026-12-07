@@ -48,6 +48,7 @@ export function localIntegrationRuntime() {
   );
   return {
     bridge,
+    gateway,
     receiver: new OutboxReceiver(
       db,
       keys,
@@ -102,19 +103,17 @@ export function integrationHandler(
           : e instanceof z.ZodError
             ? 422
             : 503;
-      res
-        .status(status)
-        .json({
-          error: {
-            code:
-              e instanceof SignedError
-                ? e.code
-                : status === 422
-                  ? "invalid_request"
-                  : "dependency_unavailable",
-            retryable: status === 503,
-          },
-        });
+      res.status(status).json({
+        error: {
+          code:
+            e instanceof SignedError
+              ? e.code
+              : status === 422
+                ? "invalid_request"
+                : "dependency_unavailable",
+          retryable: status === 503,
+        },
+      });
     }
   };
 }

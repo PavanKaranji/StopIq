@@ -321,6 +321,19 @@ export class HttpErpGateway implements ErpGateway, ErpOperationsGateway {
       throw new ErpHttpError(502, "pagination_invalid");
     return { items: result.items, nextCursor: result.nextCursor };
   }
+  async driverAssertion(s: ErpScope, phone: string): Promise<string> {
+    z.string()
+      .regex(/^\+[1-9][0-9]{7,14}$/)
+      .parse(phone);
+    return z
+      .object({ assertion: z.string().max(16000) })
+      .strict()
+      .parse(
+        await this.request(`${this.path(s)}/identity/driver-assertions`, {
+          phone,
+        }),
+      ).assertion;
+  }
   async identity(s: ErpScope, subject: string): Promise<IdentityState> {
     const state = identitySchema.parse(
       await this.request(

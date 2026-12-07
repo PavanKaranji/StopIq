@@ -1,3 +1,9 @@
+# B3 current integration: scoped ERP access and client sessions
+
+B1, B2 and B2.1 were accepted by the user. B3 implements ERP transport access administration, derived guardian capabilities, Firebase phone driver exchange and Flutter ERP-session flows. See [B3_REPORT.md](B3_REPORT.md) and VidyaNexus `docs/stopiq/B3_RUNBOOK.md` for files, tests, flags and staging prerequisites. [ERP_CONTRACT.md](ERP_CONTRACT.md) / [OpenAPI](erp.openapi.json) are version 1.1.0-b3. No cloud/Neon/deployment occurred; exchange runtime still refuses non-demo binding. Physical-device behavior and zero-delay cross-service revocation remain unverified/gated.
+
+## Earlier B1 record (historical)
+
 # Current integration: B1 scoped ERP HTTP boundary
 
 Phase A identified the active VidyaNexus Neon/JWT API. The accepted integration is now scoped ERP API + durable outbox + transport-only Firebase identity bridge, with separate apps first. The Data Connect StudentTransport kit is retired under `integrations/vidyanexus/archive/`; installers are disabled.

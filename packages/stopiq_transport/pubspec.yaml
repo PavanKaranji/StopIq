@@ -5,6 +5,7 @@ publish_to: none
 environment:
   sdk: ^3.10.7
 dependencies:
+  http: 1.6.0
   flutter:
     sdk: flutter
   flutter_riverpod: ^2.6.1

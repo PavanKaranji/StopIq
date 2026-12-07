@@ -1,3 +1,15 @@
+# B3 current status — 6 December 2026 (Asia/Kolkata)
+
+B1/B2/B2.1 are accepted. B3 adds default-off ERP transport access administration and automatic guardian capabilities, driver phone-proof exchange, ERP parent/admin login, bounded transport-token renewal and offline SQLite queue authorization. The detailed current evidence and limitations are in [B3_REPORT.md](B3_REPORT.md); the integration contract is 1.1.0-b3. Both repos remain on `stopiq-integration`. No deployment, cloud/Neon access, downloads, real credentials or real SMS/push occurred.
+
+Verified on Node 22.23.5: Functions build/lint/contract checks; ERP existing 167 cases in each flag state; 27 ERP regression tests; local PostgreSQL 16.16 B3 (8) and B2.1 (12) tests, including real gateway/API parity and rollback. Flutter analysis is clean with 27 package and 16 mobile tests passing. React typecheck and local enabled-screen bundle pass. All 83 Functions/emulator tests pass; details are recorded in B3_REPORT.md.
+
+Staging remains gated: isolated project/database setup and reviewed non-demo signer/network/App Check binding; physical phone/GPS/background-auth tests; browser interaction; historical driver mapping; bridged document uploads. ERP-to-Firebase revocation uses outbox delivery plus five-minute leases, not atomic zero-delay revocation. A confirmed client revocation blocks uploads until explicit recovery. No later phase was started.
+
+---
+
+## Historical B1 report
+
 # B1 current status — 4 December 2026 (Asia/Kolkata)
 
 Phase A is accepted. B1 implementation and provisional Node 24 verification are ready, but **B1 is not complete until the full Node 22 verification passes**. VidyaNexusTheApp is unchanged. No deployment, cloud project, real credential, Neon database or real push was accessed.

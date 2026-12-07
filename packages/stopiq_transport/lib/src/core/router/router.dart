@@ -1,3 +1,5 @@
+import '../../integration/erp_session.dart';
+import '../../integration/erp_login_screen.dart';
 import '../../notifications/notification_trip_screen.dart';
 import '../../notifications/notification_screens.dart';
 import 'package:flutter/material.dart';
@@ -116,7 +118,11 @@ final routerProvider = Provider<GoRouter>((ref) {
           eventKey: state.pathParameters['eventKey']!,
         ),
       ),
-      GoRoute(path: '/login', builder: (context, state) => const LoginScreen()),
+      GoRoute(
+        path: '/login',
+        builder: (context, state) =>
+            erpAccessEnabled ? const ErpLoginScreen() : const LoginScreen(),
+      ),
       GoRoute(
         path: '/driver',
         builder: (context, state) => const DriverHomeScreen(),

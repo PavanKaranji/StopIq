@@ -4,13 +4,14 @@ service cloud.firestore {
     function claims() { return request.auth.token.get('transport', request.auth.token); }
     function bridgeFresh() {
       let path = /databases/$(database)/documents/bridgeAccess/$(request.auth.uid);
-      return (!request.auth.uid.matches('^vn_.*') && !exists(path)) ||
+      let blocked = /databases/$(database)/documents/transportEmergencyRevocations/$(request.auth.uid);
+      return !exists(blocked) && ((!request.auth.uid.matches('^vn_.*') && !exists(path)) ||
         (exists(path) && get(path).data.active == true &&
           claims().grantId == get(path).data.grantId &&
           claims().tenantId == get(path).data.tenantId &&
           claims().branchId == get(path).data.branchId &&
           claims().role == get(path).data.role &&
-          claims().expiresAt > request.time.toMillis() && get(path).data.expiresAt > request.time.toMillis());
+          claims().expiresAt > request.time.toMillis() && get(path).data.expiresAt > request.time.toMillis()));
     }
     function scoped(t, b) {
       return database == 'transport' && request.auth != null && bridgeFresh() &&

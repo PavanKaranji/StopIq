@@ -97,3 +97,10 @@ export {
   stopiqReceiveErpOutbox,
   stopiqExchangeErpIdentity,
 } from "./erp/endpoints";
+
+export {
+  stopiqExchangeDriverPhone,
+  stopiqRevokeTransportSession,
+} from "./erp/access";
+
+export { transportEmergencyRevoke } from "./erp/emergency";
