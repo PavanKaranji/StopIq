@@ -1,0 +1,13 @@
+{
+  "project": "demo-stopiq",
+  "organization": 1,
+  "branches": 2,
+  "students": 40,
+  "guardians": 9,
+  "drivers": 3,
+  "routes": 3,
+  "vehicles": 3,
+  "historyTrips": 90,
+  "erpPath": "guarded HTTP mutations + access API + assignment API + signed transactional outbox → Functions → transport snapshots",
+  "verifiedAt": "2026-12-07T15:43:17.452Z"
+}

@@ -1,0 +1,13 @@
+{
+  "node": "v22.23.5",
+  "mode": "manual-web",
+  "boundary": "watch armed \u2192 cached token denied (includes operator time)",
+  "latencyMs": 7354.804625,
+  "deniedAt": 1796703837390,
+  "renewalDenied": true,
+  "uid": "vn_d314d66b-f98f-4e25-aeaf-9d30f6b61095",
+  "at": "2026-12-08T04:23:57.460Z",
+  "erpDisplayedRevokedAt": "2026-12-08T04:23:57.120Z",
+  "recordedRevocationToObservedDenialMs": 270,
+  "renewalDenialRequires": "HTTP 401 or 403; a dependency error fails the script"
+}

@@ -1,0 +1,85 @@
+{
+  "node": "v22.23.5",
+  "tripId": "b4-gps-1796658310121",
+  "driver": "vn_f353bba0-fffe-4066-921f-6aebdfde300c",
+  "parent": "vn_b75f2f5e-94cd-47eb-8ffb-8f7a832fa4cc",
+  "points": 61,
+  "etaChanged": true,
+  "parentInboxEntries": 8,
+  "events": [
+    {
+      "key": "0bbe0dcd9f4bf981d278c92516a1a00ca7f73be40466750c22c9a9a2e2e7ed88",
+      "type": "student_boarded",
+      "stopId": "stop2",
+      "status": "complete",
+      "recipientsCount": 3,
+      "deliveredCount": 0,
+      "failedCount": 0
+    },
+    {
+      "key": "3a67f41b04966d47b83ef9855646adb501d5126e22471dd1d94093d78a75b822",
+      "type": "bus_approaching",
+      "stopId": "stop2",
+      "status": "complete",
+      "recipientsCount": 3,
+      "deliveredCount": 0,
+      "failedCount": 0
+    },
+    {
+      "key": "48fa9e26eec026819be41e2ed333fd7177ad6a30c9b193b58088de33579a54bc",
+      "type": "trip_started",
+      "stopId": "",
+      "status": "complete",
+      "recipientsCount": 3,
+      "deliveredCount": 0,
+      "failedCount": 0
+    },
+    {
+      "key": "490c5fc4ecc5dc1766e4a605c1c59b3c6b4533a7970d2c8429cb6a7972723664",
+      "type": "bus_arrived",
+      "stopId": "stop2",
+      "status": "complete",
+      "recipientsCount": 3,
+      "deliveredCount": 0,
+      "failedCount": 0
+    },
+    {
+      "key": "6a6206c696de96a370fac2b52d925379921adecd65680f3d1e3e5e69b60b6dc1",
+      "type": "trip_ended",
+      "stopId": "",
+      "status": "complete",
+      "recipientsCount": 3,
+      "deliveredCount": 0,
+      "failedCount": 0
+    },
+    {
+      "key": "7adf353db4c83cb9d9f5e2077d91c786a6f3288f46ad45564d0b73685032d1ef",
+      "type": "bus_approaching",
+      "stopId": "stop1",
+      "status": "complete",
+      "recipientsCount": 3,
+      "deliveredCount": 0,
+      "failedCount": 0
+    },
+    {
+      "key": "a96b1b20f0ad94106b3c18c212c068ebbc2d506d5434db6b7b3834cc0024a114",
+      "type": "bus_arrived",
+      "stopId": "stop1",
+      "status": "complete",
+      "recipientsCount": 3,
+      "deliveredCount": 0,
+      "failedCount": 0
+    },
+    {
+      "key": "ee42f774439aeae9ffadb6e4799ae881671140a2c4ef2e09a214a1affee3d783",
+      "type": "student_boarded",
+      "stopId": "stop1",
+      "status": "complete",
+      "recipientsCount": 3,
+      "deliveredCount": 0,
+      "failedCount": 0
+    }
+  ],
+  "ended": true,
+  "at": "2026-12-07T15:45:43.214Z"
+}

@@ -1,0 +1,5 @@
+#!/bin/sh
+set -eu
+NODE22=/opt/homebrew/opt/node@22/bin/node
+if [ ! -x "$NODE22" ]; then NODE22=node; fi
+exec "$NODE22" "$(dirname "$0")/demo/cli.cjs" stop "$@"

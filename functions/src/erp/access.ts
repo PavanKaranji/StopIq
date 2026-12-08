@@ -12,7 +12,7 @@ import {
   fingerprint,
 } from "./signed";
 import type { IdentityBridge } from "./bridge";
-import type { HttpErpGateway } from "./http";
+import { ErpHttpError, type HttpErpGateway } from "./http";
 
 /** A Firebase phone session is proof of phone control, never proof of a tenant or role. */
 export async function exchangeDriverPhone(
@@ -36,10 +36,16 @@ export async function exchangeDriverPhone(
   const user = await auth.getUser(verified.uid);
   if (user.disabled || user.phoneNumber !== verified.phone_number)
     throw new SignedError("phone_session_revoked", 403);
-  const assertion = await gateway.driverAssertion(
-    scope,
-    verified.phone_number!,
-  );
+  let assertion: string;
+  try {
+    assertion = await gateway.driverAssertion(scope, verified.phone_number!);
+  } catch (error) {
+    // The ERP rejects an absent/revoked phone grant before issuing an assertion.
+    // Preserve that denial for the client; credential failures/outages stay retryable.
+    if (error instanceof ErpHttpError && error.status === 403)
+      throw new SignedError("driver_access_denied", 403);
+    throw error;
+  }
   const data = assertionSchema.parse(
     verifyEnvelope(assertion, "identity", bridge.keys, bridge.audience),
   );

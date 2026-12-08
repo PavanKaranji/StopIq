@@ -1,3 +1,5 @@
+import '../integration/local_demo.dart';
+import 'local_route_diagram.dart';
 import 'dart:ui' as ui;
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
@@ -47,7 +49,7 @@ class _TransportMapState extends State<TransportMap>
     super.initState();
     from = to = widget.bus;
     fromHeading = toHeading = widget.heading;
-    _icons();
+    if (!localDemoEnabled) _icons();
   }
 
   Future<void> _icons() async {
@@ -147,7 +149,7 @@ class _TransportMapState extends State<TransportMap>
   @override
   void didUpdateWidget(covariant TransportMap old) {
     super.didUpdateWidget(old);
-    _icons();
+    if (!localDemoEnabled) _icons();
     if (!setEquals(
       old.extraMarkers.map((m) => m.markerId).toSet(),
       widget.extraMarkers.map((m) => m.markerId).toSet(),
@@ -182,6 +184,15 @@ class _TransportMapState extends State<TransportMap>
 
   @override
   Widget build(BuildContext context) {
+    if (localDemoEnabled) {
+      return LocalRouteDiagram(
+        path: widget.path,
+        stops: widget.stops.map((s) => LatLng(s.lat, s.lng)).toList(),
+        bus: location,
+        heading: widget.heading,
+        fleet: widget.extraMarkers.map((m) => m.position).toList(),
+      );
+    }
     // Tests/unsupported desktop targets display a truthful fallback, never a painted mock map.
     if (!kIsWeb &&
         defaultTargetPlatform != TargetPlatform.android &&

@@ -1,0 +1,45 @@
+{
+  "date": "2026-12-08",
+  "scope": "B4",
+  "node": "22.23.5",
+  "functions": {
+    "build": "passed",
+    "lint": "passed",
+    "emulatorTests": 87,
+    "failed": 0,
+    "durationMs": 90718.075833,
+    "phoneGrantDenialRegression": "passed; ERP 403 -> client 403; ERP 401/503 -> retryable 503"
+  },
+  "erp": {
+    "flagOff": 167,
+    "flagOn": 167,
+    "integrationAndWorker": 30,
+    "postgres": 21,
+    "failed": 0
+  },
+  "flutter": {
+    "sharedAnalyze": "clean",
+    "sharedTestsDefault": 29,
+    "sharedTestsDemoEnabled": 29,
+    "mobileAnalyze": "clean",
+    "mobileTests": 16
+  },
+  "android": {
+    "offlineGradleConfiguration": "passed",
+    "nativeApk": "not run",
+    "attachedDevices": 0
+  },
+  "demoPolicy": {
+    "passed": 5,
+    "failed": 0
+  },
+  "openApi": {
+    "operations": 18,
+    "result": "passed"
+  },
+  "limitations": [
+    "No physical mobile app run or LAN phone reachability test",
+    "No cloud project, Neon, real credentials, SMS or FCM send used",
+    "Local diagram uses real coordinates without Google Maps tiles"
+  ]
+}

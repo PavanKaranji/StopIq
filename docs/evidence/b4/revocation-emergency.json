@@ -1,0 +1,10 @@
+{
+  "node": "v22.23.5",
+  "mode": "emergency",
+  "boundary": "request initiation → cached token denied",
+  "latencyMs": 1074.7855,
+  "deniedAt": 1796658273531,
+  "renewalDenied": true,
+  "uid": "vn_a9dc8820-fd6e-4060-bca7-e89779c2f4fa",
+  "at": "2026-12-07T15:44:33.580Z"
+}

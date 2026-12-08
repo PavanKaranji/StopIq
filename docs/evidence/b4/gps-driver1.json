@@ -1,0 +1,76 @@
+{
+  "node": "v22.23.5",
+  "tripId": "b4-gps-1796703783853",
+  "driver": "vn_d314d66b-f98f-4e25-aeaf-9d30f6b61095",
+  "parent": "vn_3b732ee2-ba02-4eb1-acac-cdf7dfc20542",
+  "points": 61,
+  "etaChanged": true,
+  "parentInboxEntries": 4,
+  "events": [
+    {
+      "key": "1211da1bd35213ea03a1214cc0df32929958e026d3cd6a8d075258faa1f15220",
+      "type": "bus_arrived",
+      "stopId": "stop1",
+      "status": "complete",
+      "recipientsCount": 3,
+      "deliveredCount": 0,
+      "failedCount": 0
+    },
+    {
+      "key": "2a36c9754f3a7481a14987ba4c5053cc67acf6a8d044fd8f97558aa76404a9ed",
+      "type": "bus_arrived",
+      "stopId": "stop2",
+      "status": "complete",
+      "recipientsCount": 3,
+      "deliveredCount": 0,
+      "failedCount": 0
+    },
+    {
+      "key": "3bdf0d7902908839ee1ede9c9f66f993548c0b00cb42f26a61f1032d3d12592a",
+      "type": "student_boarded",
+      "stopId": "stop1",
+      "status": "complete",
+      "recipientsCount": 3,
+      "deliveredCount": 0,
+      "failedCount": 0
+    },
+    {
+      "key": "887368603eab1755732f39898ae9bef013d6f25cdb84bcf8341365c4a2d953b8",
+      "type": "trip_started",
+      "stopId": "",
+      "status": "complete",
+      "recipientsCount": 6,
+      "deliveredCount": 0,
+      "failedCount": 0
+    },
+    {
+      "key": "beff73847cd02d000b16e0fd379cb6fcb883068904b0fae1381a7550cabd7adf",
+      "type": "student_boarded",
+      "stopId": "stop2",
+      "status": "complete",
+      "recipientsCount": 3,
+      "deliveredCount": 0,
+      "failedCount": 0
+    },
+    {
+      "key": "c13eed3dfab1485158a60ba649f4c8205bf6a0158e60ee31aa7d38659bad95f9",
+      "type": "bus_approaching",
+      "stopId": "stop1",
+      "status": "complete",
+      "recipientsCount": 3,
+      "deliveredCount": 0,
+      "failedCount": 0
+    },
+    {
+      "key": "ff3d305ef1140a3adeba2ec16a551d11afb8da5b5726e26e950bd484f8baaead",
+      "type": "bus_approaching",
+      "stopId": "stop2",
+      "status": "complete",
+      "recipientsCount": 3,
+      "deliveredCount": 0,
+      "failedCount": 0
+    }
+  ],
+  "ended": false,
+  "at": "2026-12-08T04:23:38.208Z"
+}

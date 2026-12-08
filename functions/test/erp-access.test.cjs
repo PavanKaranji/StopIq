@@ -137,6 +137,62 @@ test("B3 real emulator phone proof checks tenant and role, rejects forged proof"
     /phone_auth_required/,
   );
 });
+test("B4 phone exchange preserves ERP grant denial but not credential failures or outages", async () => {
+  const { ErpHttpError } = require("../lib/erp/http");
+  const previous = process.env.STOPIQ_ACCESS_ENABLED;
+  process.env.STOPIQ_ACCESS_ENABLED = "true";
+  try {
+    for (const upstream of [403, 401, 503]) {
+      let status,
+        value,
+        minted = false;
+      const denyingGateway = {
+        async driverAssertion() {
+          throw new ErpHttpError(upstream, "request_failed");
+        },
+      };
+      const noMintBridge = {
+        ...bridge,
+        db: state.db,
+        async exchange() {
+          minted = true;
+          throw Error("must not mint");
+        },
+      };
+      await accessHandler("phone", () => ({
+        bridge: noMintBridge,
+        gateway: denyingGateway,
+      }))(
+        {
+          method: "POST",
+          body: f.scope,
+          headers: { authorization: `Bearer ${phoneToken}` },
+        },
+        {
+          setHeader() {},
+          status(n) {
+            status = n;
+            return {
+              json(v) {
+                value = v;
+              },
+            };
+          },
+        },
+      );
+      assert.equal(status, upstream === 403 ? 403 : 503);
+      assert.equal(
+        value.error.code,
+        upstream === 403 ? "driver_access_denied" : "dependency_unavailable",
+      );
+      assert.equal(value.error.retryable, upstream !== 403);
+      assert.equal(minted, false);
+    }
+  } finally {
+    if (previous === undefined) delete process.env.STOPIQ_ACCESS_ENABLED;
+    else process.env.STOPIQ_ACCESS_ENABLED = previous;
+  }
+});
 test("B3 assertions reject expiry/replay and driver revoked mid-trip cannot flush telemetry", async () => {
   const token = f.token("identity");
   const result = await bridge.exchange(token, f.scope);

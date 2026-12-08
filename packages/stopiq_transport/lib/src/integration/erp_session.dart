@@ -1,3 +1,4 @@
+import 'local_demo.dart';
 import 'dart:async';
 import 'dart:convert';
 import 'package:firebase_auth/firebase_auth.dart';
@@ -36,7 +37,9 @@ class SessionHttp {
         base.hasFragment ||
         (base.scheme != 'https' &&
             !(base.scheme == 'http' &&
-                ['127.0.0.1', 'localhost', '::1'].contains(base.host)))) {
+                (['127.0.0.1', 'localhost', '::1'].contains(base.host) ||
+                    (localDemoEnabled &&
+                        localDemoHost(base.host, emulatorHost)))))) {
       throw const SessionFailure(
         422,
         'Configure HTTPS or a loopback emulator endpoint.',
@@ -85,6 +88,7 @@ Future<FirebaseAuth> driverPhoneAuth(FirebaseApp main) async {
   final auth = FirebaseAuth.instanceFor(app: secondary);
   if (useEmulators) {
     await auth.useAuthEmulator(emulatorHost, 9099, automaticHostMapping: false);
+    await auth.setSettings(appVerificationDisabledForTesting: true);
   }
   return auth;
 }

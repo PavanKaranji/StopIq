@@ -1,0 +1,11 @@
+{
+  "node": "v22.23.5",
+  "mode": "erp-api",
+  "boundary": "request initiation \u2192 cached token denied",
+  "latencyMs": 338.503584,
+  "deniedAt": 1796657863361,
+  "renewalDenied": true,
+  "uid": "vn_cf87027a-473f-4b47-85c5-36eb335eb8fe",
+  "at": "2026-12-07T15:37:43.396Z",
+  "limitation": "Earlier script measured cached-token denial correctly but did not classify renewal errors. Use revocation-web.json for explicit renewal-denial proof."
+}

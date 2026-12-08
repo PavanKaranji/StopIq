@@ -1,4 +1,8 @@
 pluginManagement {
+    // B4 local demo builds must fail on missing caches instead of downloading tools.
+    if (System.getenv("STOPIQ_LOCAL_DEMO") == "true") {
+        gradle.startParameter.isOffline = true
+    }
     val flutterSdkPath =
         run {
             val properties = java.util.Properties()

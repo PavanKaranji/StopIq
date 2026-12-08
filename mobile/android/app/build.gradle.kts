@@ -6,7 +6,7 @@ plugins {
     id("kotlin-android")
     // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
     id("dev.flutter.flutter-gradle-plugin")
-    id("com.google.gms.google-services")
+    id("com.google.gms.google-services") apply false
 }
 
 val stopiqDefines: Map<String, String> = (project.findProperty("dart-defines") as String?)
@@ -14,13 +14,17 @@ val stopiqDefines: Map<String, String> = (project.findProperty("dart-defines") a
         val pair = String(Base64.getDecoder().decode(it)).split("=", limit = 2)
         if (pair.size == 2) pair[0] to pair[1] else null
     }?.toMap() ?: emptyMap()
+val stopiqDemo = stopiqDefines["STOPIQ_LOCAL_DEMO"] == "true" &&
+    stopiqDefines["USE_FIREBASE_EMULATORS"] == "true"
+if (!stopiqDemo) apply(plugin = "com.google.gms.google-services")
+
 val stopiqLocal = Properties().apply {
     val file = rootProject.file("local.properties")
     if (file.exists()) file.inputStream().use { load(it) }
 }
 val stopiqSigning = Properties().apply {
     val file = rootProject.file("key.properties")
-    if (file.exists()) file.inputStream().use { load(it) }
+    if (!stopiqDemo && file.exists()) file.inputStream().use { load(it) }
 }
 android {
     namespace = "com.stopiq.stopiq"
@@ -44,7 +48,7 @@ android {
         // For more information, see: https://flutter.dev/to/review-gradle-config.
         minSdk = maxOf(24, flutter.minSdkVersion)
         manifestPlaceholders["firebaseInitEnabled"] = (stopiqDefines["USE_FIREBASE_EMULATORS"] != "true").toString()
-        manifestPlaceholders["googleMapsApiKey"] = stopiqDefines["GOOGLE_MAPS_API_KEY"] ?: stopiqLocal.getProperty("MAPS_API_KEY", "")
+        manifestPlaceholders["googleMapsApiKey"] = if (stopiqDemo) "" else stopiqDefines["GOOGLE_MAPS_API_KEY"] ?: stopiqLocal.getProperty("MAPS_API_KEY", "")
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode
         versionName = flutter.versionName
