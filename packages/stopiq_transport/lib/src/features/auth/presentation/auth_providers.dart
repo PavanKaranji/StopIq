@@ -1,4 +1,3 @@
-import 'package:shared_preferences/shared_preferences.dart';
 import '../../../integration/erp_session.dart';
 import 'package:flutter/material.dart';
 import '../../../notifications/notification_client.dart';
@@ -12,19 +11,21 @@ final authRepositoryProvider = Provider<AuthRepository>((ref) {
   return AuthRepository(
     auth,
     beforeLogout: () async {
-      if (erpAccessEnabled &&
-          await SharedPreferencesAsync().getString(
-                'stopiq.activeTrackingSession',
-              ) !=
-              null) {
-        throw StateError(
-          'Finish the active trip before signing out. Offline GPS points remain on this device.',
-        );
+      Object? failure;
+      // All cleanup paths run; a remote/plugin error cannot retain local auth.
+      try {
+        await ref.read(notificationClientProvider).beforeLogout();
+      } catch (e) {
+        failure = e;
       }
-      await ref.read(notificationClientProvider).beforeLogout();
-      if (erpAccessEnabled) {
-        await ref.read(erpSessionProvider.notifier).logout();
+      try {
+        if (erpAccessEnabled) {
+          await ref.read(erpSessionProvider.notifier).logout();
+        }
+      } catch (e) {
+        failure ??= e;
       }
+      if (failure != null) throw failure;
     },
   );
 });
@@ -130,7 +131,7 @@ Future<void> signOutTransport(BuildContext context, WidgetRef ref) async {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(
-            'Sign out could not remove this device registration. Reconnect and retry: $e',
+            'Signed out on this device. Some cleanup is pending: $e',
           ),
         ),
       );

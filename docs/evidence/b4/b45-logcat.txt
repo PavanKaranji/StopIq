@@ -1,0 +1,692 @@
+--------- beginning of main
+12-09 07:56:26.782  8452  8452 I Zygote  : Process 8452 created for com.stopiq.stopiq
+12-09 07:56:26.782  8452  8452 I m.stopiq.stopiq: Late-enabling -Xcheck:jni
+12-09 07:56:26.834  8452  8452 I m.stopiq.stopiq: Using CollectorTypeCMC GC.
+12-09 07:56:27.014  8452  8452 D nativeloader: Load libframework-connectivity-tiramisu-jni.so using APEX ns com_android_tethering for caller /apex/com.android.tethering/javalib/framework-connectivity-t.jar: ok
+12-09 07:56:27.127  8452  8452 D ApplicationLoaders: Returning zygote-cached class loader: /system/framework/org.apache.http.legacy.jar
+12-09 07:56:27.128  8452  8452 D ApplicationLoaders: Returning zygote-cached class loader: /system_ext/framework/androidx.window.extensions.jar
+12-09 07:56:27.128  8452  8452 D ApplicationLoaders: Returning zygote-cached class loader: /system_ext/framework/androidx.window.sidecar.jar
+12-09 07:56:27.538  8452  8452 D nativeloader: Configuring clns-9 for other apk /data/app/~~TS4OINWEe4OZzpea9RBN_g==/com.stopiq.stopiq-_KMuwYQqjiJSpw5pzoxqww==/base.apk. target_sdk_version=36, uses_libraries=, library_path=/data/app/~~TS4OINWEe4OZzpea9RBN_g==/com.stopiq.stopiq-_KMuwYQqjiJSpw5pzoxqww==/lib/arm64:/data/app/~~TS4OINWEe4OZzpea9RBN_g==/com.stopiq.stopiq-_KMuwYQqjiJSpw5pzoxqww==/base.apk!/lib/arm64-v8a, permitted_path=/data:/mnt/expand:/data/user/0/com.stopiq.stopiq
+12-09 07:56:27.575  8452  8452 V GraphicsEnvironment: Currently set values for:
+12-09 07:56:27.576  8452  8452 V GraphicsEnvironment:   angle_gl_driver_selection_pkgs=[]
+12-09 07:56:27.576  8452  8452 V GraphicsEnvironment:   angle_gl_driver_selection_values=[]
+12-09 07:56:27.576  8452  8452 V GraphicsEnvironment: com.stopiq.stopiq is not listed in per-application setting
+12-09 07:56:27.576  8452  8452 V GraphicsEnvironment: ANGLE allowlist from config: com.dreamgames.royalmatch com.dts.freefiremax com.dxx.firenow com.gramgames.mergedragons com.ludo.king com.mojang.minecraftpe com.my.defense com.nintendo.zaka com.os.airforce com.playrix.fishdomdd.gplay io.teslatech.callbreak jp.konami.prospia net.peakgames.toonblast
+12-09 07:56:27.576  8452  8452 V GraphicsEnvironment: No special selections for ANGLE, returning default driver choice
+12-09 07:56:27.576  8452  8452 V GraphicsEnvironment: Neither updatable production driver nor prerelease driver is supported.
+12-09 07:56:27.584  8452  8452 D FLTFireContextHolder: received application context.
+--------- beginning of system
+12-09 07:56:27.603  8452  8500 I DisplayManager: Choreographer implicitly registered for the refresh rate.
+12-09 07:56:27.626  8452  8452 E ashmem  : Pinning is deprecated since Android Q. Please use trim or other methods.
+12-09 07:56:27.666  8452  8500 I GFXSTREAM: [eglDisplay.cpp(297)] Opening libGLESv1_CM_emulation.so
+12-09 07:56:27.666  8452  8500 I GFXSTREAM: [eglDisplay.cpp(297)] Opening libGLESv2_emulation.so
+12-09 07:56:27.672  8452  8500 W HWUI    : Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+12-09 07:56:27.673  8452  8500 W HWUI    : Failed to initialize 101010-2 format, error = EGL_SUCCESS
+12-09 07:56:27.677  8452  8502 D FlutterJNI: Beginning load of flutter...
+12-09 07:56:27.683  8452  8503 I ResourceExtractor: Found extracted resources res_timestamp-6-1796782501359
+12-09 07:56:27.684  8452  8503 I ResourceExtractor: Resource version mismatch res_timestamp-6-1796783186261
+12-09 07:56:27.798  8452  8502 D nativeloader: Load /data/app/~~TS4OINWEe4OZzpea9RBN_g==/com.stopiq.stopiq-_KMuwYQqjiJSpw5pzoxqww==/base.apk!/lib/arm64-v8a/libflutter.so using class loader ns clns-9 (caller=/data/app/~~TS4OINWEe4OZzpea9RBN_g==/com.stopiq.stopiq-_KMuwYQqjiJSpw5pzoxqww==/base.apk): ok
+12-09 07:56:27.799  8452  8502 D FlutterJNI: flutter (null) was loaded normally!
+12-09 07:56:27.808  8452  8507 D skia    : [SkFontMgr Android Parser] '/product/etc/fonts_customization.xml' could not be opened
+12-09 07:56:28.628  8452  8503 I ResourceExtractor: Extracted baseline resource assets/flutter_assets/kernel_blob.bin
+12-09 07:56:28.632  8452  8503 I ResourceExtractor: Extracted baseline resource assets/flutter_assets/vm_snapshot_data
+12-09 07:56:28.752  8452  8503 I ResourceExtractor: Extracted baseline resource assets/flutter_assets/isolate_snapshot_data
+12-09 07:56:28.796  8452  8452 W IntentUtils: Intent verification failed: The intent Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x30000000 xflg=0x4 cmp=com.stopiq.stopiq/.MainActivity (has extras) } (with extras: [enable-checked-mode, enable-dart-profiling, verify-entry-points]) sent to com.stopiq.stopiq/.MainActivity was not sent by this app. This intent will be IGNORED in release builds to prevent security vulnerabilities. If this launch was internal, see https://docs.flutter.dev/release/breaking-changes/stricter-android-entrypoint-intent-verification for migration options.
+12-09 07:56:28.837  8452  8452 W m.stopiq.stopiq: type=1400 audit(0.0:67): avc:  denied  { read } for  name="max_map_count" dev="proc" ino=50002 scontext=u:r:untrusted_app:s0:c224,c256,c512,c768 tcontext=u:object_r:proc_max_map_count:s0 tclass=file permissive=0 app=com.stopiq.stopiq
+12-09 07:56:28.885  8452  8452 D DesktopExperienceFlags: Toggle override initialized to: false
+12-09 07:56:28.885  8452  8452 D DesktopModeFlags: Toggle override initialized to: OVERRIDE_UNSET
+12-09 07:56:28.945  8452  8508 I flutter : [IMPORTANT:flutter/shell/platform/android/android_context_gl_impeller.cc(105)] Using the Impeller rendering backend (OpenGLES).
+12-09 07:56:29.049  8452  8516 I flutter : The Dart VM service is listening on http://127.0.0.1:39459/0AZI63RqW9E=/
+12-09 07:56:29.243  8452  8452 D FLTFireContextHolder: received application context.
+12-09 07:56:29.263  8452  8452 D FlutterGeolocator: Attaching Geolocator to activity
+12-09 07:56:29.273  8452  8452 D nativeloader: Load /data/app/~~TS4OINWEe4OZzpea9RBN_g==/com.stopiq.stopiq-_KMuwYQqjiJSpw5pzoxqww==/base.apk!/lib/arm64-v8a/libdartjni.so using class loader ns clns-9 (caller=/data/app/~~TS4OINWEe4OZzpea9RBN_g==/com.stopiq.stopiq-_KMuwYQqjiJSpw5pzoxqww==/base.apk!classes10.dex): ok
+12-09 07:56:29.359  8452  8452 I m.stopiq.stopiq: hiddenapi: Accessing hidden method Landroid/view/accessibility/AccessibilityNodeInfo;->getSourceNodeId()J (runtime_flags=0, domain=platform, api=unsupported,test-api) from Lio/flutter/view/AccessibilityViewEmbedder$ReflectionAccessors; (domain=app, TargetSdkVersion=36) using reflection: allowed
+12-09 07:56:29.359  8452  8452 I m.stopiq.stopiq: hiddenapi: Accessing hidden method Landroid/view/accessibility/AccessibilityRecord;->getSourceNodeId()J (runtime_flags=0, domain=platform, api=unsupported) from Lio/flutter/view/AccessibilityViewEmbedder$ReflectionAccessors; (domain=app, TargetSdkVersion=36) using reflection: allowed
+12-09 07:56:29.359  8452  8452 I m.stopiq.stopiq: hiddenapi: Accessing hidden field Landroid/view/accessibility/AccessibilityNodeInfo;->mChildNodeIds:Landroid/util/LongArray; (runtime_flags=0, domain=platform, api=unsupported) from Lio/flutter/view/AccessibilityViewEmbedder$ReflectionAccessors; (domain=app, TargetSdkVersion=36) using reflection: allowed
+12-09 07:56:29.360  8452  8452 I m.stopiq.stopiq: hiddenapi: Accessing hidden method Landroid/util/LongArray;->get(I)J (runtime_flags=0, domain=platform, api=unsupported) from Lio/flutter/view/AccessibilityViewEmbedder$ReflectionAccessors; (domain=app, TargetSdkVersion=36) using reflection: allowed
+12-09 07:56:29.362  8452  8452 D AccessibilityBridge: Setting not found: accessibility_display_inversion_enabled, using default: 0
+12-09 07:56:29.383  8452  8452 D FlutterRenderer: Width is zero. 0,0
+12-09 07:56:29.398  8452  8452 D CompatChangeReporter: Compat change id reported: 377864165; UID 10224; state: ENABLED
+12-09 07:56:29.443  8452  8452 W HWUI    : Unknown dataspace 0
+12-09 07:56:29.498  8452  8452 I Choreographer: Skipped 113 frames!  The application may be doing too much work on its main thread.
+12-09 07:56:29.499  8452  8452 D WindowOnBackDispatcher: setTopOnBackInvokedCallback (unwrapped): android.app.Activity$$ExternalSyntheticLambda0@18aa31
+12-09 07:56:29.503  8452  8452 I WindowExtensionsImpl: Initializing Window Extensions, vendor API level=9, activity embedding enabled=true
+12-09 07:56:29.519  8452  8452 D VRI[MainActivity]: WindowInsets changed: 1080x2400 statusBars:[0,63,0,0] navigationBars:[0,0,0,63] mandatorySystemGestures:[0,63,0,84]
+12-09 07:56:29.520  8452  8452 D FlutterRenderer: Width is zero. 0,0
+12-09 07:56:29.528  8452  8452 D FlutterRenderer: Width is zero. 0,0
+12-09 07:56:29.533  8452  8452 D FlutterJNI: Sending viewport metrics to the engine.
+12-09 07:56:29.599  8452  8452 D FlutterGeolocator: Creating service.
+12-09 07:56:29.600  8452  8452 D FlutterGeolocator: Binding to location service.
+12-09 07:56:29.606  8452  8452 D FlutterGeolocator: Geolocator foreground service connected
+12-09 07:56:29.607  8452  8452 D FlutterGeolocator: Initializing Geolocator services
+12-09 07:56:29.607  8452  8452 D FlutterGeolocator: Flutter engine connected. Connected engine count 1
+12-09 07:56:29.607  8452  8452 D WindowLayoutComponentImpl: Register WindowLayoutInfoListener on Context=com.stopiq.stopiq.MainActivity@36d599b, of which baseContext=android.app.ContextImpl@a864f50
+12-09 07:56:29.621  8452  8452 D FlutterJNI: Sending viewport metrics to the engine.
+12-09 07:56:29.668  8452  8525 I FirebaseApp: Device unlocked: initializing all Firebase APIs for app [DEFAULT]
+12-09 07:56:29.751  8452  8530 W m.stopiq.stopiq: ClassLoaderContext classpath size mismatch. expected=1, found=0 (DLC[];PCL[base.apk*3779975291]{PCL[/system/framework/org.apache.http.legacy.jar*3808638674]#PCL[/system/framework/com.android.location.provider.jar*1880069816]#PCL[/system/framework/com.android.media.remotedisplay.jar*1838754544]#PCL[/system_ext/framework/com.android.extensions.appfunctions.jar*1527718805]#PCL[/system_ext/framework/androidx.window.extensions.jar*27366443]#PCL[/system_ext/framework/androidx.window.sidecar.jar*3917221785]} | DLC[];PCL[])
+12-09 07:56:29.752  8452  8530 I DynamiteModule: Considering local module com.google.android.gms.measurement.dynamite:185 and remote module com.google.android.gms.measurement.dynamite:220
+12-09 07:56:29.753  8452  8530 I DynamiteModule: Selected remote version of com.google.android.gms.measurement.dynamite, version >= 220
+12-09 07:56:29.753  8452  8530 V DynamiteModule: Dynamite loader version >= 2, using loadModule2NoCrashUtils
+12-09 07:56:29.764  8452  8530 W System  : ClassLoader referenced unknown path:
+12-09 07:56:29.764  8452  8530 D nativeloader: Configuring clns-10 for other apk . target_sdk_version=37, uses_libraries=, library_path=/data/app/~~EK1gBcRY5_uThN8Ezs6QEw==/com.google.android.gms-JAujhObmBcfQ8RYMW2tqeA==/lib/arm64:/data/app/~~EK1gBcRY5_uThN8Ezs6QEw==/com.google.android.gms-JAujhObmBcfQ8RYMW2tqeA==/base.apk!/lib/arm64-v8a, permitted_path=/data:/mnt/expand:/data/user/0/com.google.android.gms
+12-09 07:56:29.791  8452  8530 W m.stopiq.stopiq: ClassLoaderContext classpath element checksum mismatch. expected=3779975291, found=1360495420 (DLC[];PCL[base.apk*3779975291]{PCL[/system/framework/org.apache.http.legacy.jar*3808638674]#PCL[/system/framework/com.android.location.provider.jar*1880069816]#PCL[/system/framework/com.android.media.remotedisplay.jar*1838754544]#PCL[/system_ext/framework/com.android.extensions.appfunctions.jar*1527718805]#PCL[/system_ext/framework/androidx.window.extensions.jar*27366443]#PCL[/system_ext/framework/androidx.window.sidecar.jar*3917221785]} | DLC[];PCL[/data/app/~~TS4OINWEe4OZzpea9RBN_g==/com.stopiq.stopiq-_KMuwYQqjiJSpw5pzoxqww==/base.apk*1360495420]{PCL[/system/framework/org.apache.http.legacy.jar*3808638674]#PCL[/system_ext/framework/androidx.window.extensions.jar*27366443]#PCL[/system_ext/framework/androidx.window.sidecar.jar*3917221785]})
+12-09 07:56:29.869  8452  8544 I m.stopiq.stopiq: hiddenapi: Accessing hidden method Ldalvik/system/VMStack;->getStackClass2()Ljava/lang/Class; (runtime_flags=0, domain=core-platform, api=unsupported) from Lm7/aoy; (domain=app, TargetSdkVersion=36) using reflection: allowed
+12-09 07:56:29.874  8452  8544 I PhClient: Shared storage file not found for com.google.android.gms.measurement#com.stopiq.stopiq
+12-09 07:56:29.886  8452  8543 I FA      : App measurement disabled via the manifest
+12-09 07:56:29.890  8452  8543 E m.stopiq.stopiq: No package ID 6b found for resource ID 0x6b0b0013.
+12-09 07:56:29.890  8452  8543 I FA      : App measurement initialized, version: 196014
+12-09 07:56:29.890  8452  8543 I FA      : To enable debug logging run: adb shell setprop log.tag.FA VERBOSE
+12-09 07:56:29.890  8452  8543 I FA      : To enable faster debug mode event logging run:
+12-09 07:56:29.890  8452  8543 I FA      :   adb shell setprop debug.firebase.analytics.app com.stopiq.stopiq
+12-09 07:56:29.899  8452  8543 E FA      : Missing google_app_id. Firebase Analytics disabled. See https://goo.gl/NAOOOI
+12-09 07:56:29.958  8452  8547 I HWUI    : Using FreeType backend (prop=Auto)
+12-09 07:56:30.156  8452  8460 I m.stopiq.stopiq: Compiler allocated 5145KB to compile void android.view.ViewRootImpl.performTraversals()
+12-09 07:56:35.213  8452  8550 D ProfileInstaller: Installing profile for com.stopiq.stopiq
+12-09 07:56:36.870  8452  8461 W m.stopiq.stopiq: userfaultfd: MOVE ioctl seems unsupported: Connection timed out
+12-09 07:57:09.502  8452  8452 I Choreographer: Skipped 30 frames!  The application may be doing too much work on its main thread.
+12-09 07:57:09.623  8452  8452 D FlutterJNI: Sending viewport metrics to the engine.
+12-09 07:57:09.729  8452  8452 D InsetsController: hide(ime())
+12-09 07:57:09.729  8452  8452 I ImeTracker: com.stopiq.stopiq:336a88a7: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+12-09 07:57:46.125  8452  8452 D WindowOnBackDispatcher: setTopOnBackInvokedCallback (unwrapped): io.flutter.embedding.android.FlutterActivity$1@7a125af
+12-09 07:57:48.439  8452  8452 D WindowOnBackDispatcher: setTopOnBackInvokedCallback (unwrapped): android.app.Activity$$ExternalSyntheticLambda0@18aa31
+12-09 07:57:50.686  8452  8452 I ImeTracker: com.stopiq.stopiq:1e92a92f: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser false
+12-09 07:57:50.702  8452  8452 D InsetsController: show(ime())
+12-09 07:57:50.703  8452  8452 D InsetsController: Setting requestedVisibleTypes to 511 (was 503)
+12-09 07:57:50.783  8452  8452 I AssistStructure: Flattened final assist data: 416 bytes, containing 1 windows, 3 views
+12-09 07:57:50.785  8452  8452 D InputConnectionAdaptor: The input method toggled cursor monitoring on
+12-09 07:57:50.869  8452  8452 D WindowOnBackDispatcher: setTopOnBackInvokedCallback (unwrapped): android.view.ImeBackAnimationController@41e0ee4
+12-09 07:57:50.982  8452  8452 W InteractionJankMonitor: Initializing without READ_DEVICE_CONFIG permission. enabled=false, interval=1, missedFrameThreshold=3, frameTimeThreshold=64, package=com.stopiq.stopiq
+12-09 07:57:50.999  8452  8452 D FlutterJNI: Sending viewport metrics to the engine.
+12-09 07:57:51.001  8452  8452 D FlutterJNI: Sending viewport metrics to the engine.
+12-09 07:57:51.012  8452  8452 D FlutterJNI: Sending viewport metrics to the engine.
+12-09 07:57:51.030  8452  8452 D FlutterJNI: Sending viewport metrics to the engine.
+12-09 07:57:51.047  8452  8452 D FlutterJNI: Sending viewport metrics to the engine.
+12-09 07:57:51.075  8452  8452 D FlutterJNI: Sending viewport metrics to the engine.
+12-09 07:57:51.093  8452  8452 D FlutterJNI: Sending viewport metrics to the engine.
+12-09 07:57:51.137  8452  8452 D FlutterJNI: Sending viewport metrics to the engine.
+12-09 07:57:51.167  8452  8452 D FlutterJNI: Sending viewport metrics to the engine.
+12-09 07:57:51.191  8452  8452 I ImeTracker: com.stopiq.stopiq:1e92a92f: onShown
+12-09 07:57:51.192  8452  8452 D FlutterJNI: Sending viewport metrics to the engine.
+12-09 07:57:51.192  8452  8452 D FlutterJNI: Sending viewport metrics to the engine.
+12-09 07:57:52.040  8452  8452 I ImeTracker: com.stopiq.stopiq:b20765ad: onRequestHide at ORIGIN_CLIENT reason HIDE_SOFT_INPUT_REQUEST_HIDE_WITH_CONTROL fromUser true
+12-09 07:57:52.040  8452  8452 D InsetsController: hide(ime())
+12-09 07:57:52.040  8452  8452 D WindowOnBackDispatcher: setTopOnBackInvokedCallback (unwrapped): android.app.Activity$$ExternalSyntheticLambda0@18aa31
+12-09 07:57:52.041  8452  8452 D InsetsController: Setting requestedVisibleTypes to 503 (was 511)
+12-09 07:57:52.056  8452  8452 D FlutterJNI: Sending viewport metrics to the engine.
+12-09 07:57:52.071  8452  8452 D FlutterJNI: Sending viewport metrics to the engine.
+12-09 07:57:52.078  8452  8452 I ImeTracker: system_server:f603e8d0: onCancelled at PHASE_CLIENT_ON_CONTROLS_CHANGED
+12-09 07:57:52.089  8452  8452 D FlutterJNI: Sending viewport metrics to the engine.
+12-09 07:57:52.106  8452  8452 D FlutterJNI: Sending viewport metrics to the engine.
+12-09 07:57:52.122  8452  8452 D FlutterJNI: Sending viewport metrics to the engine.
+12-09 07:57:52.138  8452  8452 D FlutterJNI: Sending viewport metrics to the engine.
+12-09 07:57:52.155  8452  8452 D FlutterJNI: Sending viewport metrics to the engine.
+12-09 07:57:52.172  8452  8452 D FlutterJNI: Sending viewport metrics to the engine.
+12-09 07:57:52.189  8452  8452 D FlutterJNI: Sending viewport metrics to the engine.
+12-09 07:57:52.205  8452  8452 D FlutterJNI: Sending viewport metrics to the engine.
+12-09 07:57:52.222  8452  8452 D FlutterJNI: Sending viewport metrics to the engine.
+12-09 07:57:52.238  8452  8452 D FlutterJNI: Sending viewport metrics to the engine.
+12-09 07:57:52.256  8452  8452 D FlutterJNI: Sending viewport metrics to the engine.
+12-09 07:57:52.272  8452  8452 D FlutterJNI: Sending viewport metrics to the engine.
+12-09 07:57:52.273  8452  8452 D FlutterJNI: Sending viewport metrics to the engine.
+12-09 07:57:52.304  8452  8452 D InputConnectionAdaptor: The input method toggled cursor monitoring on
+12-09 07:57:54.900  8452  8583 I FirebaseApp: Device unlocked: initializing all Firebase APIs for app [DEFAULT]-transport-phone
+12-09 07:57:55.324  8452  8742 W System  : Ignoring header X-Firebase-Locale because its value was null.
+12-09 07:57:55.419  8452  8742 W LocalRequestInterceptor: Error getting App Check token; using placeholder token instead. Error: com.google.firebase.FirebaseException: No AppCheckProvider installed.
+12-09 07:57:59.318  8452  8452 I ImeTracker: com.stopiq.stopiq:22b8c89d: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser false
+12-09 07:57:59.319  8452  8452 D InsetsController: show(ime())
+12-09 07:57:59.322  8452  8452 D InsetsController: Setting requestedVisibleTypes to 511 (was 503)
+12-09 07:57:59.363  8452  8452 D InputConnectionAdaptor: The input method toggled cursor monitoring on
+12-09 07:57:59.365  8452  8452 I AssistStructure: Flattened final assist data: 416 bytes, containing 1 windows, 3 views
+12-09 07:57:59.480  8452  8452 D WindowOnBackDispatcher: setTopOnBackInvokedCallback (unwrapped): android.view.ImeBackAnimationController@41e0ee4
+12-09 07:57:59.698  8452  8452 D FlutterJNI: Sending viewport metrics to the engine.
+12-09 07:57:59.714  8452  8452 D FlutterJNI: Sending viewport metrics to the engine.
+12-09 07:57:59.752  8452  8452 D FlutterJNI: Sending viewport metrics to the engine.
+12-09 07:57:59.765  8452  8452 D FlutterJNI: Sending viewport metrics to the engine.
+12-09 07:57:59.799  8452  8452 D FlutterJNI: Sending viewport metrics to the engine.
+12-09 07:57:59.812  8452  8452 D FlutterJNI: Sending viewport metrics to the engine.
+12-09 07:57:59.847  8452  8452 D FlutterJNI: Sending viewport metrics to the engine.
+12-09 07:57:59.851  8452  8452 D FlutterJNI: Sending viewport metrics to the engine.
+12-09 07:57:59.879  8452  8452 D FlutterJNI: Sending viewport metrics to the engine.
+12-09 07:57:59.903  8452  8452 D FlutterJNI: Sending viewport metrics to the engine.
+12-09 07:57:59.948  8452  8452 I ImeTracker: com.stopiq.stopiq:22b8c89d: onShown
+12-09 07:57:59.948  8452  8452 D FlutterJNI: Sending viewport metrics to the engine.
+12-09 07:57:59.949  8452  8452 D FlutterJNI: Sending viewport metrics to the engine.
+12-09 07:58:00.649  8452  8461 I m.stopiq.stopiq: Background young concurrent mark compact GC freed 4868KB AllocSpace bytes, 1(20KB) LOS objects, 46% free, 4732KB/8896KB, paused 73us,1.006ms total 334.485ms
+12-09 07:58:00.745  8452  8452 I ImeTracker: com.stopiq.stopiq:3bb5bfbb: onRequestHide at ORIGIN_CLIENT reason HIDE_SOFT_INPUT_REQUEST_HIDE_WITH_CONTROL fromUser true
+12-09 07:58:00.745  8452  8452 D InsetsController: hide(ime())
+12-09 07:58:00.745  8452  8452 D WindowOnBackDispatcher: setTopOnBackInvokedCallback (unwrapped): android.app.Activity$$ExternalSyntheticLambda0@18aa31
+12-09 07:58:00.745  8452  8452 D InsetsController: Setting requestedVisibleTypes to 503 (was 511)
+12-09 07:58:00.756  8452  8452 D FlutterJNI: Sending viewport metrics to the engine.
+12-09 07:58:00.772  8452  8452 D FlutterJNI: Sending viewport metrics to the engine.
+12-09 07:58:00.779  8452  8452 I ImeTracker: system_server:fce73185: onCancelled at PHASE_CLIENT_ON_CONTROLS_CHANGED
+12-09 07:58:00.788  8452  8452 D FlutterJNI: Sending viewport metrics to the engine.
+12-09 07:58:00.805  8452  8452 D FlutterJNI: Sending viewport metrics to the engine.
+12-09 07:58:00.822  8452  8452 D FlutterJNI: Sending viewport metrics to the engine.
+12-09 07:58:00.838  8452  8452 D FlutterJNI: Sending viewport metrics to the engine.
+12-09 07:58:00.855  8452  8452 D FlutterJNI: Sending viewport metrics to the engine.
+12-09 07:58:00.872  8452  8452 D FlutterJNI: Sending viewport metrics to the engine.
+12-09 07:58:00.888  8452  8452 D FlutterJNI: Sending viewport metrics to the engine.
+12-09 07:58:00.905  8452  8452 D FlutterJNI: Sending viewport metrics to the engine.
+12-09 07:58:00.922  8452  8452 D FlutterJNI: Sending viewport metrics to the engine.
+12-09 07:58:00.938  8452  8452 D FlutterJNI: Sending viewport metrics to the engine.
+12-09 07:58:00.955  8452  8452 D FlutterJNI: Sending viewport metrics to the engine.
+12-09 07:58:00.972  8452  8452 D FlutterJNI: Sending viewport metrics to the engine.
+12-09 07:58:00.975  8452  8452 D FlutterJNI: Sending viewport metrics to the engine.
+12-09 07:58:00.985  8452  8452 D InputConnectionAdaptor: The input method toggled cursor monitoring on
+12-09 07:58:03.719  8452  8742 W System  : Ignoring header X-Firebase-Locale because its value was null.
+12-09 07:58:03.731  8452  8742 W LocalRequestInterceptor: Error getting App Check token; using placeholder token instead. Error: com.google.firebase.FirebaseException: No AppCheckProvider installed.
+12-09 07:58:03.751  8452  8742 W System  : Ignoring header X-Firebase-Locale because its value was null.
+12-09 07:58:03.760  8452  8742 W LocalRequestInterceptor: Error getting App Check token; using placeholder token instead. Error: com.google.firebase.FirebaseException: No AppCheckProvider installed.
+12-09 07:58:03.884  8452  8742 D FirebaseAuth: Notifying id token listeners about user ( cT9OSrSkw1v3EKFui3qmdlAqTlaK ).
+12-09 07:58:03.892  8452  8742 D FirebaseAuth: Notifying auth state listeners about user ( cT9OSrSkw1v3EKFui3qmdlAqTlaK ).
+12-09 07:58:03.898  8452  8822 W System  : Ignoring header X-Firebase-Locale because its value was null.
+12-09 07:58:03.914  8452  8822 W LocalRequestInterceptor: Error getting App Check token; using placeholder token instead. Error: com.google.firebase.FirebaseException: No AppCheckProvider installed.
+12-09 07:58:03.929  8452  8822 D FirebaseAuth: Notifying id token listeners about user ( cT9OSrSkw1v3EKFui3qmdlAqTlaK ).
+12-09 07:58:04.335  8452  8822 W System  : Ignoring header X-Firebase-Locale because its value was null.
+12-09 07:58:04.343  8452  8822 W LocalRequestInterceptor: Error getting App Check token; using placeholder token instead. Error: com.google.firebase.FirebaseException: No AppCheckProvider installed.
+12-09 07:58:04.347  8452  8822 W System  : Ignoring header X-Firebase-Locale because its value was null.
+12-09 07:58:04.350  8452  8822 W LocalRequestInterceptor: Error getting App Check token; using placeholder token instead. Error: com.google.firebase.FirebaseException: No AppCheckProvider installed.
+12-09 07:58:04.382  8452  8822 D FirebaseAuth: Notifying id token listeners about user ( vn_7f9c1f18-d309-4c65-926d-484c6aa2ef3b ).
+12-09 07:58:04.382  8452  8822 D FirebaseAuth: Notifying auth state listeners about user ( vn_7f9c1f18-d309-4c65-926d-484c6aa2ef3b ).
+12-09 07:58:04.624  8452  8452 I ImeTracker: com.stopiq.stopiq:8b32d5d3: onRequestHide at ORIGIN_CLIENT reason HIDE_SOFT_INPUT fromUser false
+12-09 07:58:04.625  8452  8452 D InsetsController: hide(ime())
+12-09 07:58:04.625  8452  8452 I ImeTracker: com.stopiq.stopiq:8b32d5d3: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+12-09 07:58:04.625  8452  8452 D CompatChangeReporter: Compat change id reported: 395521150; UID 10224; state: ENABLED
+12-09 07:58:04.652  8452  8825 W DynamiteModule: Local module descriptor class for com.google.android.gms.providerinstaller.dynamite not found.
+12-09 07:58:04.665  8452  8825 I DynamiteModule: Considering local module com.google.android.gms.providerinstaller.dynamite:0 and remote module com.google.android.gms.providerinstaller.dynamite:0
+12-09 07:58:04.665  8452  8825 W ProviderInstaller: Failed to load providerinstaller module: No acceptable module com.google.android.gms.providerinstaller.dynamite found. Local version is 0 and remote version is 0.
+12-09 07:58:04.681  8452  8825 D ApplicationLoaders: Returning zygote-cached class loader: /system/framework/org.apache.http.legacy.jar
+12-09 07:58:04.681  8452  8825 D ApplicationLoaders: Returning zygote-cached class loader: /system/framework/com.android.location.provider.jar
+12-09 07:58:04.681  8452  8825 D ApplicationLoaders: Returning zygote-cached class loader: /system/framework/com.android.media.remotedisplay.jar
+12-09 07:58:04.709  8452  8825 D nativeloader: Configuring clns-11 for other apk /system_ext/framework/com.android.extensions.appfunctions.jar. target_sdk_version=37, uses_libraries=ALL, library_path=/data/app/~~EK1gBcRY5_uThN8Ezs6QEw==/com.google.android.gms-JAujhObmBcfQ8RYMW2tqeA==/lib/arm64:/data/app/~~EK1gBcRY5_uThN8Ezs6QEw==/com.google.android.gms-JAujhObmBcfQ8RYMW2tqeA==/base.apk!/lib/arm64-v8a, permitted_path=/data:/mnt/expand:/data/user/0/com.google.android.gms
+12-09 07:58:04.718  8452  8825 D ApplicationLoaders: Returning zygote-cached class loader: /system_ext/framework/androidx.window.extensions.jar
+12-09 07:58:04.718  8452  8825 D ApplicationLoaders: Returning zygote-cached class loader: /system_ext/framework/androidx.window.sidecar.jar
+12-09 07:58:04.726  8452  8825 W m.stopiq.stopiq: Loading /data/app/~~EK1gBcRY5_uThN8Ezs6QEw==/com.google.android.gms-JAujhObmBcfQ8RYMW2tqeA==/oat/arm64/base.odex non-executable as it requires an image which we failed to load
+12-09 07:58:04.736  8452  8825 D nativeloader: Configuring clns-12 for other apk /data/app/~~EK1gBcRY5_uThN8Ezs6QEw==/com.google.android.gms-JAujhObmBcfQ8RYMW2tqeA==/base.apk. target_sdk_version=37, uses_libraries=, library_path=/data/app/~~EK1gBcRY5_uThN8Ezs6QEw==/com.google.android.gms-JAujhObmBcfQ8RYMW2tqeA==/lib/arm64:/data/app/~~EK1gBcRY5_uThN8Ezs6QEw==/com.google.android.gms-JAujhObmBcfQ8RYMW2tqeA==/base.apk!/lib/arm64-v8a, permitted_path=/data:/mnt/expand:/data/user/0/com.google.android.gms
+12-09 07:58:04.864  8452  8830 I hmjw    : Unable to retrieve flag snapshot for com.google.android.gms.providerinstaller#com.stopiq.stopiq, using defaults.
+12-09 07:58:04.866  8452  8825 I ProviderInstaller: Installed default security provider AndroidOpenSSL (via CompatProvider)
+12-09 07:58:04.902  8452  8830 W hmjw    : Failed to update snapshot for com.google.android.gms.providerinstaller#com.stopiq.stopiq flags may be stale.
+12-09 07:58:04.902  8452  8830 W hmjw    : java.io.IOException: Unable to create parent directories of /data/user/0/com.google.android.gms/files/phenotype/shared/com.google.android.gms.providerinstaller#com.stopiq.stopiq.pb
+12-09 07:58:04.902  8452  8830 W hmjw    : 	at ijkj.c(:com.google.android.gms@264633035@26.46.33 (260400-1025939565):36)
+12-09 07:58:04.902  8452  8830 W hmjw    : 	at hmrq.call(:com.google.android.gms@264633035@26.46.33 (260400-1025939565):19)
+12-09 07:58:04.902  8452  8830 W hmjw    : 	at iomt.a(:com.google.android.gms@264633035@26.46.33 (260400-1025939565):3)
+12-09 07:58:04.902  8452  8830 W hmjw    : 	at iolt.run(:com.google.android.gms@264633035@26.46.33 (260400-1025939565):18)
+12-09 07:58:04.902  8452  8830 W hmjw    : 	at iomu.run(:com.google.android.gms@264633035@26.46.33 (260400-1025939565):5)
+12-09 07:58:04.902  8452  8830 W hmjw    : 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:520)
+12-09 07:58:04.902  8452  8830 W hmjw    : 	at java.util.concurrent.FutureTask.run(FutureTask.java:317)
+12-09 07:58:04.902  8452  8830 W hmjw    : 	at java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:348)
+12-09 07:58:04.902  8452  8830 W hmjw    : 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1154)
+12-09 07:58:04.902  8452  8830 W hmjw    : 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:652)
+12-09 07:58:04.902  8452  8830 W hmjw    : 	at java.lang.Thread.run(Thread.java:1563)
+12-09 07:58:25.080  8452  8818 W FirebaseAuth: [SmsRetrieverHelper] Timed out waiting for SMS.
+12-09 07:58:33.059  8452  8822 W System  : Ignoring header X-Firebase-Locale because its value was null.
+12-09 07:58:33.083  8452  8822 W LocalRequestInterceptor: Error getting App Check token; using placeholder token instead. Error: com.google.firebase.FirebaseException: No AppCheckProvider installed.
+12-09 07:58:33.100  8452  8822 D FirebaseAuth: Notifying id token listeners about user ( vn_7f9c1f18-d309-4c65-926d-484c6aa2ef3b ).
+12-09 07:58:33.402  8452  8452 D FirebaseAuth: Notifying id token listeners about a sign-out event.
+12-09 07:58:33.403  8452  8452 D FirebaseAuth: Notifying auth state listeners about a sign-out event.
+12-09 07:58:33.428  8452  8452 D FirebaseAuth: Notifying id token listeners about a sign-out event.
+12-09 07:58:33.430  8452  8452 D FirebaseAuth: Notifying auth state listeners about a sign-out event.
+12-09 07:58:33.497  8452  8452 D FirebaseAuth: Notifying id token listeners about a sign-out event.
+12-09 07:58:33.497  8452  8452 D FirebaseAuth: Notifying auth state listeners about a sign-out event.
+12-09 07:58:33.591  8452  8452 E flutter : [ERROR:flutter/runtime/dart_vm_initializer.cc(40)] Unhandled Exception: Bad state: Sign in first
+12-09 07:58:33.591  8452  8452 E flutter : #1      ProviderElementBase.watch (package:riverpod/src/framework/element.dart:742:20)
+12-09 07:58:33.591  8452  8452 E flutter : #2      tripNotifierProvider.<anonymous closure> (package:stopiq_transport/src/features/driver/presentation/driver_providers.dart:439:9)
+12-09 07:58:33.591  8452  8452 E flutter : #3      ProviderScheduler.vsync.<anonymous closure>.invoke (package:riverpod/src/framework/scheduler.dart:41:15)
+12-09 07:58:33.591  8452  8452 E flutter : #4      _UncontrolledProviderScopeElement.build (package:flutter_riverpod/src/framework.dart:396:12)
+12-09 07:58:33.591  8452  8452 E flutter : #5      ComponentElement.performRebuild (package:flutter/src/widgets/framework.dart:5835:15)
+12-09 07:58:33.591  8452  8452 E flutter : #6      Element.rebuild (package:flutter/src/widgets/framework.dart:5547:7)
+12-09 07:58:33.591  8452  8452 E flutter : #7      BuildScope._tryRebuild (package:flutter/src/widgets/framework.dart:2768:15)
+12-09 07:58:33.591  8452  8452 E flutter : #8      BuildScope._flushDirtyElements (package:flutter/src/widgets/framework.dart:2825:11)
+12-09 07:58:33.591  8452  8452 E flutter : #9      BuildOwner.buildScope (package:flutter/src/widgets/framework.dart:3129:18)
+12-09 07:58:33.591  8452  8452 E flutter : #10     WidgetsBinding.drawFrame (package:flutter/src/widgets/binding.dart:1585:21)
+12-09 07:58:33.591  8452  8452 E flutter : #11     RendererBinding._handlePersistentFrameCallback (package:flutter/src/rendering/binding.dart:558:5)
+12-09 07:58:33.591  8452  8452 E flutter : #12     SchedulerBinding._invokeFrameCallback (package:flutter/src/scheduler/binding.dart:1433:15)
+12-09 07:58:33.591  8452  8452 E flutter : #13     SchedulerBinding.handleDrawFrame (package:flutter/src/scheduler/binding.dart:1348:9)
+12-09 07:58:33.591  8452  8452 E flutter : #14     SchedulerBinding._handleDrawFrame (package:flutter/src/scheduler/binding.dart:1201:5)
+12-09 07:58:33.591  8452  8452 E flutter : #15     _invoke (dart:ui/hooks.dart:441:13)
+12-09 07:58:33.591  8452  8452 E flutter : #16     PlatformDispatcher._drawFrame (dart:ui/platform_dispatcher.dart:453:5)
+12-09 07:58:33.591  8452  8452 E flutter : #17     _drawFrame (dart:ui/hooks.dart:413:31)
+12-09 07:58:33.591  8452  8452 E flutter : #18     driverRepositoryProvider.<anonymous closure> (package:stopiq_transport/src/features/driver/presentation/driver_providers.dart:38:24)
+12-09 07:58:33.591  8452  8452 E flutter : #19     ProviderScheduler.vsync.<anonymous closure>.invoke (package:riverpod/src/framework/scheduler.dart:41:15)
+12-09 07:58:33.591  8452  8452 E flutter : #20     _UncontrolledProviderScopeElement.build (package:flutter_riverpod/src/framework.dart:396:12)
+12-09 07:58:33.591  8452  8452 E flutter : #21     ComponentElement.performRebuild (package:flutter/src/widgets/framework.dart:5835:15)
+12-09 07:58:33.591  8452  8452 E flutter : #22     Element.rebuild (package:flutter/src/widgets/framework.dart:5547:7)
+12-09 07:58:33.591  8452  8452 E flutter : #23     BuildScope._tryRebuild (package:flutter/src/widgets/framework.dart:2768:15)
+12-09 07:58:33.591  8452  8452 E flutter : #24     BuildScope._flushDirtyElements (package:flutter/src/widgets/framework.dart:2825:11)
+12-09 07:58:33.591  8452  8452 E flutter : #25     BuildOwner.buildScope (package:flutter/src/widgets/framework.dart:3129:18)
+12-09 07:58:33.591  8452  8452 E flutter : #26     WidgetsBinding.drawFrame (package:flutter/src/widgets/binding.dart:1585:21)
+12-09 07:58:33.591  8452  8452 E flutter : #27     RendererBinding._handlePersistentFrameCallback (package:flutter/src/rendering/binding.dart:558:5)
+12-09 07:58:33.591  8452  8452 E flutter : #28     SchedulerBinding._invokeFrameCallback (package:flutter/src/scheduler/binding.dart:1433:15)
+12-09 07:58:33.591  8452  8452 E flutter : #29     SchedulerBinding.handleDrawFrame (package:flutter/src/scheduler/binding.dart:1348:9)
+12-09 07:58:33.591  8452  8452 E flutter : #30     SchedulerBinding._handleDrawFrame (package:flutter/src/scheduler/binding.dart:1201:5)
+12-09 07:58:33.591  8452  8452 E flutter : #31     _invoke (dart:ui/hooks.dart:441:13)
+12-09 07:58:33.591  8452  8452 E flutter : #32     PlatformDispatcher._drawFrame (dart:ui/platform_dispatcher.dart:453:5)
+12-09 07:58:33.591  8452  8452 E flutter : #33     _drawFrame (dart:ui/hooks.dart:413:31)
+12-09 07:58:33.591  8452  8452 E flutter :
+12-09 07:58:33.614  8452  8452 E flutter : [ERROR:flutter/runtime/dart_vm_initializer.cc(40)] Unhandled Exception: Bad state: Sign in first
+12-09 07:58:33.614  8452  8452 E flutter : #1      ProviderElementBase.watch (package:riverpod/src/framework/element.dart:742:20)
+12-09 07:58:33.614  8452  8452 E flutter : #2      tripNotifierProvider.<anonymous closure> (package:stopiq_transport/src/features/driver/presentation/driver_providers.dart:439:9)
+12-09 07:58:33.614  8452  8452 E flutter : #3      ProviderScheduler.vsync.<anonymous closure>.invoke (package:riverpod/src/framework/scheduler.dart:41:15)
+12-09 07:58:33.614  8452  8452 E flutter : #4      _UncontrolledProviderScopeElement.build (package:flutter_riverpod/src/framework.dart:396:12)
+12-09 07:58:33.614  8452  8452 E flutter : #5      ComponentElement.performRebuild (package:flutter/src/widgets/framework.dart:5835:15)
+12-09 07:58:33.614  8452  8452 E flutter : #6      Element.rebuild (package:flutter/src/widgets/framework.dart:5547:7)
+12-09 07:58:33.614  8452  8452 E flutter : #7      BuildScope._tryRebuild (package:flutter/src/widgets/framework.dart:2768:15)
+12-09 07:58:33.614  8452  8452 E flutter : #8      BuildScope._flushDirtyElements (package:flutter/src/widgets/framework.dart:2825:11)
+12-09 07:58:33.614  8452  8452 E flutter : #9      BuildOwner.buildScope (package:flutter/src/widgets/framework.dart:3129:18)
+12-09 07:58:33.614  8452  8452 E flutter : #10     WidgetsBinding.drawFrame (package:flutter/src/widgets/binding.dart:1585:21)
+12-09 07:58:33.614  8452  8452 E flutter : #11     RendererBinding._handlePersistentFrameCallback (package:flutter/src/rendering/binding.dart:558:5)
+12-09 07:58:33.614  8452  8452 E flutter : #12     SchedulerBinding._invokeFrameCallback (package:flutter/src/scheduler/binding.dart:1433:15)
+12-09 07:58:33.614  8452  8452 E flutter : #13     SchedulerBinding.handleDrawFrame (package:flutter/src/scheduler/binding.dart:1348:9)
+12-09 07:58:33.614  8452  8452 E flutter : #14     SchedulerBinding._handleDrawFrame (package:flutter/src/scheduler/binding.dart:1201:5)
+12-09 07:58:33.614  8452  8452 E flutter : #15     _invoke (dart:ui/hooks.dart:441:13)
+12-09 07:58:33.614  8452  8452 E flutter : #16     PlatformDispatcher._drawFrame (dart:ui/platform_dispatcher.dart:453:5)
+12-09 07:58:33.614  8452  8452 E flutter : #17     _drawFrame (dart:ui/hooks.dart:413:31)
+12-09 07:58:33.614  8452  8452 E flutter : #18     driverRepositoryProvider.<anonymous closure> (package:stopiq_transport/src/features/driver/presentation/driver_providers.dart:38:24)
+12-09 07:58:33.614  8452  8452 E flutter : #19     ProviderScheduler.vsync.<anonymous closure>.invoke (package:riverpod/src/framework/scheduler.dart:41:15)
+12-09 07:58:33.614  8452  8452 E flutter : #20     _UncontrolledProviderScopeElement.build (package:flutter_riverpod/src/framework.dart:396:12)
+12-09 07:58:33.614  8452  8452 E flutter : #21     ComponentElement.performRebuild (package:flutter/src/widgets/framework.dart:5835:15)
+12-09 07:58:33.614  8452  8452 E flutter : #22     Element.rebuild (package:flutter/src/widgets/framework.dart:5547:7)
+12-09 07:58:33.614  8452  8452 E flutter : #23     BuildScope._tryRebuild (package:flutter/src/widgets/framework.dart:2768:15)
+12-09 07:58:33.614  8452  8452 E flutter : #24     BuildScope._flushDirtyElements (package:flutter/src/widgets/framework.dart:2825:11)
+12-09 07:58:33.614  8452  8452 E flutter : #25     BuildOwner.buildScope (package:flutter/src/widgets/framework.dart:3129:18)
+12-09 07:58:33.614  8452  8452 E flutter : #26     WidgetsBinding.drawFrame (package:flutter/src/widgets/binding.dart:1585:21)
+12-09 07:58:33.614  8452  8452 E flutter : #27     RendererBinding._handlePersistentFrameCallback (package:flutter/src/rendering/binding.dart:558:5)
+12-09 07:58:33.614  8452  8452 E flutter : #28     SchedulerBinding._invokeFrameCallback (package:flutter/src/scheduler/binding.dart:1433:15)
+12-09 07:58:33.614  8452  8452 E flutter : #29     SchedulerBinding.handleDrawFrame (package:flutter/src/scheduler/binding.dart:1348:9)
+12-09 07:58:33.614  8452  8452 E flutter : #30     SchedulerBinding._handleDrawFrame (package:flutter/src/scheduler/binding.dart:1201:5)
+12-09 07:58:33.614  8452  8452 E flutter : #31     _invoke (dart:ui/hooks.dart:441:13)
+12-09 07:58:33.614  8452  8452 E flutter : #32     PlatformDispatcher._drawFrame (dart:ui/platform_dispatcher.dart:453:5)
+12-09 07:58:33.614  8452  8452 E flutter : #33     _drawFrame (dart:ui/hooks.dart:413:31)
+12-09 07:58:33.614  8452  8452 E flutter :
+12-09 07:58:33.721  8452  8452 E flutter : [ERROR:flutter/runtime/dart_vm_initializer.cc(40)] Unhandled Exception: Bad state: Sign in first
+12-09 07:58:33.721  8452  8452 E flutter : #1      ProviderElementBase.watch (package:riverpod/src/framework/element.dart:742:20)
+12-09 07:58:33.721  8452  8452 E flutter : #2      tripNotifierProvider.<anonymous closure> (package:stopiq_transport/src/features/driver/presentation/driver_providers.dart:439:9)
+12-09 07:58:33.721  8452  8452 E flutter : #3      ProviderScheduler.vsync.<anonymous closure>.invoke (package:riverpod/src/framework/scheduler.dart:41:15)
+12-09 07:58:33.721  8452  8452 E flutter : #4      _UncontrolledProviderScopeElement.build (package:flutter_riverpod/src/framework.dart:396:12)
+12-09 07:58:33.721  8452  8452 E flutter : #5      ComponentElement.performRebuild (package:flutter/src/widgets/framework.dart:5835:15)
+12-09 07:58:33.721  8452  8452 E flutter : #6      Element.rebuild (package:flutter/src/widgets/framework.dart:5547:7)
+12-09 07:58:33.721  8452  8452 E flutter : #7      BuildScope._tryRebuild (package:flutter/src/widgets/framework.dart:2768:15)
+12-09 07:58:33.721  8452  8452 E flutter : #8      BuildScope._flushDirtyElements (package:flutter/src/widgets/framework.dart:2825:11)
+12-09 07:58:33.721  8452  8452 E flutter : #9      BuildOwner.buildScope (package:flutter/src/widgets/framework.dart:3129:18)
+12-09 07:58:33.721  8452  8452 E flutter : #10     WidgetsBinding.drawFrame (package:flutter/src/widgets/binding.dart:1585:21)
+12-09 07:58:33.721  8452  8452 E flutter : #11     RendererBinding._handlePersistentFrameCallback (package:flutter/src/rendering/binding.dart:558:5)
+12-09 07:58:33.721  8452  8452 E flutter : #12     SchedulerBinding._invokeFrameCallback (package:flutter/src/scheduler/binding.dart:1433:15)
+12-09 07:58:33.721  8452  8452 E flutter : #13     SchedulerBinding.handleDrawFrame (package:flutter/src/scheduler/binding.dart:1348:9)
+12-09 07:58:33.721  8452  8452 E flutter : #14     SchedulerBinding._handleDrawFrame (package:flutter/src/scheduler/binding.dart:1201:5)
+12-09 07:58:33.721  8452  8452 E flutter : #15     _invoke (dart:ui/hooks.dart:441:13)
+12-09 07:58:33.721  8452  8452 E flutter : #16     PlatformDispatcher._drawFrame (dart:ui/platform_dispatcher.dart:453:5)
+12-09 07:58:33.721  8452  8452 E flutter : #17     _drawFrame (dart:ui/hooks.dart:413:31)
+12-09 07:58:33.721  8452  8452 E flutter : #18     driverRepositoryProvider.<anonymous closure> (package:stopiq_transport/src/features/driver/presentation/driver_providers.dart:38:24)
+12-09 07:58:33.721  8452  8452 E flutter : #19     ProviderScheduler.vsync.<anonymous closure>.invoke (package:riverpod/src/framework/scheduler.dart:41:15)
+12-09 07:58:33.721  8452  8452 E flutter : #20     _UncontrolledProviderScopeElement.build (package:flutter_riverpod/src/framework.dart:396:12)
+12-09 07:58:33.721  8452  8452 E flutter : #21     ComponentElement.performRebuild (package:flutter/src/widgets/framework.dart:5835:15)
+12-09 07:58:33.721  8452  8452 E flutter : #22     Element.rebuild (package:flutter/src/widgets/framework.dart:5547:7)
+12-09 07:58:33.721  8452  8452 E flutter : #23     BuildScope._tryRebuild (package:flutter/src/widgets/framework.dart:2768:15)
+12-09 07:58:33.721  8452  8452 E flutter : #24     BuildScope._flushDirtyElements (package:flutter/src/widgets/framework.dart:2825:11)
+12-09 07:58:33.721  8452  8452 E flutter : #25     BuildOwner.buildScope (package:flutter/src/widgets/framework.dart:3129:18)
+12-09 07:58:33.721  8452  8452 E flutter : #26     WidgetsBinding.drawFrame (package:flutter/src/widgets/binding.dart:1585:21)
+12-09 07:58:33.721  8452  8452 E flutter : #27     RendererBinding._handlePersistentFrameCallback (package:flutter/src/rendering/binding.dart:558:5)
+12-09 07:58:33.721  8452  8452 E flutter : #28     SchedulerBinding._invokeFrameCallback (package:flutter/src/scheduler/binding.dart:1433:15)
+12-09 07:58:33.721  8452  8452 E flutter : #29     SchedulerBinding.handleDrawFrame (package:flutter/src/scheduler/binding.dart:1348:9)
+12-09 07:58:33.721  8452  8452 E flutter : #30     SchedulerBinding._handleDrawFrame (package:flutter/src/scheduler/binding.dart:1201:5)
+12-09 07:58:33.721  8452  8452 E flutter : #31     _invoke (dart:ui/hooks.dart:441:13)
+12-09 07:58:33.721  8452  8452 E flutter : #32     PlatformDispatcher._drawFrame (dart:ui/platform_dispatcher.dart:453:5)
+12-09 07:58:33.721  8452  8452 E flutter : #33     _drawFrame (dart:ui/hooks.dart:413:31)
+12-09 07:58:33.721  8452  8452 E flutter :
+12-09 07:58:33.738  8452  8452 E flutter : [ERROR:flutter/runtime/dart_vm_initializer.cc(40)] Unhandled Exception: Bad state: Sign in first
+12-09 07:58:33.738  8452  8452 E flutter : #1      ProviderElementBase.watch (package:riverpod/src/framework/element.dart:742:20)
+12-09 07:58:33.738  8452  8452 E flutter : #2      tripNotifierProvider.<anonymous closure> (package:stopiq_transport/src/features/driver/presentation/driver_providers.dart:439:9)
+12-09 07:58:33.738  8452  8452 E flutter : #3      ProviderScheduler.vsync.<anonymous closure>.invoke (package:riverpod/src/framework/scheduler.dart:41:15)
+12-09 07:58:33.738  8452  8452 E flutter : #4      _UncontrolledProviderScopeElement.build (package:flutter_riverpod/src/framework.dart:396:12)
+12-09 07:58:33.738  8452  8452 E flutter : #5      ComponentElement.performRebuild (package:flutter/src/widgets/framework.dart:5835:15)
+12-09 07:58:33.738  8452  8452 E flutter : #6      Element.rebuild (package:flutter/src/widgets/framework.dart:5547:7)
+12-09 07:58:33.738  8452  8452 E flutter : #7      BuildScope._tryRebuild (package:flutter/src/widgets/framework.dart:2768:15)
+12-09 07:58:33.738  8452  8452 E flutter : #8      BuildScope._flushDirtyElements (package:flutter/src/widgets/framework.dart:2825:11)
+12-09 07:58:33.738  8452  8452 E flutter : #9      BuildOwner.buildScope (package:flutter/src/widgets/framework.dart:3129:18)
+12-09 07:58:33.738  8452  8452 E flutter : #10     WidgetsBinding.drawFrame (package:flutter/src/widgets/binding.dart:1585:21)
+12-09 07:58:33.738  8452  8452 E flutter : #11     RendererBinding._handlePersistentFrameCallback (package:flutter/src/rendering/binding.dart:558:5)
+12-09 07:58:33.738  8452  8452 E flutter : #12     SchedulerBinding._invokeFrameCallback (package:flutter/src/scheduler/binding.dart:1433:15)
+12-09 07:58:33.738  8452  8452 E flutter : #13     SchedulerBinding.handleDrawFrame (package:flutter/src/scheduler/binding.dart:1348:9)
+12-09 07:58:33.738  8452  8452 E flutter : #14     SchedulerBinding._handleDrawFrame (package:flutter/src/scheduler/binding.dart:1201:5)
+12-09 07:58:33.738  8452  8452 E flutter : #15     _invoke (dart:ui/hooks.dart:441:13)
+12-09 07:58:33.738  8452  8452 E flutter : #16     PlatformDispatcher._drawFrame (dart:ui/platform_dispatcher.dart:453:5)
+12-09 07:58:33.738  8452  8452 E flutter : #17     _drawFrame (dart:ui/hooks.dart:413:31)
+12-09 07:58:33.738  8452  8452 E flutter : #18     driverRepositoryProvider.<anonymous closure> (package:stopiq_transport/src/features/driver/presentation/driver_providers.dart:38:24)
+12-09 07:58:33.738  8452  8452 E flutter : #19     ProviderScheduler.vsync.<anonymous closure>.invoke (package:riverpod/src/framework/scheduler.dart:41:15)
+12-09 07:58:33.738  8452  8452 E flutter : #20     _UncontrolledProviderScopeElement.build (package:flutter_riverpod/src/framework.dart:396:12)
+12-09 07:58:33.738  8452  8452 E flutter : #21     ComponentElement.performRebuild (package:flutter/src/widgets/framework.dart:5835:15)
+12-09 07:58:33.738  8452  8452 E flutter : #22     Element.rebuild (package:flutter/src/widgets/framework.dart:5547:7)
+12-09 07:58:33.738  8452  8452 E flutter : #23     BuildScope._tryRebuild (package:flutter/src/widgets/framework.dart:2768:15)
+12-09 07:58:33.738  8452  8452 E flutter : #24     BuildScope._flushDirtyElements (package:flutter/src/widgets/framework.dart:2825:11)
+12-09 07:58:33.738  8452  8452 E flutter : #25     BuildOwner.buildScope (package:flutter/src/widgets/framework.dart:3129:18)
+12-09 07:58:33.738  8452  8452 E flutter : #26     WidgetsBinding.drawFrame (package:flutter/src/widgets/binding.dart:1585:21)
+12-09 07:58:33.738  8452  8452 E flutter : #27     RendererBinding._handlePersistentFrameCallback (package:flutter/src/rendering/binding.dart:558:5)
+12-09 07:58:33.738  8452  8452 E flutter : #28     SchedulerBinding._invokeFrameCallback (package:flutter/src/scheduler/binding.dart:1433:15)
+12-09 07:58:33.738  8452  8452 E flutter : #29     SchedulerBinding.handleDrawFrame (package:flutter/src/scheduler/binding.dart:1348:9)
+12-09 07:58:33.738  8452  8452 E flutter : #30     SchedulerBinding._handleDrawFrame (package:flutter/src/scheduler/binding.dart:1201:5)
+12-09 07:58:33.738  8452  8452 E flutter : #31     _invoke (dart:ui/hooks.dart:441:13)
+12-09 07:58:33.738  8452  8452 E flutter : #32     PlatformDispatcher._drawFrame (dart:ui/platform_dispatcher.dart:453:5)
+12-09 07:58:33.738  8452  8452 E flutter : #33     _drawFrame (dart:ui/hooks.dart:413:31)
+12-09 07:58:33.738  8452  8452 E flutter :
+12-09 07:58:33.948  8452  8824 W Firestore: (26.4.1) [Firestore]: Listen for QueryWrapper(query=Query(target=Query(tenants/00000000-0000-4000-8000-000000000001/branches/00000000-0000-4000-8000-000000000002/buses where driverId==vn_7f9c1f18-d309-4c65-926d-484c6aa2ef3b order by __name__);limitType=LIMIT_TO_FIRST)) failed: Status{code=PERMISSION_DENIED, description=
+12-09 07:58:33.948  8452  8824 W Firestore: false for 'list' @ L69, false for 'list' @ L82, false for 'list' @ L128, cause=null}
+12-09 07:58:33.951  8452  8824 W Firestore: (26.4.1) [Firestore]: Listen for QueryWrapper(query=Query(target=Query(tenants/00000000-0000-4000-8000-000000000001/branches/00000000-0000-4000-8000-000000000002/users/vn_7f9c1f18-d309-4c65-926d-484c6aa2ef3b/inbox order by -createdAt, -__name__);limitType=LIMIT_TO_FIRST)) failed: Status{code=PERMISSION_DENIED, description=
+12-09 07:58:33.951  8452  8824 W Firestore: false for 'list' @ L44, false for 'list' @ L128, cause=null}
+12-09 07:58:33.954  8452  8824 W Firestore: (26.4.1) [Firestore]: Listen for QueryWrapper(query=Query(target=Query(tenants/00000000-0000-4000-8000-000000000001/branches/00000000-0000-4000-8000-000000000002/routes/route1 order by __name__);limitType=LIMIT_TO_FIRST)) failed: Status{code=PERMISSION_DENIED, description=
+12-09 07:58:33.954  8452  8824 W Firestore: false for 'get' @ L73, false for 'get' @ L82, false for 'get' @ L128, cause=null}
+12-09 07:58:33.957  8452  8824 W Firestore: (26.4.1) [Firestore]: Listen for QueryWrapper(query=Query(target=Query(tenants/00000000-0000-4000-8000-000000000001/branches/00000000-0000-4000-8000-000000000002/students where busId==bus1 and driverId==vn_7f9c1f18-d309-4c65-926d-484c6aa2ef3b order by __name__);limitType=LIMIT_TO_FIRST)) failed: Status{code=PERMISSION_DENIED, description=
+12-09 07:58:33.957  8452  8824 W Firestore: false for 'list' @ L78, false for 'list' @ L82, false for 'list' @ L128, cause=null}
+12-09 07:58:50.338  8452  8452 I ImeTracker: com.stopiq.stopiq:df561ff5: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser false
+12-09 07:58:50.339  8452  8452 D InsetsController: show(ime())
+12-09 07:58:50.339  8452  8452 D InsetsController: Setting requestedVisibleTypes to 511 (was 503)
+12-09 07:58:50.376  8452  8452 D InputConnectionAdaptor: The input method toggled cursor monitoring on
+12-09 07:58:50.379  8452  8452 I AssistStructure: Flattened final assist data: 416 bytes, containing 1 windows, 3 views
+12-09 07:58:50.450  8452  8452 D WindowOnBackDispatcher: setTopOnBackInvokedCallback (unwrapped): android.view.ImeBackAnimationController@41e0ee4
+12-09 07:58:50.506  8452  8452 D FlutterJNI: Sending viewport metrics to the engine.
+12-09 07:58:50.523  8452  8452 D FlutterJNI: Sending viewport metrics to the engine.
+12-09 07:58:50.538  8452  8452 D FlutterJNI: Sending viewport metrics to the engine.
+12-09 07:58:50.556  8452  8452 D FlutterJNI: Sending viewport metrics to the engine.
+12-09 07:58:50.575  8452  8452 D FlutterJNI: Sending viewport metrics to the engine.
+12-09 07:58:50.593  8452  8452 D FlutterJNI: Sending viewport metrics to the engine.
+12-09 07:58:50.607  8452  8452 D FlutterJNI: Sending viewport metrics to the engine.
+12-09 07:58:50.623  8452  8452 D FlutterJNI: Sending viewport metrics to the engine.
+12-09 07:58:50.639  8452  8452 D FlutterJNI: Sending viewport metrics to the engine.
+12-09 07:58:50.659  8452  8452 D FlutterJNI: Sending viewport metrics to the engine.
+12-09 07:58:50.671  8452  8452 D FlutterJNI: Sending viewport metrics to the engine.
+12-09 07:58:50.688  8452  8452 D FlutterJNI: Sending viewport metrics to the engine.
+12-09 07:58:50.705  8452  8452 D FlutterJNI: Sending viewport metrics to the engine.
+12-09 07:58:50.723  8452  8452 I ImeTracker: com.stopiq.stopiq:df561ff5: onShown
+12-09 07:58:50.723  8452  8452 D FlutterJNI: Sending viewport metrics to the engine.
+12-09 07:58:50.724  8452  8452 D FlutterJNI: Sending viewport metrics to the engine.
+12-09 07:58:51.402  8452  8452 I ImeTracker: com.stopiq.stopiq:878f2f21: onRequestHide at ORIGIN_CLIENT reason HIDE_SOFT_INPUT_REQUEST_HIDE_WITH_CONTROL fromUser true
+12-09 07:58:51.403  8452  8452 D InsetsController: hide(ime())
+12-09 07:58:51.403  8452  8452 D WindowOnBackDispatcher: setTopOnBackInvokedCallback (unwrapped): android.app.Activity$$ExternalSyntheticLambda0@18aa31
+12-09 07:58:51.403  8452  8452 D InsetsController: Setting requestedVisibleTypes to 503 (was 511)
+12-09 07:58:51.422  8452  8452 D FlutterJNI: Sending viewport metrics to the engine.
+12-09 07:58:51.439  8452  8452 D FlutterJNI: Sending viewport metrics to the engine.
+12-09 07:58:51.445  8452  8452 I ImeTracker: system_server:3d6332cb: onCancelled at PHASE_CLIENT_ON_CONTROLS_CHANGED
+12-09 07:58:51.455  8452  8452 D FlutterJNI: Sending viewport metrics to the engine.
+12-09 07:58:51.471  8452  8452 D FlutterJNI: Sending viewport metrics to the engine.
+12-09 07:58:51.488  8452  8452 D FlutterJNI: Sending viewport metrics to the engine.
+12-09 07:58:51.505  8452  8452 D FlutterJNI: Sending viewport metrics to the engine.
+12-09 07:58:51.521  8452  8452 D FlutterJNI: Sending viewport metrics to the engine.
+12-09 07:58:51.539  8452  8452 D FlutterJNI: Sending viewport metrics to the engine.
+12-09 07:58:51.555  8452  8452 D FlutterJNI: Sending viewport metrics to the engine.
+12-09 07:58:51.571  8452  8452 D FlutterJNI: Sending viewport metrics to the engine.
+12-09 07:58:51.588  8452  8452 D FlutterJNI: Sending viewport metrics to the engine.
+12-09 07:58:51.605  8452  8452 D FlutterJNI: Sending viewport metrics to the engine.
+12-09 07:58:51.622  8452  8452 D FlutterJNI: Sending viewport metrics to the engine.
+12-09 07:58:51.638  8452  8452 D FlutterJNI: Sending viewport metrics to the engine.
+12-09 07:58:51.645  8452  8452 D FlutterJNI: Sending viewport metrics to the engine.
+12-09 07:58:51.650  8452  8452 D InputConnectionAdaptor: The input method toggled cursor monitoring on
+12-09 07:58:54.265  8452  8452 I ImeTracker: com.stopiq.stopiq:d264e0e2: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser false
+12-09 07:58:54.266  8452  8452 D InsetsController: show(ime())
+12-09 07:58:54.266  8452  8452 D InsetsController: Setting requestedVisibleTypes to 511 (was 503)
+12-09 07:58:54.293  8452  8452 D InputConnectionAdaptor: The input method toggled cursor monitoring on
+12-09 07:58:54.300  8452  8452 I AssistStructure: Flattened final assist data: 416 bytes, containing 1 windows, 3 views
+12-09 07:58:54.340  8452  8452 D WindowOnBackDispatcher: setTopOnBackInvokedCallback (unwrapped): android.view.ImeBackAnimationController@41e0ee4
+12-09 07:58:54.388  8452  8452 D FlutterJNI: Sending viewport metrics to the engine.
+12-09 07:58:54.417  8452  8452 D FlutterJNI: Sending viewport metrics to the engine.
+12-09 07:58:54.421  8452  8452 D FlutterJNI: Sending viewport metrics to the engine.
+12-09 07:58:54.438  8452  8452 D FlutterJNI: Sending viewport metrics to the engine.
+12-09 07:58:54.459  8452  8452 D FlutterJNI: Sending viewport metrics to the engine.
+12-09 07:58:54.471  8452  8452 D FlutterJNI: Sending viewport metrics to the engine.
+12-09 07:58:54.488  8452  8452 D FlutterJNI: Sending viewport metrics to the engine.
+12-09 07:58:54.512  8452  8452 D FlutterJNI: Sending viewport metrics to the engine.
+12-09 07:58:54.523  8452  8452 D FlutterJNI: Sending viewport metrics to the engine.
+12-09 07:58:54.543  8452  8452 D FlutterJNI: Sending viewport metrics to the engine.
+12-09 07:58:54.554  8452  8452 D FlutterJNI: Sending viewport metrics to the engine.
+12-09 07:58:54.571  8452  8452 D FlutterJNI: Sending viewport metrics to the engine.
+12-09 07:58:54.588  8452  8452 D FlutterJNI: Sending viewport metrics to the engine.
+12-09 07:58:54.613  8452  8452 I ImeTracker: com.stopiq.stopiq:d264e0e2: onShown
+12-09 07:58:54.613  8452  8452 D FlutterJNI: Sending viewport metrics to the engine.
+12-09 07:58:54.614  8452  8452 D FlutterJNI: Sending viewport metrics to the engine.
+12-09 07:58:55.230  8452  8452 I ImeTracker: com.stopiq.stopiq:5d9dea33: onRequestHide at ORIGIN_CLIENT reason HIDE_SOFT_INPUT_REQUEST_HIDE_WITH_CONTROL fromUser true
+12-09 07:58:55.230  8452  8452 D InsetsController: hide(ime())
+12-09 07:58:55.230  8452  8452 D WindowOnBackDispatcher: setTopOnBackInvokedCallback (unwrapped): android.app.Activity$$ExternalSyntheticLambda0@18aa31
+12-09 07:58:55.230  8452  8452 D InsetsController: Setting requestedVisibleTypes to 503 (was 511)
+12-09 07:58:55.238  8452  8452 D FlutterJNI: Sending viewport metrics to the engine.
+12-09 07:58:55.255  8452  8452 D FlutterJNI: Sending viewport metrics to the engine.
+12-09 07:58:55.260  8452  8452 I ImeTracker: system_server:e43090d: onCancelled at PHASE_CLIENT_ON_CONTROLS_CHANGED
+12-09 07:58:55.272  8452  8452 D FlutterJNI: Sending viewport metrics to the engine.
+12-09 07:58:55.288  8452  8452 D FlutterJNI: Sending viewport metrics to the engine.
+12-09 07:58:55.305  8452  8452 D FlutterJNI: Sending viewport metrics to the engine.
+12-09 07:58:55.321  8452  8452 D FlutterJNI: Sending viewport metrics to the engine.
+12-09 07:58:55.338  8452  8452 D FlutterJNI: Sending viewport metrics to the engine.
+12-09 07:58:55.355  8452  8452 D FlutterJNI: Sending viewport metrics to the engine.
+12-09 07:58:55.371  8452  8452 D FlutterJNI: Sending viewport metrics to the engine.
+12-09 07:58:55.388  8452  8452 D FlutterJNI: Sending viewport metrics to the engine.
+12-09 07:58:55.405  8452  8452 D FlutterJNI: Sending viewport metrics to the engine.
+12-09 07:58:55.422  8452  8452 D FlutterJNI: Sending viewport metrics to the engine.
+12-09 07:58:55.438  8452  8452 D FlutterJNI: Sending viewport metrics to the engine.
+12-09 07:58:55.455  8452  8452 D FlutterJNI: Sending viewport metrics to the engine.
+12-09 07:58:55.457  8452  8452 D FlutterJNI: Sending viewport metrics to the engine.
+12-09 07:58:55.465  8452  8452 D InputConnectionAdaptor: The input method toggled cursor monitoring on
+12-09 07:59:21.359  8452  8822 W System  : Ignoring header X-Firebase-Locale because its value was null.
+12-09 07:59:21.367  8452  8822 W LocalRequestInterceptor: Error getting App Check token; using placeholder token instead. Error: com.google.firebase.FirebaseException: No AppCheckProvider installed.
+12-09 07:59:21.372  8452  8822 W System  : Ignoring header X-Firebase-Locale because its value was null.
+12-09 07:59:21.380  8452  8822 W LocalRequestInterceptor: Error getting App Check token; using placeholder token instead. Error: com.google.firebase.FirebaseException: No AppCheckProvider installed.
+12-09 07:59:21.385  8452  8822 D FirebaseAuth: Notifying id token listeners about user ( vn_9ba5d1e1-de4b-4f9a-adc7-044ff166180c ).
+12-09 07:59:21.402  8452  8822 D FirebaseAuth: Notifying auth state listeners about user ( vn_9ba5d1e1-de4b-4f9a-adc7-044ff166180c ).
+12-09 07:59:21.513  8452  8452 I ImeTracker: com.stopiq.stopiq:70dbf079: onRequestHide at ORIGIN_CLIENT reason HIDE_SOFT_INPUT fromUser false
+12-09 07:59:21.513  8452  8452 D InsetsController: hide(ime())
+12-09 07:59:21.513  8452  8452 I ImeTracker: com.stopiq.stopiq:70dbf079: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+12-09 07:59:21.633  8452  8824 W Firestore: (26.4.1) [Firestore]: Listen for QueryWrapper(query=Query(target=Query(tenants/00000000-0000-4000-8000-000000000001/branches/00000000-0000-4000-8000-000000000002/buses where driverId==vn_9ba5d1e1-de4b-4f9a-adc7-044ff166180c order by __name__);limitType=LIMIT_TO_FIRST)) failed: Status{code=PERMISSION_DENIED, description=
+12-09 07:59:21.633  8452  8824 W Firestore: evaluation error at L69:24 for 'list' @ L69, false for 'list' @ L82, false for 'list' @ L128, Property guardianUids is undefined on object. for 'list' @ L69, false for 'list' @ L82, false for 'list' @ L128, cause=null}
+12-09 07:59:56.396  8452  8822 W System  : Ignoring header X-Firebase-Locale because its value was null.
+12-09 07:59:56.402  8452  8822 W LocalRequestInterceptor: Error getting App Check token; using placeholder token instead. Error: com.google.firebase.FirebaseException: No AppCheckProvider installed.
+12-09 07:59:56.419  8452  8822 D FirebaseAuth: Notifying id token listeners about user ( vn_9ba5d1e1-de4b-4f9a-adc7-044ff166180c ).
+12-09 07:59:56.729  8452  8452 D FirebaseAuth: Notifying id token listeners about a sign-out event.
+12-09 07:59:56.730  8452  8452 D FirebaseAuth: Notifying auth state listeners about a sign-out event.
+12-09 07:59:56.730  8452  8452 D FirebaseAuth: Notifying id token listeners about a sign-out event.
+12-09 07:59:56.731  8452  8452 D FirebaseAuth: Notifying auth state listeners about a sign-out event.
+12-09 07:59:56.734  8452  8452 D FirebaseAuth: Notifying id token listeners about a sign-out event.
+12-09 07:59:56.734  8452  8452 D FirebaseAuth: Notifying auth state listeners about a sign-out event.
+12-09 07:59:57.247  8452  8824 W Firestore: (26.4.1) [Firestore]: Listen for QueryWrapper(query=Query(target=Query(tenants/00000000-0000-4000-8000-000000000001/branches/00000000-0000-4000-8000-000000000002/buses/bus1 order by __name__);limitType=LIMIT_TO_FIRST)) failed: Status{code=PERMISSION_DENIED, description=
+12-09 07:59:57.247  8452  8824 W Firestore: false for 'get' @ L69, false for 'get' @ L82, false for 'get' @ L128, cause=null}
+12-09 07:59:57.267  8452  8824 W Firestore: (26.4.1) [Firestore]: Listen for QueryWrapper(query=Query(target=Query(tenants/00000000-0000-4000-8000-000000000001/branches/00000000-0000-4000-8000-000000000002/buses/bus2 order by __name__);limitType=LIMIT_TO_FIRST)) failed: Status{code=PERMISSION_DENIED, description=
+12-09 07:59:57.267  8452  8824 W Firestore: false for 'get' @ L69, false for 'get' @ L82, false for 'get' @ L128, cause=null}
+12-09 07:59:57.271  8452  8824 W Firestore: (26.4.1) [Firestore]: Listen for QueryWrapper(query=Query(target=Query(tenants/00000000-0000-4000-8000-000000000001/branches/00000000-0000-4000-8000-000000000002/routes/route2 order by __name__);limitType=LIMIT_TO_FIRST)) failed: Status{code=PERMISSION_DENIED, description=
+12-09 07:59:57.271  8452  8824 W Firestore: false for 'get' @ L73, false for 'get' @ L82, false for 'get' @ L128, cause=null}
+12-09 07:59:57.274  8452  8824 W Firestore: (26.4.1) [Firestore]: Listen for QueryWrapper(query=Query(target=Query(tenants/00000000-0000-4000-8000-000000000001/branches/00000000-0000-4000-8000-000000000002/buses where driverId==vn_9ba5d1e1-de4b-4f9a-adc7-044ff166180c order by __name__);limitType=LIMIT_TO_FIRST)) failed: Status{code=PERMISSION_DENIED, description=
+12-09 07:59:57.274  8452  8824 W Firestore: false for 'list' @ L69, false for 'list' @ L82, false for 'list' @ L128, cause=null}
+12-09 07:59:57.278  8452  8824 W Firestore: (26.4.1) [Firestore]: Listen for QueryWrapper(query=Query(target=Query(tenants/00000000-0000-4000-8000-000000000001/branches/00000000-0000-4000-8000-000000000002/users/vn_9ba5d1e1-de4b-4f9a-adc7-044ff166180c/inbox order by -createdAt, -__name__);limitType=LIMIT_TO_FIRST)) failed: Status{code=PERMISSION_DENIED, description=
+12-09 07:59:57.278  8452  8824 W Firestore: false for 'list' @ L44, false for 'list' @ L128, cause=null}
+12-09 07:59:59.206  8452  8452 D WindowOnBackDispatcher: setTopOnBackInvokedCallback (unwrapped): io.flutter.embedding.android.FlutterActivity$1@7a125af
+12-09 08:00:01.821  8452  8452 D WindowOnBackDispatcher: setTopOnBackInvokedCallback (unwrapped): android.app.Activity$$ExternalSyntheticLambda0@18aa31
+12-09 08:00:04.019  8452  8452 I ImeTracker: com.stopiq.stopiq:a86dbd39: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser false
+12-09 08:00:04.020  8452  8452 D InsetsController: show(ime())
+12-09 08:00:04.022  8452  8452 D InsetsController: Setting requestedVisibleTypes to 511 (was 503)
+12-09 08:00:04.103  8452  8452 I AssistStructure: Flattened final assist data: 416 bytes, containing 1 windows, 3 views
+12-09 08:00:04.110  8452  8452 D InputConnectionAdaptor: The input method toggled cursor monitoring on
+12-09 08:00:04.240  8452  8452 D WindowOnBackDispatcher: setTopOnBackInvokedCallback (unwrapped): android.view.ImeBackAnimationController@41e0ee4
+12-09 08:00:04.292  8452  8452 D FlutterJNI: Sending viewport metrics to the engine.
+12-09 08:00:04.306  8452  8452 D FlutterJNI: Sending viewport metrics to the engine.
+12-09 08:00:04.323  8452  8452 D FlutterJNI: Sending viewport metrics to the engine.
+12-09 08:00:04.343  8452  8452 D FlutterJNI: Sending viewport metrics to the engine.
+12-09 08:00:04.356  8452  8452 D FlutterJNI: Sending viewport metrics to the engine.
+12-09 08:00:04.371  8452  8452 D FlutterJNI: Sending viewport metrics to the engine.
+12-09 08:00:04.392  8452  8452 D FlutterJNI: Sending viewport metrics to the engine.
+12-09 08:00:04.405  8452  8452 D FlutterJNI: Sending viewport metrics to the engine.
+12-09 08:00:04.421  8452  8452 D FlutterJNI: Sending viewport metrics to the engine.
+12-09 08:00:04.439  8452  8452 D FlutterJNI: Sending viewport metrics to the engine.
+12-09 08:00:04.463  8452  8452 D FlutterJNI: Sending viewport metrics to the engine.
+12-09 08:00:04.475  8452  8452 D FlutterJNI: Sending viewport metrics to the engine.
+12-09 08:00:04.492  8452  8452 D FlutterJNI: Sending viewport metrics to the engine.
+12-09 08:00:04.507  8452  8452 I ImeTracker: com.stopiq.stopiq:a86dbd39: onShown
+12-09 08:00:04.508  8452  8452 D FlutterJNI: Sending viewport metrics to the engine.
+12-09 08:00:04.511  8452  8452 D FlutterJNI: Sending viewport metrics to the engine.
+12-09 08:00:05.052  8452  8452 I ImeTracker: com.stopiq.stopiq:6de80294: onRequestHide at ORIGIN_CLIENT reason HIDE_SOFT_INPUT_REQUEST_HIDE_WITH_CONTROL fromUser true
+12-09 08:00:05.052  8452  8452 D InsetsController: hide(ime())
+12-09 08:00:05.052  8452  8452 D WindowOnBackDispatcher: setTopOnBackInvokedCallback (unwrapped): android.app.Activity$$ExternalSyntheticLambda0@18aa31
+12-09 08:00:05.053  8452  8452 D InsetsController: Setting requestedVisibleTypes to 503 (was 511)
+12-09 08:00:05.059  8452  8452 D FlutterJNI: Sending viewport metrics to the engine.
+12-09 08:00:05.072  8452  8452 D FlutterJNI: Sending viewport metrics to the engine.
+12-09 08:00:05.088  8452  8452 D FlutterJNI: Sending viewport metrics to the engine.
+12-09 08:00:05.095  8452  8452 I ImeTracker: system_server:9ae1f94c: onCancelled at PHASE_CLIENT_ON_CONTROLS_CHANGED
+12-09 08:00:05.104  8452  8452 D FlutterJNI: Sending viewport metrics to the engine.
+12-09 08:00:05.122  8452  8452 D FlutterJNI: Sending viewport metrics to the engine.
+12-09 08:00:05.138  8452  8452 D FlutterJNI: Sending viewport metrics to the engine.
+12-09 08:00:05.155  8452  8452 D FlutterJNI: Sending viewport metrics to the engine.
+12-09 08:00:05.172  8452  8452 D FlutterJNI: Sending viewport metrics to the engine.
+12-09 08:00:05.188  8452  8452 D FlutterJNI: Sending viewport metrics to the engine.
+12-09 08:00:05.205  8452  8452 D FlutterJNI: Sending viewport metrics to the engine.
+12-09 08:00:05.221  8452  8452 D FlutterJNI: Sending viewport metrics to the engine.
+12-09 08:00:05.238  8452  8452 D FlutterJNI: Sending viewport metrics to the engine.
+12-09 08:00:05.255  8452  8452 D FlutterJNI: Sending viewport metrics to the engine.
+12-09 08:00:05.273  8452  8452 D FlutterJNI: Sending viewport metrics to the engine.
+12-09 08:00:05.275  8452  8452 D FlutterJNI: Sending viewport metrics to the engine.
+12-09 08:00:05.285  8452  8452 D InputConnectionAdaptor: The input method toggled cursor monitoring on
+12-09 08:00:08.327  8452  8822 W System  : Ignoring header X-Firebase-Locale because its value was null.
+12-09 08:00:08.344  8452  8822 W LocalRequestInterceptor: Error getting App Check token; using placeholder token instead. Error: com.google.firebase.FirebaseException: No AppCheckProvider installed.
+12-09 08:00:35.300  8452  8452 I ImeTracker: com.stopiq.stopiq:98df2e30: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser false
+12-09 08:00:35.301  8452  8452 D InsetsController: show(ime())
+12-09 08:00:35.301  8452  8452 D InsetsController: Setting requestedVisibleTypes to 511 (was 503)
+12-09 08:00:35.330  8452  8452 D InputConnectionAdaptor: The input method toggled cursor monitoring on
+12-09 08:00:35.331  8452  8452 I AssistStructure: Flattened final assist data: 416 bytes, containing 1 windows, 3 views
+12-09 08:00:35.352  8452  8452 D WindowOnBackDispatcher: setTopOnBackInvokedCallback (unwrapped): android.view.ImeBackAnimationController@41e0ee4
+12-09 08:00:35.422  8452  8452 D FlutterJNI: Sending viewport metrics to the engine.
+12-09 08:00:35.439  8452  8452 D FlutterJNI: Sending viewport metrics to the engine.
+12-09 08:00:35.455  8452  8452 D FlutterJNI: Sending viewport metrics to the engine.
+12-09 08:00:35.471  8452  8452 D FlutterJNI: Sending viewport metrics to the engine.
+12-09 08:00:35.488  8452  8452 D FlutterJNI: Sending viewport metrics to the engine.
+12-09 08:00:35.505  8452  8452 D FlutterJNI: Sending viewport metrics to the engine.
+12-09 08:00:35.523  8452  8452 D FlutterJNI: Sending viewport metrics to the engine.
+12-09 08:00:35.538  8452  8452 D FlutterJNI: Sending viewport metrics to the engine.
+12-09 08:00:35.559  8452  8452 D FlutterJNI: Sending viewport metrics to the engine.
+12-09 08:00:35.571  8452  8452 D FlutterJNI: Sending viewport metrics to the engine.
+12-09 08:00:35.588  8452  8452 D FlutterJNI: Sending viewport metrics to the engine.
+12-09 08:00:35.605  8452  8452 D FlutterJNI: Sending viewport metrics to the engine.
+12-09 08:00:35.622  8452  8452 D FlutterJNI: Sending viewport metrics to the engine.
+12-09 08:00:35.640  8452  8452 I ImeTracker: com.stopiq.stopiq:98df2e30: onShown
+12-09 08:00:35.640  8452  8452 D FlutterJNI: Sending viewport metrics to the engine.
+12-09 08:00:35.640  8452  8452 D FlutterJNI: Sending viewport metrics to the engine.
+12-09 08:00:36.153  8452  8452 I ImeTracker: com.stopiq.stopiq:b5267915: onRequestHide at ORIGIN_CLIENT reason HIDE_SOFT_INPUT_REQUEST_HIDE_WITH_CONTROL fromUser true
+12-09 08:00:36.153  8452  8452 D InsetsController: hide(ime())
+12-09 08:00:36.154  8452  8452 D WindowOnBackDispatcher: setTopOnBackInvokedCallback (unwrapped): android.app.Activity$$ExternalSyntheticLambda0@18aa31
+12-09 08:00:36.155  8452  8452 D InsetsController: Setting requestedVisibleTypes to 503 (was 511)
+12-09 08:00:36.172  8452  8452 D FlutterJNI: Sending viewport metrics to the engine.
+12-09 08:00:36.189  8452  8452 D FlutterJNI: Sending viewport metrics to the engine.
+12-09 08:00:36.191  8452  8452 I ImeTracker: system_server:7772f3a7: onCancelled at PHASE_CLIENT_ON_CONTROLS_CHANGED
+12-09 08:00:36.205  8452  8452 D FlutterJNI: Sending viewport metrics to the engine.
+12-09 08:00:36.221  8452  8452 D FlutterJNI: Sending viewport metrics to the engine.
+12-09 08:00:36.238  8452  8452 D FlutterJNI: Sending viewport metrics to the engine.
+12-09 08:00:36.255  8452  8452 D FlutterJNI: Sending viewport metrics to the engine.
+12-09 08:00:36.272  8452  8452 D FlutterJNI: Sending viewport metrics to the engine.
+12-09 08:00:36.288  8452  8452 D FlutterJNI: Sending viewport metrics to the engine.
+12-09 08:00:36.305  8452  8452 D FlutterJNI: Sending viewport metrics to the engine.
+12-09 08:00:36.321  8452  8452 D FlutterJNI: Sending viewport metrics to the engine.
+12-09 08:00:36.339  8452  8452 D FlutterJNI: Sending viewport metrics to the engine.
+12-09 08:00:36.356  8452  8452 D FlutterJNI: Sending viewport metrics to the engine.
+12-09 08:00:36.371  8452  8452 D FlutterJNI: Sending viewport metrics to the engine.
+12-09 08:00:36.388  8452  8452 D FlutterJNI: Sending viewport metrics to the engine.
+12-09 08:00:36.391  8452  8452 D FlutterJNI: Sending viewport metrics to the engine.
+12-09 08:00:36.399  8452  8452 D InputConnectionAdaptor: The input method toggled cursor monitoring on
+12-09 08:00:37.999  8452  8744 W FirebaseAuth: [SmsRetrieverHelper] Timed out waiting for SMS.
+12-09 08:00:39.286  8452  8822 W System  : Ignoring header X-Firebase-Locale because its value was null.
+12-09 08:00:39.311  8452  8822 W LocalRequestInterceptor: Error getting App Check token; using placeholder token instead. Error: com.google.firebase.FirebaseException: No AppCheckProvider installed.
+12-09 08:00:39.318  8452  8822 W System  : Ignoring header X-Firebase-Locale because its value was null.
+12-09 08:00:39.327  8452  8822 W LocalRequestInterceptor: Error getting App Check token; using placeholder token instead. Error: com.google.firebase.FirebaseException: No AppCheckProvider installed.
+12-09 08:00:39.344  8452  8822 D FirebaseAuth: Notifying id token listeners about user ( cT9OSrSkw1v3EKFui3qmdlAqTlaK ).
+12-09 08:00:39.346  8452  8822 D FirebaseAuth: Notifying auth state listeners about user ( cT9OSrSkw1v3EKFui3qmdlAqTlaK ).
+12-09 08:00:39.348  8452  9435 W System  : Ignoring header X-Firebase-Locale because its value was null.
+12-09 08:00:39.359  8452  9435 W LocalRequestInterceptor: Error getting App Check token; using placeholder token instead. Error: com.google.firebase.FirebaseException: No AppCheckProvider installed.
+12-09 08:00:39.549  8452  9435 W System  : Ignoring header X-Firebase-Locale because its value was null.
+12-09 08:00:39.552  8452  9435 W LocalRequestInterceptor: Error getting App Check token; using placeholder token instead. Error: com.google.firebase.FirebaseException: No AppCheckProvider installed.
+12-09 08:00:39.561  8452  9435 W System  : Ignoring header X-Firebase-Locale because its value was null.
+12-09 08:00:39.565  8452  9435 W LocalRequestInterceptor: Error getting App Check token; using placeholder token instead. Error: com.google.firebase.FirebaseException: No AppCheckProvider installed.
+12-09 08:00:39.571  8452  9435 D FirebaseAuth: Notifying id token listeners about user ( vn_7f9c1f18-d309-4c65-926d-484c6aa2ef3b ).
+12-09 08:00:39.580  8452  9435 D FirebaseAuth: Notifying auth state listeners about user ( vn_7f9c1f18-d309-4c65-926d-484c6aa2ef3b ).
+12-09 08:00:39.883  8452  8452 I ImeTracker: com.stopiq.stopiq:7d4e44c2: onRequestHide at ORIGIN_CLIENT reason HIDE_SOFT_INPUT fromUser false
+12-09 08:00:39.883  8452  8452 D InsetsController: hide(ime())
+12-09 08:00:39.883  8452  8452 I ImeTracker: com.stopiq.stopiq:7d4e44c2: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+12-09 08:00:40.133  8452  8824 W Firestore: (26.4.1) [Firestore]: Listen for QueryWrapper(query=Query(target=Query(tenants/00000000-0000-4000-8000-000000000001/branches/00000000-0000-4000-8000-000000000002/buses/bus2 order by __name__);limitType=LIMIT_TO_FIRST)) failed: Status{code=PERMISSION_DENIED, description=
+12-09 08:00:40.133  8452  8824 W Firestore: evaluation error at L69:24 for 'get' @ L69, false for 'get' @ L82, false for 'get' @ L128, false for 'get' @ L69, false for 'get' @ L82, false for 'get' @ L128, cause=null}
+12-09 08:00:40.208  8452  8461 I m.stopiq.stopiq: Background young concurrent mark compact GC freed 5589KB AllocSpace bytes, 22(760KB) LOS objects, 41% free, 7383KB/12MB, paused 120us,986us total 141.571ms
+12-09 08:01:04.144  8452  9435 W System  : Ignoring header X-Firebase-Locale because its value was null.
+12-09 08:01:04.149  8452  9435 W LocalRequestInterceptor: Error getting App Check token; using placeholder token instead. Error: com.google.firebase.FirebaseException: No AppCheckProvider installed.
+12-09 08:01:04.164  8452  9435 D FirebaseAuth: Notifying id token listeners about user ( vn_7f9c1f18-d309-4c65-926d-484c6aa2ef3b ).
+12-09 08:01:04.499  8452  8452 D FirebaseAuth: Notifying id token listeners about a sign-out event.
+12-09 08:01:04.499  8452  8452 D FirebaseAuth: Notifying auth state listeners about a sign-out event.
+12-09 08:01:04.500  8452  8452 D FirebaseAuth: Notifying id token listeners about a sign-out event.
+12-09 08:01:04.500  8452  8452 D FirebaseAuth: Notifying auth state listeners about a sign-out event.
+12-09 08:01:04.502  8452  8452 D FirebaseAuth: Notifying id token listeners about a sign-out event.
+12-09 08:01:04.502  8452  8452 D FirebaseAuth: Notifying auth state listeners about a sign-out event.
+12-09 08:01:04.720  8452  8452 E flutter : [ERROR:flutter/runtime/dart_vm_initializer.cc(40)] Unhandled Exception: Bad state: Sign in first
+12-09 08:01:04.720  8452  8452 E flutter : #1      ProviderElementBase.watch (package:riverpod/src/framework/element.dart:742:20)
+12-09 08:01:04.720  8452  8452 E flutter : #2      tripNotifierProvider.<anonymous closure> (package:stopiq_transport/src/features/driver/presentation/driver_providers.dart:439:9)
+12-09 08:01:04.720  8452  8452 E flutter : #3      ProviderScheduler.vsync.<anonymous closure>.invoke (package:riverpod/src/framework/scheduler.dart:41:15)
+12-09 08:01:04.720  8452  8452 E flutter : #4      _UncontrolledProviderScopeElement.build (package:flutter_riverpod/src/framework.dart:396:12)
+12-09 08:01:04.720  8452  8452 E flutter : #5      ComponentElement.performRebuild (package:flutter/src/widgets/framework.dart:5835:15)
+12-09 08:01:04.720  8452  8452 E flutter : #6      Element.rebuild (package:flutter/src/widgets/framework.dart:5547:7)
+12-09 08:01:04.720  8452  8452 E flutter : #7      BuildScope._tryRebuild (package:flutter/src/widgets/framework.dart:2768:15)
+12-09 08:01:04.720  8452  8452 E flutter : #8      BuildScope._flushDirtyElements (package:flutter/src/widgets/framework.dart:2825:11)
+12-09 08:01:04.720  8452  8452 E flutter : #9      BuildOwner.buildScope (package:flutter/src/widgets/framework.dart:3129:18)
+12-09 08:01:04.720  8452  8452 E flutter : #10     WidgetsBinding.drawFrame (package:flutter/src/widgets/binding.dart:1585:21)
+12-09 08:01:04.720  8452  8452 E flutter : #11     RendererBinding._handlePersistentFrameCallback (package:flutter/src/rendering/binding.dart:558:5)
+12-09 08:01:04.720  8452  8452 E flutter : #12     SchedulerBinding._invokeFrameCallback (package:flutter/src/scheduler/binding.dart:1433:15)
+12-09 08:01:04.720  8452  8452 E flutter : #13     SchedulerBinding.handleDrawFrame (package:flutter/src/scheduler/binding.dart:1348:9)
+12-09 08:01:04.720  8452  8452 E flutter : #14     SchedulerBinding._handleDrawFrame (package:flutter/src/scheduler/binding.dart:1201:5)
+12-09 08:01:04.720  8452  8452 E flutter : #15     _invoke (dart:ui/hooks.dart:441:13)
+12-09 08:01:04.720  8452  8452 E flutter : #16     PlatformDispatcher._drawFrame (dart:ui/platform_dispatcher.dart:453:5)
+12-09 08:01:04.720  8452  8452 E flutter : #17     _drawFrame (dart:ui/hooks.dart:413:31)
+12-09 08:01:04.720  8452  8452 E flutter : #18     driverRepositoryProvider.<anonymous closure> (package:stopiq_transport/src/features/driver/presentation/driver_providers.dart:38:24)
+12-09 08:01:04.720  8452  8452 E flutter : #19     ProviderScheduler.vsync.<anonymous closure>.invoke (package:riverpod/src/framework/scheduler.dart:41:15)
+12-09 08:01:04.720  8452  8452 E flutter : #20     _UncontrolledProviderScopeElement.build (package:flutter_riverpod/src/framework.dart:396:12)
+12-09 08:01:04.720  8452  8452 E flutter : #21     ComponentElement.performRebuild (package:flutter/src/widgets/framework.dart:5835:15)
+12-09 08:01:04.720  8452  8452 E flutter : #22     Element.rebuild (package:flutter/src/widgets/framework.dart:5547:7)
+12-09 08:01:04.720  8452  8452 E flutter : #23     BuildScope._tryRebuild (package:flutter/src/widgets/framework.dart:2768:15)
+12-09 08:01:04.720  8452  8452 E flutter : #24     BuildScope._flushDirtyElements (package:flutter/src/widgets/framework.dart:2825:11)
+12-09 08:01:04.720  8452  8452 E flutter : #25     BuildOwner.buildScope (package:flutter/src/widgets/framework.dart:3129:18)
+12-09 08:01:04.720  8452  8452 E flutter : #26     WidgetsBinding.drawFrame (package:flutter/src/widgets/binding.dart:1585:21)
+12-09 08:01:04.720  8452  8452 E flutter : #27     RendererBinding._handlePersistentFrameCallback (package:flutter/src/rendering/binding.dart:558:5)
+12-09 08:01:04.720  8452  8452 E flutter : #28     SchedulerBinding._invokeFrameCallback (package:flutter/src/scheduler/binding.dart:1433:15)
+12-09 08:01:04.720  8452  8452 E flutter : #29     SchedulerBinding.handleDrawFrame (package:flutter/src/scheduler/binding.dart:1348:9)
+12-09 08:01:04.720  8452  8452 E flutter : #30     SchedulerBinding._handleDrawFrame (package:flutter/src/scheduler/binding.dart:1201:5)
+12-09 08:01:04.720  8452  8452 E flutter : #31     _invoke (dart:ui/hooks.dart:441:13)
+12-09 08:01:04.720  8452  8452 E flutter : #32     PlatformDispatcher._drawFrame (dart:ui/platform_dispatcher.dart:453:5)
+12-09 08:01:04.720  8452  8452 E flutter : #33     _drawFrame (dart:ui/hooks.dart:413:31)
+12-09 08:01:04.720  8452  8452 E flutter :
+12-09 08:01:04.740  8452  8452 E flutter : [ERROR:flutter/runtime/dart_vm_initializer.cc(40)] Unhandled Exception: Bad state: Sign in first
+12-09 08:01:04.740  8452  8452 E flutter : #1      ProviderElementBase.watch (package:riverpod/src/framework/element.dart:742:20)
+12-09 08:01:04.740  8452  8452 E flutter : #2      tripNotifierProvider.<anonymous closure> (package:stopiq_transport/src/features/driver/presentation/driver_providers.dart:439:9)
+12-09 08:01:04.740  8452  8452 E flutter : #3      ProviderScheduler.vsync.<anonymous closure>.invoke (package:riverpod/src/framework/scheduler.dart:41:15)
+12-09 08:01:04.740  8452  8452 E flutter : #4      _UncontrolledProviderScopeElement.build (package:flutter_riverpod/src/framework.dart:396:12)
+12-09 08:01:04.740  8452  8452 E flutter : #5      ComponentElement.performRebuild (package:flutter/src/widgets/framework.dart:5835:15)
+12-09 08:01:04.740  8452  8452 E flutter : #6      Element.rebuild (package:flutter/src/widgets/framework.dart:5547:7)
+12-09 08:01:04.740  8452  8452 E flutter : #7      BuildScope._tryRebuild (package:flutter/src/widgets/framework.dart:2768:15)
+12-09 08:01:04.740  8452  8452 E flutter : #8      BuildScope._flushDirtyElements (package:flutter/src/widgets/framework.dart:2825:11)
+12-09 08:01:04.740  8452  8452 E flutter : #9      BuildOwner.buildScope (package:flutter/src/widgets/framework.dart:3129:18)
+12-09 08:01:04.740  8452  8452 E flutter : #10     WidgetsBinding.drawFrame (package:flutter/src/widgets/binding.dart:1585:21)
+12-09 08:01:04.740  8452  8452 E flutter : #11     RendererBinding._handlePersistentFrameCallback (package:flutter/src/rendering/binding.dart:558:5)
+12-09 08:01:04.740  8452  8452 E flutter : #12     SchedulerBinding._invokeFrameCallback (package:flutter/src/scheduler/binding.dart:1433:15)
+12-09 08:01:04.740  8452  8452 E flutter : #13     SchedulerBinding.handleDrawFrame (package:flutter/src/scheduler/binding.dart:1348:9)
+12-09 08:01:04.740  8452  8452 E flutter : #14     SchedulerBinding._handleDrawFrame (package:flutter/src/scheduler/binding.dart:1201:5)
+12-09 08:01:04.740  8452  8452 E flutter : #15     _invoke (dart:ui/hooks.dart:441:13)
+12-09 08:01:04.740  8452  8452 E flutter : #16     PlatformDispatcher._drawFrame (dart:ui/platform_dispatcher.dart:453:5)
+12-09 08:01:04.740  8452  8452 E flutter : #17     _drawFrame (dart:ui/hooks.dart:413:31)
+12-09 08:01:04.740  8452  8452 E flutter : #18     driverRepositoryProvider.<anonymous closure> (package:stopiq_transport/src/features/driver/presentation/driver_providers.dart:38:24)
+12-09 08:01:04.740  8452  8452 E flutter : #19     ProviderScheduler.vsync.<anonymous closure>.invoke (package:riverpod/src/framework/scheduler.dart:41:15)
+12-09 08:01:04.740  8452  8452 E flutter : #20     _UncontrolledProviderScopeElement.build (package:flutter_riverpod/src/framework.dart:396:12)
+12-09 08:01:04.740  8452  8452 E flutter : #21     ComponentElement.performRebuild (package:flutter/src/widgets/framework.dart:5835:15)
+12-09 08:01:04.740  8452  8452 E flutter : #22     Element.rebuild (package:flutter/src/widgets/framework.dart:5547:7)
+12-09 08:01:04.740  8452  8452 E flutter : #23     BuildScope._tryRebuild (package:flutter/src/widgets/framework.dart:2768:15)
+12-09 08:01:04.740  8452  8452 E flutter : #24     BuildScope._flushDirtyElements (package:flutter/src/widgets/framework.dart:2825:11)
+12-09 08:01:04.740  8452  8452 E flutter : #25     BuildOwner.buildScope (package:flutter/src/widgets/framework.dart:3129:18)
+12-09 08:01:04.740  8452  8452 E flutter : #26     WidgetsBinding.drawFrame (package:flutter/src/widgets/binding.dart:1585:21)
+12-09 08:01:04.740  8452  8452 E flutter : #27     RendererBinding._handlePersistentFrameCallback (package:flutter/src/rendering/binding.dart:558:5)
+12-09 08:01:04.740  8452  8452 E flutter : #28     SchedulerBinding._invokeFrameCallback (package:flutter/src/scheduler/binding.dart:1433:15)
+12-09 08:01:04.740  8452  8452 E flutter : #29     SchedulerBinding.handleDrawFrame (package:flutter/src/scheduler/binding.dart:1348:9)
+12-09 08:01:04.740  8452  8452 E flutter : #30     SchedulerBinding._handleDrawFrame (package:flutter/src/scheduler/binding.dart:1201:5)
+12-09 08:01:04.740  8452  8452 E flutter : #31     _invoke (dart:ui/hooks.dart:441:13)
+12-09 08:01:04.740  8452  8452 E flutter : #32     PlatformDispatcher._drawFrame (dart:ui/platform_dispatcher.dart:453:5)
+12-09 08:01:04.740  8452  8452 E flutter : #33     _drawFrame (dart:ui/hooks.dart:413:31)
+12-09 08:01:04.740  8452  8452 E flutter :
+12-09 08:01:05.010  8452  9459 W Firestore: (26.4.1) [Firestore]: Listen for QueryWrapper(query=Query(target=Query(tenants/00000000-0000-4000-8000-000000000001/branches/00000000-0000-4000-8000-000000000002/buses where driverId==vn_7f9c1f18-d309-4c65-926d-484c6aa2ef3b order by __name__);limitType=LIMIT_TO_FIRST)) failed: Status{code=PERMISSION_DENIED, description=
+12-09 08:01:05.010  8452  9459 W Firestore: false for 'list' @ L69, false for 'list' @ L82, false for 'list' @ L128, cause=null}
+12-09 08:01:05.046  8452  9459 W Firestore: (26.4.1) [Firestore]: Listen for QueryWrapper(query=Query(target=Query(tenants/00000000-0000-4000-8000-000000000001/branches/00000000-0000-4000-8000-000000000002/users/vn_7f9c1f18-d309-4c65-926d-484c6aa2ef3b/inbox order by -createdAt, -__name__);limitType=LIMIT_TO_FIRST)) failed: Status{code=PERMISSION_DENIED, description=
+12-09 08:01:05.046  8452  9459 W Firestore: false for 'list' @ L44, false for 'list' @ L128, cause=null}
+12-09 08:01:05.049  8452  9459 W Firestore: (26.4.1) [Firestore]: Listen for QueryWrapper(query=Query(target=Query(tenants/00000000-0000-4000-8000-000000000001/branches/00000000-0000-4000-8000-000000000002/routes/route1 order by __name__);limitType=LIMIT_TO_FIRST)) failed: Status{code=PERMISSION_DENIED, description=
+12-09 08:01:05.049  8452  9459 W Firestore: false for 'get' @ L73, false for 'get' @ L82, false for 'get' @ L128, cause=null}
+12-09 08:01:05.056  8452  9459 W Firestore: (26.4.1) [Firestore]: Listen for QueryWrapper(query=Query(target=Query(tenants/00000000-0000-4000-8000-000000000001/branches/00000000-0000-4000-8000-000000000002/students where busId==bus1 and driverId==vn_7f9c1f18-d309-4c65-926d-484c6aa2ef3b order by __name__);limitType=LIMIT_TO_FIRST)) failed: Status{code=PERMISSION_DENIED, description=
+12-09 08:01:05.056  8452  9459 W Firestore: false for 'list' @ L78, false for 'list' @ L82, false for 'list' @ L128, cause=null}

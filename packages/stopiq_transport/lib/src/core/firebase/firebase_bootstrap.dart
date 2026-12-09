@@ -1,3 +1,4 @@
+import 'firebase_apps.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:cloud_functions/cloud_functions.dart';
 import 'package:firebase_auth/firebase_auth.dart';
@@ -44,7 +45,7 @@ class TransportFirebase {
         'Emulator bootstrap requires explicit demo-stopiq options',
       );
     }
-    final app = await Firebase.initializeApp(options: options);
+    final app = await FirebaseApps.getOrCreate(options: options);
     final clients = TransportFirebase._(app, databaseUrl, emulator);
     if (emulator) {
       await clients.auth.useAuthEmulator(

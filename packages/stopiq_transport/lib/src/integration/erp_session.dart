@@ -1,3 +1,5 @@
+import 'package:shared_preferences/shared_preferences.dart';
+import '../core/firebase/firebase_apps.dart';
 import 'local_demo.dart';
 import 'tenant_context.dart';
 import 'dart:async';
@@ -84,12 +86,10 @@ class SessionHttp {
 
 Future<FirebaseAuth> driverPhoneAuth(FirebaseApp main) async {
   final name = '${main.name}-transport-phone';
-  FirebaseApp secondary;
-  try {
-    secondary = Firebase.app(name);
-  } catch (_) {
-    secondary = await Firebase.initializeApp(name: name, options: main.options);
-  }
+  final secondary = await FirebaseApps.getOrCreate(
+    name: name,
+    options: main.options,
+  );
   final auth = FirebaseAuth.instanceFor(app: secondary);
   if (useEmulators) {
     await auth.useAuthEmulator(emulatorHost, 9099, automaticHostMapping: false);
@@ -104,6 +104,7 @@ Future<Map<String, dynamic>> exchangeDriverSession(
   String branchId, {
   SessionHttp? api,
   FirebaseAuth? phoneProof,
+  bool Function()? cancelled,
 }) async {
   final proof = phoneProof ?? await driverPhoneAuth(main.app);
   final user = proof.currentUser;
@@ -120,6 +121,9 @@ Future<Map<String, dynamic>> exchangeDriverSession(
     {'tenantId': tenantId, 'branchId': branchId},
     bearer: token,
   );
+  if (cancelled?.call() == true) {
+    throw StateError('Session was signed out locally.');
+  }
   if (main.currentUser != null && main.currentUser!.uid != result['uid']) {
     throw const SessionFailure(
       403,
@@ -210,7 +214,8 @@ class ErpSession extends StateNotifier<ErpSessionState> {
   String? _refreshToken, _accessToken;
   String tenantId = '', branchId = '', mode = 'parent';
   String? verificationId;
-  bool _renewing = false;
+  bool _renewing = false, _loggingOut = false;
+  int _generation = 0;
   ErpSession(this.auth, {SessionHttp? api})
     : api = api ?? SessionHttp(),
       super(const ErpSessionState()) {
@@ -227,6 +232,7 @@ class ErpSession extends StateNotifier<ErpSessionState> {
   }
 
   Future<void> login(String email, String password) async {
+    _loggingOut = false;
     state = const ErpSessionState(busy: true);
     try {
       final result = await api.post(_erpOrigin, '/auth/login', {
@@ -236,6 +242,7 @@ class ErpSession extends StateNotifier<ErpSessionState> {
       _accessToken = result['accessToken'] as String;
       _refreshToken = result['refreshToken'] as String;
       await _exchange();
+      await _signedIn();
       state = const ErpSessionState();
     } catch (e) {
       state = ErpSessionState(message: e.toString());
@@ -244,8 +251,16 @@ class ErpSession extends StateNotifier<ErpSessionState> {
   }
 
   Future<void> _exchange() async {
+    final generation = _generation;
+    if (_loggingOut) throw StateError('Session was signed out locally.');
     if (mode == 'driver') {
-      await exchangeDriverSession(auth, tenantId, branchId, api: api);
+      await exchangeDriverSession(
+        auth,
+        tenantId,
+        branchId,
+        api: api,
+        cancelled: () => _loggingOut || generation != _generation,
+      );
       return;
     }
     final a = await api.post(
@@ -259,17 +274,23 @@ class ErpSession extends StateNotifier<ErpSessionState> {
       '/stopiqExchangeErpIdentity',
       {'tenantId': tenantId, 'branchId': branchId, 'assertion': a['assertion']},
     );
+    if (_loggingOut || generation != _generation) {
+      throw StateError('Session was signed out locally.');
+    }
     await auth.signInWithCustomToken(result['customToken'] as String);
   }
 
   Future<void> sendCode(String phone) async {
+    _loggingOut = false;
     final proof = await driverPhoneAuth(auth.app);
     await proof.verifyPhoneNumber(
       phoneNumber: phone,
       verificationCompleted: (credential) async {
+        if (_loggingOut) return;
         try {
           await proof.signInWithCredential(credential);
           await _exchange();
+          await _signedIn();
           state = const ErpSessionState();
         } catch (e) {
           state = ErpSessionState(message: e.toString());
@@ -300,11 +321,21 @@ class ErpSession extends StateNotifier<ErpSessionState> {
       ),
     );
     await _exchange();
+    await _signedIn();
     state = const ErpSessionState();
   }
 
+  Future<void> _signedIn() async {
+    final uid = auth.currentUser?.uid;
+    if (uid != null) {
+      await SharedPreferencesAsync().remove('stopiq.signedOut.$uid');
+    }
+    timer?.cancel();
+    timer = Timer.periodic(const Duration(seconds: 60), (_) => renew());
+  }
+
   Future<void> renew() async {
-    if (_renewing || auth.currentUser == null) return;
+    if (_loggingOut || _renewing || auth.currentUser == null) return;
     _renewing = true;
     try {
       final token = await auth.currentUser!.getIdTokenResult();
@@ -346,24 +377,52 @@ class ErpSession extends StateNotifier<ErpSessionState> {
   }
 
   Future<void> logout() async {
-    if (auth.currentUser != null) {
-      await api.post(
-        _exchangeOrigin,
-        '/stopiqRevokeTransportSession',
-        {},
-        bearer: await auth.currentUser!.getIdToken(true),
+    _loggingOut = true;
+    _generation++;
+    timer?.cancel();
+    final uid = auth.currentUser?.uid;
+    Object? failure;
+    if (uid != null) {
+      await SharedPreferencesAsync().setBool('stopiq.signedOut.$uid', true);
+      try {
+        await api.post(
+          _exchangeOrigin,
+          '/stopiqRevokeTransportSession',
+          {},
+          bearer: await auth.currentUser!
+              .getIdToken(true)
+              .timeout(const Duration(seconds: 8)),
+        );
+      } catch (e) {
+        failure = e;
+      }
+    }
+    try {
+      if (_refreshToken != null) {
+        await api.post(_erpOrigin, '/auth/logout', {
+          'refreshToken': _refreshToken,
+        });
+      }
+    } catch (e) {
+      failure ??= e;
+    }
+    try {
+      // Reuse the app and release its credentials. Deleting it leaves cached
+      // FlutterFire Auth delegates pointing at a deleted native app.
+      await (await driverPhoneAuth(auth.app)).signOut();
+    } catch (e) {
+      failure ??= e;
+    } finally {
+      await auth.signOut();
+      _refreshToken = null;
+      _accessToken = null;
+      verificationId = null;
+      state = ErpSessionState(
+        message: failure == null
+            ? null
+            : 'Signed out on this device. Server session cleanup could not be confirmed.',
       );
     }
-    if (_refreshToken != null) {
-      await api.post(_erpOrigin, '/auth/logout', {
-        'refreshToken': _refreshToken,
-      });
-    }
-    await (await driverPhoneAuth(auth.app)).signOut();
-    await auth.signOut();
-    _refreshToken = null;
-    _accessToken = null;
-    state = const ErpSessionState();
   }
 
   @override

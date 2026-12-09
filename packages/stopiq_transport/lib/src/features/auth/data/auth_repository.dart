@@ -23,8 +23,11 @@ class AuthRepository {
 
   /// Sign out current user.
   Future<void> signOut() async {
-    await beforeLogout?.call();
-    await _auth.signOut();
+    try {
+      await beforeLogout?.call();
+    } finally {
+      await _auth.signOut();
+    }
   }
 
   /// Verify phone number and send OTP code.

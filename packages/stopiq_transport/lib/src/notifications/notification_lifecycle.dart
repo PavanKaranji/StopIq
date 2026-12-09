@@ -24,6 +24,9 @@ class _NotificationLifecycleState extends ConsumerState<NotificationLifecycle>
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) ref.read(notificationClientProvider).retryPending();
+    });
   }
 
   @override
@@ -35,6 +38,7 @@ class _NotificationLifecycleState extends ConsumerState<NotificationLifecycle>
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
     if (state == AppLifecycleState.resumed) {
+      ref.read(notificationClientProvider).retryPending();
       ref.read(notificationClientProvider).refresh();
       ref.read(notificationClientProvider).clearBadge();
     }

@@ -1,3 +1,4 @@
+import '../core/firebase/firebase_apps.dart';
 import '../integration/erp_session.dart';
 import 'package:firebase_app_check/firebase_app_check.dart';
 import 'dart:async';
@@ -162,7 +163,7 @@ Future<void> trackingServiceEntry(ServiceInstance service) async {
   }
   final session = Map<String, dynamic>.from(jsonDecode(raw) as Map),
       options = Map<String, dynamic>.from(session['options'] as Map);
-  final app = await Firebase.initializeApp(
+  final app = await FirebaseApps.getOrCreate(
     name: session['appName'] as String,
     options: FirebaseOptions(
       apiKey: options['apiKey'] as String,
@@ -235,6 +236,16 @@ class TrackingWorker {
   TrackingWorker(this.session, this._emit);
   String get tripId => session['tripId'] as String;
   FirebaseApp get app => Firebase.app(session['appName'] as String);
+  Future<void> _assertNotSignedOut() async {
+    if (await _preferences.getBool('stopiq.signedOut.${session['uid']}') ==
+        true) {
+      throw const SessionFailure(
+        401,
+        'Signed out: GPS remains buffered locally.',
+      );
+    }
+  }
+
   Future<void> start() async {
     if (started) return;
     started = true;
@@ -312,6 +323,7 @@ class TrackingWorker {
       }
       queue = OfflinePointQueue(store!, (point) async {
         if (erpAccessEnabled) {
+          await _assertNotSignedOut();
           await uploadLease!.authorize(
             online: !(await Connectivity().checkConnectivity()).contains(
               ConnectivityResult.none,
@@ -476,6 +488,7 @@ class TrackingWorker {
         return;
       }
       if (erpAccessEnabled) {
+        await _assertNotSignedOut();
         await uploadLease!.authorize(online: true);
         final trip =
             await FirebaseFirestore.instanceFor(

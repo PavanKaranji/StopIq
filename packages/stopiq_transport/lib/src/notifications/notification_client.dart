@@ -1,3 +1,5 @@
+import 'pending_unregister.dart';
+import '../core/firebase/firebase_apps.dart';
 import 'package:flutter/services.dart';
 import 'dart:async';
 import 'dart:convert';
@@ -94,7 +96,7 @@ Future<void> displayTransportMessage(
 
 @pragma('vm:entry-point')
 Future<void> stopiqMessageBackground(RemoteMessage message) async {
-  if (Firebase.apps.isEmpty) await Firebase.initializeApp();
+  if (Firebase.apps.isEmpty) await FirebaseApps.getOrCreate();
   // APNs displays its alert payload. Android uses high-priority data messages
   // so the same category/group presentation works in every app lifecycle state.
   if (defaultTargetPlatform == TargetPlatform.android &&
@@ -131,10 +133,51 @@ class NotificationClient {
   StreamSubscription<String>? rotation;
   StreamSubscription<RemoteMessage>? foreground, opened;
   Timer? retry;
+  Timer? cleanupRetry;
+  Future<void>? cleaning;
   bool initialized = false;
   bool loggingOut = false;
   Future<void>? refreshing;
   Future<void>? initializing;
+  PendingUnregister get pending => PendingUnregister(
+    () => SharedPreferencesAsync().getString('stopiq.pendingUnregister'),
+    (v) => SharedPreferencesAsync().setString('stopiq.pendingUnregister', v),
+  );
+  Future<void> retryPending() {
+    if (!supported) return Future.value();
+    cleanupRetry ??= Timer.periodic(
+      const Duration(seconds: 60),
+      (_) => retryPending(),
+    );
+    return cleaning ??= _retryPending().whenComplete(() => cleaning = null);
+  }
+
+  Future<void> _retryPending() async {
+    try {
+      final prefs = SharedPreferencesAsync();
+      if (await prefs.getBool('stopiq.pendingTokenDelete') == true) {
+        await messaging.deleteToken().timeout(const Duration(seconds: 8));
+        await prefs.remove('stopiq.pendingTokenDelete');
+      }
+      final profile = ref.read(userProfileProvider).valueOrNull;
+      if (profile == null) return;
+      await pending.flush(
+        uid: profile.uid,
+        tenantId: profile.tenantId,
+        branchId: profile.branchId,
+        remove: (id) async {
+          await ref
+              .read(functionsProvider)
+              .httpsCallable('unregisterNotificationDevice')
+              .call({'deviceId': id})
+              .timeout(const Duration(seconds: 8));
+        },
+      );
+    } catch (_) {
+      /* Durable retry stays pending; never bypass authorization. */
+    }
+  }
+
   Future<void> clearBadge() async {
     if (supported && defaultTargetPlatform == TargetPlatform.iOS) {
       await const MethodChannel(
@@ -230,6 +273,11 @@ class NotificationClient {
     if (!supported || ref.read(userProfileProvider).valueOrNull == null) return;
     final registeringUid = ref.read(userProfileProvider).valueOrNull?.uid;
     try {
+      await retryPending();
+      if (await SharedPreferencesAsync().getBool('stopiq.pendingTokenDelete') ==
+          true) {
+        return;
+      }
       await initialize();
       final settings = await messaging.getNotificationSettings();
       if (![
@@ -325,18 +373,33 @@ class NotificationClient {
     }
   }
 
-  /// Host integrations must invoke this BEFORE signing out of their Firebase session.
+  /// Queue before network work. Local sign-out must not depend on this succeeding.
   Future<void> beforeLogout() async {
-    if (!supported) return;
     loggingOut = true;
-    await refreshing;
-    // Fail visibly rather than leave an authenticated device registered after logout.
-    await ref
-        .read(functionsProvider)
-        .httpsCallable('unregisterNotificationDevice')
-        .call({'deviceId': await deviceId()});
-    await SharedPreferencesAsync().remove('stopiqNotificationUid');
-    await messaging.deleteToken();
+    final prefs = SharedPreferencesAsync();
+    await prefs.remove(
+      'stopiqNotificationUid',
+    ); // Blocks stale background display.
+    if (!supported) return;
+    final profile = ref.read(userProfileProvider).valueOrNull;
+    try {
+      await refreshing?.timeout(const Duration(seconds: 8));
+    } catch (_) {
+      /* Logout wins over a stalled registration. */
+    }
+    if (profile != null) {
+      await pending.add({
+        'uid': profile.uid,
+        'tenantId': profile.tenantId,
+        'branchId': profile.branchId,
+        'deviceId': await deviceId(),
+      });
+    }
+    await prefs.setBool('stopiq.pendingTokenDelete', true);
+    // Future accounts use a new registration id, so a delayed unregister can
+    // never delete a later login's registration.
+    await prefs.remove('stopiqNotificationDeviceId');
+    await retryPending();
     await local.cancelAll();
   }
 
@@ -345,5 +408,6 @@ class NotificationClient {
     foreground?.cancel();
     opened?.cancel();
     retry?.cancel();
+    cleanupRetry?.cancel();
   }
 }
