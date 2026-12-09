@@ -127,9 +127,9 @@ void main() {
     await tester.pumpAndSettle();
 
     // Verify we are on the login screen
-    expect(find.text('Sign In'), findsNWidgets(2));
-    expect(find.text('School Transport Operating System'), findsOneWidget);
-    expect(find.text('Email Address'), findsOneWidget);
+    expect(find.text('Demo configuration required'), findsOneWidget);
+    expect(find.textContaining('config/demo.android.json'), findsOneWidget);
+    expect(find.text('Email Address'), findsNothing);
   });
 
   testWidgets('GoRouter redirects driver to /driver home screen', (

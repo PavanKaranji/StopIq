@@ -16,3 +16,8 @@ bool localDemoHost(String host, String configuredHost) {
       (parts[0] == 172 && parts[1]! >= 16 && parts[1]! <= 31) ||
       (parts[0] == 192 && parts[1] == 168);
 }
+
+// Synthetic fixture IDs, never used outside explicit local-demo UI.
+const demoTenantId = '00000000-0000-4000-8000-000000000001';
+const demoNorthBranchId = '00000000-0000-4000-8000-000000000002';
+const demoSouthBranchId = '00000000-0000-4000-8000-000000000003';

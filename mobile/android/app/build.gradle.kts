@@ -37,10 +37,6 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
 
-    kotlinOptions {
-        jvmTarget = JavaVersion.VERSION_17.toString()
-    }
-
     defaultConfig {
         // Final store identifier must be registered by the release owner.
         applicationId = "com.stopiq.stopiq"
@@ -48,6 +44,7 @@ android {
         // For more information, see: https://flutter.dev/to/review-gradle-config.
         minSdk = maxOf(24, flutter.minSdkVersion)
         manifestPlaceholders["firebaseInitEnabled"] = (stopiqDefines["USE_FIREBASE_EMULATORS"] != "true").toString()
+        manifestPlaceholders["firebaseAutoCollectionEnabled"] = (!stopiqDemo).toString()
         manifestPlaceholders["googleMapsApiKey"] = if (stopiqDemo) "" else stopiqDefines["GOOGLE_MAPS_API_KEY"] ?: stopiqLocal.getProperty("MAPS_API_KEY", "")
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode
@@ -68,6 +65,12 @@ android {
         release {
             signingConfig = signingConfigs.getByName("release")
         }
+    }
+}
+
+kotlin {
+    compilerOptions {
+        jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17
     }
 }
 

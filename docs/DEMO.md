@@ -59,6 +59,27 @@ Seed lineage:
 4. StopIQ owns routes/vehicles/history: seed **three routes, two ordered stops each, three vehicles** directly into the emulator's named transport DB. Deliver the signed ERP outbox through the real Functions receiver and HTTP gateway to build the student snapshots. Startup drains the bulk seed serially using the real worker claim/sign/send/settle implementation, waits for all rows to be delivered, then enables the normal post-commit listener and polling worker.
 5. Import **90 completed historical trips** (one per route for each of the prior 30 days) and per-child boarding timestamps. Mark them `migratedHistory` so import does not emit new notifications. These histories are synthetic imports, not 90 actual simulated drives. Parent/admin login and token exchange are exercised during startup; synthetic device tokens enable auditable dry-run fan-out.
 
+## Sign-in inputs and troubleshooting
+
+The correct screen is **Transport sign-in**, with a role selector and **Tenant ID / Branch ID** fields. Explicit local-demo mode selects the ERP flow even if the separate access flag was omitted. North is prefilled; choose **South** for driver 3, parents 7–9 or transport2. The tenant stays `00000000-0000-4000-8000-000000000001`; North branch ends `002`, South ends `003`, as listed above.
+
+- Driver 1: select **Driver — phone verification**, North, phone `+15555550101`, **Send SMS code**, then `123456` and **Verify and sign in**. Drivers 2/3 use their documented numbers; driver 3 uses South.
+- Parents/admins: select the corresponding **ERP login** role, the account's branch, and its documented ERP email/password. These are ERP credentials, not Firebase email/password accounts.
+- Branch principals `branch1` / `branch2` are **ERP web accounts only**; they are not secretly granted StopIQ transport-admin access.
+
+Plain `flutter run` has no ERP configuration and now shows **Demo configuration required** rather than offering a Firebase-only phone login. Use the JSON configuration command below. Stop and rebuild when changing defines; hot reload does not change compile-time flags. A configured startup discards an old unscoped phone-proof session, allowing ERP sign-in; it retains valid scoped sessions and locally buffered GPS. If token inspection is unavailable offline, it leaves the session intact.
+
+The old “Your account has no valid transport scope” error came from the client parsing an ordinary Firebase phone token with no transport claims. The approximately 5 ms `stopiqExchangeDriverPhone` call immediately before initial outbox delivery is the startup readiness probe: `{}` without authorization, expecting `401 invalid_session`. It is not a failed driver login. A real North driver exchange sends the tenant UUID and North branch UUID with a Firebase **phone-proof bearer token**, then signs the main app in with the returned custom token. No bearer token should be copied into logs. Parent exchange also reconciles history: the month-long fixture measured 15–19 seconds, so that one client request allows 60 seconds; ordinary API requests retain their 8-second timeout.
+
+To verify **all 16 documented accounts** against the running synthetic demo (2 ERP principals, 2 transport admins, 9 parents, 3 drivers):
+
+```sh
+cd ~/dev/StopIq
+/opt/homebrew/opt/node@22/bin/node scripts/demo/check-logins.cjs
+```
+
+This checks actual scoped custom-token claims and does not print credentials/tokens. Run on a fresh fixture if you intentionally revoked an account earlier. Results are written to the owned runtime's `login-evidence.json`.
+
 ## Drive a route and see notifications
 
 ```sh
@@ -75,23 +96,18 @@ In the parent app, tap the notification bell for the real Firestore-backed inbox
 
 ## Mobile app — Android emulator
 
-The debug manifest already permits local HTTP. Explicit local demo builds skip the Google Services JSON task, skip release signing credentials and leave the Maps key empty; Firebase options are the existing fake demo-stopiq options. `STOPIQ_LOCAL_DEMO` enables a **clearly labelled offline route diagram** showing real route, stop and animated RTDB bus coordinates. It makes no Google Maps tile/key request. Normal maps remain unchanged when this flag is absent. FCM is already disabled in emulator mode; the inbox remains live.
+The debug manifest already permits local HTTP. Explicit local demo builds skip the Google Services JSON task, skip release signing credentials and leave the Maps key empty; Firebase options are the existing fake demo-stopiq options. `STOPIQ_LOCAL_DEMO` enables a **clearly labelled offline route diagram** showing real route, stop and animated RTDB bus coordinates. It makes no Google Maps tile/key request. Normal maps remain unchanged when this flag is absent. FCM client work is disabled in emulator mode; explicit local-demo Android builds also disable native FCM auto-initialization and Analytics collection before Firebase starts. The inbox remains live.
 
-With an already-installed Android virtual device running:
+With the demo backend and an already-installed Android virtual device running:
 
 ```sh
-cd ~/dev/StopIq/mobile
-STOPIQ_LOCAL_DEMO=true flutter --no-version-check run --debug --no-pub -d emulator-5554 \
-  --dart-define=APP_ENV=dev \
-  --dart-define=USE_FIREBASE_EMULATORS=true \
-  --dart-define=STOPIQ_LOCAL_DEMO=true \
-  --dart-define=STOPIQ_ACCESS_ENABLED=true \
-  --dart-define=EMULATOR_HOST=10.0.2.2 \
-  --dart-define=STOPIQ_ERP_ORIGIN=http://10.0.2.2:4100 \
-  --dart-define=STOPIQ_EXCHANGE_ORIGIN=http://10.0.2.2:5001/demo-stopiq/us-central1
+cd ~/dev/StopIq
+./scripts/run-demo-android emulator-5554
 ```
 
-Replace the device ID with one printed by the already-installed `adb devices`. The environment flag forces Gradle offline before plugin resolution; `--no-pub` prevents package resolution. If a tool/artifact is absent, stop and install it yourself in a separately authorized step. Do not run `pub upgrade`, `flutter precache`, SDK downloads or Firebase login for this demo.
+The launcher verifies local `demo-stopiq` health and automatically runs `adb reverse` for ERP **4100**, Functions **5001**, Auth **9099**, named Firestore **8080**, RTDB **9000**, and Storage **9199** on that device. It uses `config/demo.android.json` with explicit loopback overrides for all client origins. Android loopback reaches the Mac through those forwards; no manual `adb reverse` is needed. Re-run the launcher after reconnecting/restarting the emulator. The JSON file's `10.0.2.2` addresses also work for a direct Android-emulator invocation without port forwarding.
+
+Replace the device ID with one printed by the already-installed `adb devices`. The launcher sets `STOPIQ_LOCAL_DEMO=true` to force Gradle offline before plugin resolution; `--no-pub` prevents package resolution. It refuses to continue if a forward fails. It uses installed Node 22, Flutter and Android SDK tools only. If a tool/artifact is absent, stop and install it yourself in a separately authorized step. Do not run `pub upgrade`, `flutter precache`, SDK downloads or Firebase login for this demo.
 
 ## Physical Android phone on the same Wi-Fi
 
@@ -182,3 +198,16 @@ Only StopIq was edited; VidyaNexusTheApp remains unchanged.
 The final real ERP-screen revocation rehearsal exposed an existing error mapping: ERP HTTP 403 for a removed phone grant became StopIQ HTTP 503. Cached-token rules already denied access, but the client would treat renewal as a temporary outage. B4 adds a narrow mapping at the phone exchange boundary, with tests that a 403 is a denial while upstream 401/503 remain dependency failures. The repeated real-screen rehearsal passed both cached-token and explicit renewal denial after this fix.
 
 All native-app visual claims remain unverified: no attached Android device, no APK run, no parent/driver app session, no physical Wi-Fi/firewall test, no iOS build. The route diagram substitutes for map tiles only in explicit local-demo mode; this is not a Google Maps validation. The backend verifies authorized parent reads and inbox entries, not that a phone rendered them. Real GPS background operation, real SMS, APNs/FCM, production hosting and production latency were not exercised.
+
+### Login regression verification
+
+With the existing local demo, `+15555550101` / `123456` plus the North tenant/branch returned HTTP 200 and a transport custom token. An authenticated exchange without scope returned 422; the unauthenticated readiness probe returned 401. The raw phone identity had no transport claims, reproducing the client parser failure.
+
+The account check passed all 16 documented identities (14 scoped StopIQ identities plus two ERP-only branch principals), on Node 22.23.5. Seven added Flutter regression tests cover raw-phone recovery, preserving scoped/offline sessions, exact request scope, demo-flow selection, form inputs/branch selection, and parent exchange latency. Shared suites pass 36 tests both with default flags and with local-demo flags; mobile passes 16. The demo APK builds offline. No Android device was attached, so native UI tapping remains unverified; these results combine widget tests and the real local HTTP/Auth pipeline. Flutter 3.50 Material deprecation infos remain in analysis; no analyzer errors/warnings were found.
+
+
+## B4.3 native Android startup and sign-in verification
+
+The prior sections' “no device attached” statements describe earlier runs. On 8 December 2026, the running Android emulator `emulator-5554` was used to build, launch and sign in as North parent1, transport1 and driver +15555550101 / 123456. All three reached their role home screens. [Evidence and exact observed states](evidence/b4/B4.3.md) include four screenshots and app-process logcat. Parent and driver screenshots show inactive trips, not live movement.
+
+Bootstrap now creates the default Firebase app with explicit fake `demo-stopiq` options before configuring Auth, named `transport` Firestore, Functions, RTDB and Storage. This avoids the installed Firestore SDK's internal default-app lookup. Native FCM auto-init and Analytics collection are disabled in explicit local-demo Android builds. Shared tests pass 38 cases with both default/demo flags, mobile tests pass 16; analysis has no errors/warnings but retains 47 shared and 2 mobile pre-existing infos. Functions build/lint pass on Node 22.23.5.

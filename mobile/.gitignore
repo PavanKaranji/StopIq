@@ -51,3 +51,6 @@ app.*.map.json
 *.keystore
 /ios/ExportOptions.plist
 !config/*.example.json
+
+# Checked-in synthetic emulator settings; contains no credentials.
+!config/demo.android.json

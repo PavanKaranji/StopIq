@@ -12,6 +12,9 @@
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <provider android:name="com.google.firebase.provider.FirebaseInitProvider" android:authorities="${applicationId}.firebaseinitprovider" android:enabled="${firebaseInitEnabled}" android:exported="false" />
+        <!-- No FCM/Analytics network auto-start in the synthetic local demo. -->
+        <meta-data android:name="firebase_messaging_auto_init_enabled" android:value="${firebaseAutoCollectionEnabled}" />
+        <meta-data android:name="firebase_analytics_collection_enabled" android:value="${firebaseAutoCollectionEnabled}" />
         <meta-data android:name="com.google.android.geo.API_KEY" android:value="${googleMapsApiKey}" />
         <service android:name="id.flutter.flutter_background_service.BackgroundService" android:foregroundServiceType="location" tools:replace="android:exported" android:exported="false" android:stopWithTask="false" />
         <meta-data android:name="com.google.firebase.messaging.default_notification_icon" android:resource="@drawable/ic_stat_stopiq" />

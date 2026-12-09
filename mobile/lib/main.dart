@@ -2,10 +2,6 @@ import 'release_environment.dart';
 import 'package:firebase_app_check/firebase_app_check.dart';
 import 'package:flutter/foundation.dart' show defaultTargetPlatform, kIsWeb;
 import 'package:firebase_core/firebase_core.dart';
-import 'package:firebase_auth/firebase_auth.dart';
-import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:cloud_functions/cloud_functions.dart';
-import 'package:firebase_database/firebase_database.dart';
 import 'package:stopiq_transport/stopiq_transport.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -21,8 +17,12 @@ Future<void> bootstrapStopIQ({bool driverOnly = false}) async {
   final prefs = await SharedPreferences.getInstance();
 
   // Emulator mode never contacts the configured production project.
-  final app = await Firebase.initializeApp(
-    name: useEmulators ? 'stopiq-emulator' : null,
+  final firebase = await TransportFirebase.initialize(
+    emulator: useEmulators,
+    host: emulatorHost,
+    databaseUrl: useEmulators
+        ? 'https://demo-stopiq-default-rtdb.firebaseio.com'
+        : const String.fromEnvironment('FIREBASE_DATABASE_URL'),
     options: useEmulators
         ? FirebaseOptions(
             apiKey:
@@ -49,6 +49,7 @@ Future<void> bootstrapStopIQ({bool driverOnly = false}) async {
           )
         : null,
   );
+  final app = firebase.app;
   validateReleaseEnvironment(
     appEnvironment,
     useEmulators,
@@ -64,36 +65,12 @@ Future<void> bootstrapStopIQ({bool driverOnly = false}) async {
       ),
     );
   }
-  final auth = FirebaseAuth.instanceFor(app: app);
-  final firestore = FirebaseFirestore.instanceFor(
-    app: app,
-    databaseId: 'transport',
-  );
-  final functions = FirebaseFunctions.instanceFor(app: app);
-  final realtime = FirebaseDatabase.instanceFor(
-    app: app,
-    databaseURL: useEmulators
-        ? 'https://demo-stopiq-default-rtdb.firebaseio.com'
-        : const String.fromEnvironment('FIREBASE_DATABASE_URL'),
-  );
-  if (useEmulators) {
-    await auth.useAuthEmulator(emulatorHost, 9099, automaticHostMapping: false);
-    firestore.useFirestoreEmulator(
-      emulatorHost,
-      8080,
-      automaticHostMapping: false,
-    );
-    functions.useFunctionsEmulator(
-      emulatorHost,
-      5001,
-      automaticHostMapping: false,
-    );
-    realtime.useDatabaseEmulator(
-      emulatorHost,
-      9000,
-      automaticHostMapping: false,
-    );
-  }
+  final auth = firebase.auth;
+  final firestore = firebase.firestore;
+  final functions = firebase.functions;
+  final realtime = firebase.realtime;
+
+  if (erpAccessEnabled) await clearLegacyPhoneProof(auth);
 
   // Consistent system UI settings
   SystemChrome.setSystemUIOverlayStyle(

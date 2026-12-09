@@ -1,4 +1,5 @@
 import 'local_demo.dart';
+import 'tenant_context.dart';
 import 'dart:async';
 import 'dart:convert';
 import 'package:firebase_auth/firebase_auth.dart';
@@ -7,7 +8,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:http/http.dart' as http;
 import '../core/firebase/firebase_providers.dart';
 
-const erpAccessEnabled = bool.fromEnvironment('STOPIQ_ACCESS_ENABLED');
+const erpAccessEnabled =
+    localDemoEnabled || bool.fromEnvironment('STOPIQ_ACCESS_ENABLED');
 const _erpOrigin = String.fromEnvironment('STOPIQ_ERP_ORIGIN');
 const _exchangeOrigin = String.fromEnvironment('STOPIQ_EXCHANGE_ORIGIN');
 
@@ -53,9 +55,12 @@ class SessionHttp {
         'x-vidya-client': ?clientType,
       })
       ..body = jsonEncode(data);
-    final response = await client
-        .send(request)
-        .timeout(const Duration(seconds: 8));
+    // Parent identity exchange reconciles the scoped snapshot/history before
+    // issuing claims. A cold local fixture can exceed the ordinary API timeout.
+    final timeout = path == '/stopiqExchangeErpIdentity'
+        ? const Duration(seconds: 60)
+        : const Duration(seconds: 8);
+    final response = await client.send(request).timeout(timeout);
     final bytes = <int>[];
     await for (final chunk in response.stream.timeout(
       const Duration(seconds: 8),
@@ -98,8 +103,9 @@ Future<Map<String, dynamic>> exchangeDriverSession(
   String tenantId,
   String branchId, {
   SessionHttp? api,
+  FirebaseAuth? phoneProof,
 }) async {
-  final proof = await driverPhoneAuth(main.app);
+  final proof = phoneProof ?? await driverPhoneAuth(main.app);
   final user = proof.currentUser;
   if (user == null) {
     throw const SessionFailure(
@@ -122,6 +128,33 @@ Future<Map<String, dynamic>> exchangeDriverSession(
   }
   await main.signInWithCustomToken(result['customToken'] as String);
   return result;
+}
+
+/// A legacy phone proof is not a transport login. Discard only that unscoped
+/// session when switching to the ERP flow; never erase an authorized driver's
+/// session or locally buffered trip data.
+Future<bool> clearLegacyPhoneProof(FirebaseAuth auth) async {
+  final user = auth.currentUser;
+  if (user == null ||
+      !user.providerData.any((provider) => provider.providerId == 'phone')) {
+    return false;
+  }
+  Map<String, dynamic> claims;
+  try {
+    claims = (await user.getIdTokenResult()).claims ?? {};
+  } on FirebaseAuthException {
+    // Offline boot must not destroy a driver's cached session or stop buffering.
+    return false;
+  }
+  final firebase = claims['firebase'];
+  if (firebase is! Map || firebase['sign_in_provider'] != 'phone') return false;
+  try {
+    TenantContext.fromClaims(user.uid, claims);
+    return false;
+  } on StateError {
+    await auth.signOut();
+    return true;
+  }
 }
 
 /// An expired grant never stops capture. It only closes the upload gate.

@@ -1,4 +1,6 @@
+import 'dart:async';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:stopiq_transport/src/integration/local_demo.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:stopiq_transport/src/integration/erp_session.dart';
@@ -91,10 +93,32 @@ void main() {
       api.client.close();
     },
   );
+  test(
+    'parent exchange tolerates reconciliation latency; other APIs stay bounded',
+    () async {
+      final api = SessionHttp(
+        client: MockClient((_) async {
+          await Future<void>.delayed(const Duration(seconds: 9));
+          return http.Response('{"customToken":"synthetic"}', 200);
+        }),
+      );
+      final result = await api.post(
+        'http://127.0.0.1:5001',
+        '/stopiqExchangeErpIdentity',
+        {},
+      );
+      expect(result['customToken'], 'synthetic');
+      await expectLater(
+        api.post('http://127.0.0.1:4100', '/auth/login', {}),
+        throwsA(isA<TimeoutException>()),
+      );
+      api.client.close();
+    },
+  );
   test('B3 access flag defaults off', () {
     expect(
       erpAccessEnabled,
-      const bool.fromEnvironment('STOPIQ_ACCESS_ENABLED'),
+      localDemoEnabled || const bool.fromEnvironment('STOPIQ_ACCESS_ENABLED'),
     );
   });
 }

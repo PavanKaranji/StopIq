@@ -1,0 +1,652 @@
+--------- beginning of main
+12-08 20:26:13.311  5155  5155 I Zygote  : Process 5155 created for com.stopiq.stopiq
+12-08 20:26:13.312  5155  5155 I m.stopiq.stopiq: Late-enabling -Xcheck:jni
+12-08 20:26:13.372  5155  5155 I m.stopiq.stopiq: Using CollectorTypeCMC GC.
+12-08 20:26:13.488  5155  5155 D nativeloader: Load libframework-connectivity-tiramisu-jni.so using APEX ns com_android_tethering for caller /apex/com.android.tethering/javalib/framework-connectivity-t.jar: ok
+12-08 20:26:13.571  5155  5155 D ApplicationLoaders: Returning zygote-cached class loader: /system/framework/org.apache.http.legacy.jar
+12-08 20:26:13.571  5155  5155 D ApplicationLoaders: Returning zygote-cached class loader: /system_ext/framework/androidx.window.extensions.jar
+12-08 20:26:13.571  5155  5155 D ApplicationLoaders: Returning zygote-cached class loader: /system_ext/framework/androidx.window.sidecar.jar
+12-08 20:26:14.163  5155  5155 D nativeloader: Configuring clns-9 for other apk /data/app/~~dqQkYMPsjvZM4E-VPn-yrg==/com.stopiq.stopiq-AyMnpxHnnadfHNfqLs6WFA==/base.apk. target_sdk_version=36, uses_libraries=, library_path=/data/app/~~dqQkYMPsjvZM4E-VPn-yrg==/com.stopiq.stopiq-AyMnpxHnnadfHNfqLs6WFA==/lib/arm64:/data/app/~~dqQkYMPsjvZM4E-VPn-yrg==/com.stopiq.stopiq-AyMnpxHnnadfHNfqLs6WFA==/base.apk!/lib/arm64-v8a, permitted_path=/data:/mnt/expand:/data/user/0/com.stopiq.stopiq
+12-08 20:26:14.188  5155  5155 V GraphicsEnvironment: Currently set values for:
+12-08 20:26:14.188  5155  5155 V GraphicsEnvironment:   angle_gl_driver_selection_pkgs=[]
+12-08 20:26:14.189  5155  5155 V GraphicsEnvironment:   angle_gl_driver_selection_values=[]
+12-08 20:26:14.189  5155  5155 V GraphicsEnvironment: com.stopiq.stopiq is not listed in per-application setting
+12-08 20:26:14.190  5155  5155 V GraphicsEnvironment: ANGLE allowlist from config: com.dreamgames.royalmatch com.dts.freefiremax com.dxx.firenow com.gramgames.mergedragons com.ludo.king com.mojang.minecraftpe com.my.defense com.nintendo.zaka com.os.airforce com.playrix.fishdomdd.gplay io.teslatech.callbreak jp.konami.prospia net.peakgames.toonblast
+12-08 20:26:14.190  5155  5155 V GraphicsEnvironment: No special selections for ANGLE, returning default driver choice
+12-08 20:26:14.190  5155  5155 V GraphicsEnvironment: Neither updatable production driver nor prerelease driver is supported.
+12-08 20:26:14.212  5155  5155 D FLTFireContextHolder: received application context.
+--------- beginning of system
+12-08 20:26:14.240  5155  5209 I DisplayManager: Choreographer implicitly registered for the refresh rate.
+12-08 20:26:14.260  5155  5155 E ashmem  : Pinning is deprecated since Android Q. Please use trim or other methods.
+12-08 20:26:14.278  5155  5211 D FlutterJNI: Beginning load of flutter...
+12-08 20:26:14.294  5155  5212 I ResourceExtractor: Found extracted resources res_timestamp-6-1796723812589
+12-08 20:26:14.294  5155  5212 I ResourceExtractor: Resource version mismatch res_timestamp-6-1796741772616
+12-08 20:26:14.323  5155  5209 I GFXSTREAM: [eglDisplay.cpp(297)] Opening libGLESv1_CM_emulation.so
+12-08 20:26:14.323  5155  5209 I GFXSTREAM: [eglDisplay.cpp(297)] Opening libGLESv2_emulation.so
+12-08 20:26:14.340  5155  5209 W HWUI    : Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+12-08 20:26:14.345  5155  5209 W HWUI    : Failed to initialize 101010-2 format, error = EGL_SUCCESS
+12-08 20:26:14.436  5155  5211 D nativeloader: Load /data/app/~~dqQkYMPsjvZM4E-VPn-yrg==/com.stopiq.stopiq-AyMnpxHnnadfHNfqLs6WFA==/base.apk!/lib/arm64-v8a/libflutter.so using class loader ns clns-9 (caller=/data/app/~~dqQkYMPsjvZM4E-VPn-yrg==/com.stopiq.stopiq-AyMnpxHnnadfHNfqLs6WFA==/base.apk): ok
+12-08 20:26:14.481  5155  5211 D FlutterJNI: flutter (null) was loaded normally!
+12-08 20:26:14.501  5155  5213 D skia    : [SkFontMgr Android Parser] '/product/etc/fonts_customization.xml' could not be opened
+12-08 20:26:15.297  5155  5212 I ResourceExtractor: Extracted baseline resource assets/flutter_assets/kernel_blob.bin
+12-08 20:26:15.300  5155  5212 I ResourceExtractor: Extracted baseline resource assets/flutter_assets/vm_snapshot_data
+12-08 20:26:15.383  5155  5212 I ResourceExtractor: Extracted baseline resource assets/flutter_assets/isolate_snapshot_data
+12-08 20:26:15.402  5155  5155 W IntentUtils: Intent verification failed: The intent Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x30000000 xflg=0x4 cmp=com.stopiq.stopiq/.MainActivity (has extras) } (with extras: [enable-checked-mode, enable-dart-profiling, verify-entry-points]) sent to com.stopiq.stopiq/.MainActivity was not sent by this app. This intent will be IGNORED in release builds to prevent security vulnerabilities. If this launch was internal, see https://docs.flutter.dev/release/breaking-changes/stricter-android-entrypoint-intent-verification for migration options.
+12-08 20:26:15.411  5155  5155 W m.stopiq.stopiq: type=1400 audit(0.0:39): avc:  denied  { read } for  name="max_map_count" dev="proc" ino=29364 scontext=u:r:untrusted_app:s0:c224,c256,c512,c768 tcontext=u:object_r:proc_max_map_count:s0 tclass=file permissive=0 app=com.stopiq.stopiq
+12-08 20:26:15.446  5155  5155 D DesktopExperienceFlags: Toggle override initialized to: false
+12-08 20:26:15.446  5155  5155 D DesktopModeFlags: Toggle override initialized to: OVERRIDE_UNSET
+12-08 20:26:15.509  5155  5214 I flutter : [IMPORTANT:flutter/shell/platform/android/android_context_gl_impeller.cc(105)] Using the Impeller rendering backend (OpenGLES).
+12-08 20:26:15.643  5155  5221 I flutter : The Dart VM service is listening on http://127.0.0.1:33603/7PcD8a6mlYw=/
+12-08 20:26:15.949  5155  5155 D FLTFireContextHolder: received application context.
+12-08 20:26:15.957  5155  5155 D FlutterGeolocator: Attaching Geolocator to activity
+12-08 20:26:15.962  5155  5155 D nativeloader: Load /data/app/~~dqQkYMPsjvZM4E-VPn-yrg==/com.stopiq.stopiq-AyMnpxHnnadfHNfqLs6WFA==/base.apk!/lib/arm64-v8a/libdartjni.so using class loader ns clns-9 (caller=/data/app/~~dqQkYMPsjvZM4E-VPn-yrg==/com.stopiq.stopiq-AyMnpxHnnadfHNfqLs6WFA==/base.apk!classes10.dex): ok
+12-08 20:26:15.981  5155  5155 I m.stopiq.stopiq: hiddenapi: Accessing hidden method Landroid/view/accessibility/AccessibilityNodeInfo;->getSourceNodeId()J (runtime_flags=0, domain=platform, api=unsupported,test-api) from Lio/flutter/view/AccessibilityViewEmbedder$ReflectionAccessors; (domain=app, TargetSdkVersion=36) using reflection: allowed
+12-08 20:26:15.981  5155  5155 I m.stopiq.stopiq: hiddenapi: Accessing hidden method Landroid/view/accessibility/AccessibilityRecord;->getSourceNodeId()J (runtime_flags=0, domain=platform, api=unsupported) from Lio/flutter/view/AccessibilityViewEmbedder$ReflectionAccessors; (domain=app, TargetSdkVersion=36) using reflection: allowed
+12-08 20:26:15.982  5155  5155 I m.stopiq.stopiq: hiddenapi: Accessing hidden field Landroid/view/accessibility/AccessibilityNodeInfo;->mChildNodeIds:Landroid/util/LongArray; (runtime_flags=0, domain=platform, api=unsupported) from Lio/flutter/view/AccessibilityViewEmbedder$ReflectionAccessors; (domain=app, TargetSdkVersion=36) using reflection: allowed
+12-08 20:26:15.982  5155  5155 I m.stopiq.stopiq: hiddenapi: Accessing hidden method Landroid/util/LongArray;->get(I)J (runtime_flags=0, domain=platform, api=unsupported) from Lio/flutter/view/AccessibilityViewEmbedder$ReflectionAccessors; (domain=app, TargetSdkVersion=36) using reflection: allowed
+12-08 20:26:15.984  5155  5155 D AccessibilityBridge: Setting not found: accessibility_display_inversion_enabled, using default: 0
+12-08 20:26:15.991  5155  5155 D FlutterRenderer: Width is zero. 0,0
+12-08 20:26:15.995  5155  5155 D CompatChangeReporter: Compat change id reported: 377864165; UID 10224; state: ENABLED
+12-08 20:26:16.008  5155  5155 W HWUI    : Unknown dataspace 0
+12-08 20:26:16.084  5155  5155 D FlutterGeolocator: Creating service.
+12-08 20:26:16.084  5155  5155 D FlutterGeolocator: Binding to location service.
+12-08 20:26:16.086  5155  5155 D WindowOnBackDispatcher: setTopOnBackInvokedCallback (unwrapped): android.app.Activity$$ExternalSyntheticLambda0@95d5e97
+12-08 20:26:16.092  5155  5155 I WindowExtensionsImpl: Initializing Window Extensions, vendor API level=9, activity embedding enabled=true
+12-08 20:26:16.111  5155  5155 D VRI[MainActivity]: WindowInsets changed: 1080x2400 statusBars:[0,63,0,0] navigationBars:[0,0,0,63] mandatorySystemGestures:[0,63,0,84] 
+12-08 20:26:16.111  5155  5155 D FlutterRenderer: Width is zero. 0,0
+12-08 20:26:16.121  5155  5155 D FlutterRenderer: Width is zero. 0,0
+12-08 20:26:16.121  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:26:16.163  5155  5155 D FlutterGeolocator: Geolocator foreground service connected
+12-08 20:26:16.163  5155  5155 D FlutterGeolocator: Initializing Geolocator services
+12-08 20:26:16.163  5155  5155 D FlutterGeolocator: Flutter engine connected. Connected engine count 1
+12-08 20:26:16.171  5155  5155 D WindowLayoutComponentImpl: Register WindowLayoutInfoListener on Context=com.stopiq.stopiq.MainActivity@fbe9138, of which baseContext=android.app.ContextImpl@a864f50
+12-08 20:26:16.181  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:26:16.223  5155  5231 I FirebaseApp: Device unlocked: initializing all Firebase APIs for app [DEFAULT]
+12-08 20:26:16.301  5155  5236 W m.stopiq.stopiq: ClassLoaderContext classpath size mismatch. expected=1, found=0 (DLC[];PCL[base.apk*3779975291]{PCL[/system/framework/org.apache.http.legacy.jar*3808638674]#PCL[/system/framework/com.android.location.provider.jar*1880069816]#PCL[/system/framework/com.android.media.remotedisplay.jar*1838754544]#PCL[/system_ext/framework/com.android.extensions.appfunctions.jar*1527718805]#PCL[/system_ext/framework/androidx.window.extensions.jar*27366443]#PCL[/system_ext/framework/androidx.window.sidecar.jar*3917221785]} | DLC[];PCL[])
+12-08 20:26:16.303  5155  5236 I DynamiteModule: Considering local module com.google.android.gms.measurement.dynamite:185 and remote module com.google.android.gms.measurement.dynamite:220
+12-08 20:26:16.304  5155  5236 I DynamiteModule: Selected remote version of com.google.android.gms.measurement.dynamite, version >= 220
+12-08 20:26:16.304  5155  5236 V DynamiteModule: Dynamite loader version >= 2, using loadModule2NoCrashUtils
+12-08 20:26:16.317  5155  5236 W System  : ClassLoader referenced unknown path: 
+12-08 20:26:16.317  5155  5236 D nativeloader: Configuring clns-10 for other apk . target_sdk_version=37, uses_libraries=, library_path=/data/app/~~EK1gBcRY5_uThN8Ezs6QEw==/com.google.android.gms-JAujhObmBcfQ8RYMW2tqeA==/lib/arm64:/data/app/~~EK1gBcRY5_uThN8Ezs6QEw==/com.google.android.gms-JAujhObmBcfQ8RYMW2tqeA==/base.apk!/lib/arm64-v8a, permitted_path=/data:/mnt/expand:/data/user/0/com.google.android.gms
+12-08 20:26:16.362  5155  5236 W m.stopiq.stopiq: ClassLoaderContext classpath element checksum mismatch. expected=3779975291, found=1360495420 (DLC[];PCL[base.apk*3779975291]{PCL[/system/framework/org.apache.http.legacy.jar*3808638674]#PCL[/system/framework/com.android.location.provider.jar*1880069816]#PCL[/system/framework/com.android.media.remotedisplay.jar*1838754544]#PCL[/system_ext/framework/com.android.extensions.appfunctions.jar*1527718805]#PCL[/system_ext/framework/androidx.window.extensions.jar*27366443]#PCL[/system_ext/framework/androidx.window.sidecar.jar*3917221785]} | DLC[];PCL[/data/app/~~dqQkYMPsjvZM4E-VPn-yrg==/com.stopiq.stopiq-AyMnpxHnnadfHNfqLs6WFA==/base.apk*1360495420]{PCL[/system/framework/org.apache.http.legacy.jar*3808638674]#PCL[/system_ext/framework/androidx.window.extensions.jar*27366443]#PCL[/system_ext/framework/androidx.window.sidecar.jar*3917221785]})
+12-08 20:26:16.446  5155  5237 W m.stopiq.stopiq: Verification of java.lang.Object androidx.datastore.core.DataMigrationInitializer$Companion.runMigrations(java.util.List, androidx.datastore.core.InitializerApi, kotlin.coroutines.Continuation) took 177.341ms (1071.38 bytecodes/s) (0B arena alloc)
+12-08 20:26:16.560  5155  5233 W m.stopiq.stopiq: Verification of void com.google.android.gms.common.internal.RootTelemetryConfigManager.zza(com.google.android.gms.common.internal.RootTelemetryConfiguration) took 151.479ms (178.24 bytecodes/s) (0B arena alloc)
+12-08 20:26:16.568  5155  5248 I m.stopiq.stopiq: hiddenapi: Accessing hidden method Ldalvik/system/VMStack;->getStackClass2()Ljava/lang/Class; (runtime_flags=0, domain=core-platform, api=unsupported) from Lm7/aoy; (domain=app, TargetSdkVersion=36) using reflection: allowed
+12-08 20:26:16.640  5155  5248 I PhClient: Shared storage file not found for com.google.android.gms.measurement#com.stopiq.stopiq
+12-08 20:26:16.761  5155  5247 I FA      : App measurement disabled via the manifest
+12-08 20:26:16.763  5155  5247 E m.stopiq.stopiq: No package ID 6b found for resource ID 0x6b0b0013.
+12-08 20:26:16.764  5155  5247 I FA      : App measurement initialized, version: 196014
+12-08 20:26:16.772  5155  5247 I FA      : To enable debug logging run: adb shell setprop log.tag.FA VERBOSE
+12-08 20:26:16.772  5155  5247 I FA      : To enable faster debug mode event logging run:
+12-08 20:26:16.772  5155  5247 I FA      :   adb shell setprop debug.firebase.analytics.app com.stopiq.stopiq
+12-08 20:26:16.889  5155  5247 E FA      : Missing google_app_id. Firebase Analytics disabled. See https://goo.gl/NAOOOI
+12-08 20:26:17.110  5155  5155 I Choreographer: Skipped 45 frames!  The application may be doing too much work on its main thread.
+12-08 20:26:17.112  5155  5237 W m.stopiq.stopiq: Verification of int j$.time.format.DateTimeFormatterBuilder.appendInternal(j$.time.format.DateTimeFormatterBuilder$DateTimePrinterParser) took 126.580ms (466.11 bytecodes/s) (0B arena alloc)
+12-08 20:26:17.243  5155  5256 I HWUI    : Using FreeType backend (prop=Auto)
+12-08 20:26:17.293  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:26:17.360  5155  5237 W m.stopiq.stopiq: Verification of j$.time.chrono.ChronoLocalDate j$.time.chrono.AbstractChronology.resolveAligned(j$.time.chrono.ChronoLocalDate, long, long, long) took 147.010ms (476.15 bytecodes/s) (0B arena alloc)
+12-08 20:26:17.546  5155  5155 D InsetsController: hide(ime())
+12-08 20:26:17.557  5155  5155 I ImeTracker: com.stopiq.stopiq:dde1712d: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+12-08 20:26:17.569  5155  5237 W m.stopiq.stopiq: Verification of void kotlinx.coroutines.ThreadLocalEventLoop.<clinit>() took 112.123ms (187.29 bytecodes/s) (0B arena alloc)
+12-08 20:26:17.983  5155  5164 I m.stopiq.stopiq: Compiler allocated 5145KB to compile void android.view.ViewRootImpl.performTraversals()
+12-08 20:26:19.433  5155  5264 D ProfileInstaller: Installing profile for com.stopiq.stopiq
+12-08 20:26:35.256  5155  5166 W m.stopiq.stopiq: userfaultfd: MOVE ioctl seems unsupported: Connection timed out
+12-08 20:26:48.965  5155  5155 I ImeTracker: com.stopiq.stopiq:42114cef: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser false
+12-08 20:26:48.972  5155  5155 D InsetsController: show(ime())
+12-08 20:26:48.972  5155  5155 D InsetsController: Setting requestedVisibleTypes to 511 (was 503)
+12-08 20:26:49.098  5155  5155 D InputConnectionAdaptor: The input method toggled cursor monitoring on
+12-08 20:26:49.158  5155  5155 I AssistStructure: Flattened final assist data: 416 bytes, containing 1 windows, 3 views
+12-08 20:26:49.518  5155  5155 D WindowOnBackDispatcher: setTopOnBackInvokedCallback (unwrapped): android.view.ImeBackAnimationController@7f9adb8
+12-08 20:26:49.750  5155  5155 W InteractionJankMonitor: Initializing without READ_DEVICE_CONFIG permission. enabled=false, interval=1, missedFrameThreshold=3, frameTimeThreshold=64, package=com.stopiq.stopiq
+12-08 20:26:49.753  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:26:49.791  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:26:49.803  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:26:49.846  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:26:49.862  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:26:49.876  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:26:49.945  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:26:49.997  5155  5155 I ImeTracker: com.stopiq.stopiq:42114cef: onShown
+12-08 20:26:49.998  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:26:50.005  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:26:50.505  5155  5155 I ImeTracker: com.stopiq.stopiq:d907db06: onRequestHide at ORIGIN_CLIENT reason HIDE_SOFT_INPUT_REQUEST_HIDE_WITH_CONTROL fromUser true
+12-08 20:26:50.505  5155  5155 D InsetsController: hide(ime())
+12-08 20:26:50.505  5155  5155 D WindowOnBackDispatcher: setTopOnBackInvokedCallback (unwrapped): android.app.Activity$$ExternalSyntheticLambda0@95d5e97
+12-08 20:26:50.505  5155  5155 D InsetsController: Setting requestedVisibleTypes to 503 (was 511)
+12-08 20:26:50.517  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:26:50.536  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:26:50.541  5155  5155 I ImeTracker: system_server:465a7de2: onCancelled at PHASE_CLIENT_ON_CONTROLS_CHANGED
+12-08 20:26:50.557  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:26:50.559  5155  5155 I ImeTracker: com.stopiq.stopiq:aaae31ad: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser false
+12-08 20:26:50.559  5155  5155 D InsetsController: show(ime())
+12-08 20:26:50.560  5155  5155 D WindowOnBackDispatcher: setTopOnBackInvokedCallback (unwrapped): android.view.ImeBackAnimationController@7f9adb8
+12-08 20:26:50.560  5155  5155 D InsetsController: Setting requestedVisibleTypes to 511 (was 503)
+12-08 20:26:50.560  5155  5155 I ImeTracker: com.stopiq.stopiq:d907db06: onCancelled at PHASE_CLIENT_ANIMATION_CANCEL
+12-08 20:26:50.561  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:26:50.579  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:26:50.610  5155  5155 I AssistStructure: Flattened final assist data: 416 bytes, containing 1 windows, 3 views
+12-08 20:26:50.612  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:26:50.616  5155  5155 I ImeTracker: system_server:4e2df81f: onCancelled at PHASE_CLIENT_ON_CONTROLS_CHANGED
+12-08 20:26:50.623  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:26:50.632  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:26:50.665  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:26:50.679  5155  5155 W RemoteInputConnectionImpl: requestCursorUpdates on inactive InputConnection
+12-08 20:26:50.683  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:26:50.689  5155  5155 W RemoteInputConnectionImpl: getSurroundingText on inactive InputConnection
+12-08 20:26:50.701  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:26:50.715  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:26:50.752  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:26:50.763  5155  5155 D InputConnectionAdaptor: The input method toggled cursor monitoring on
+12-08 20:26:50.766  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:26:50.784  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:26:50.798  5155  5155 I ImeTracker: com.stopiq.stopiq:aaae31ad: onShown
+12-08 20:26:50.799  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:26:50.799  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:26:50.818  5155  5155 D WindowOnBackDispatcher: setTopOnBackInvokedCallback (unwrapped): android.app.Activity$$ExternalSyntheticLambda0@95d5e97
+12-08 20:26:50.824  5155  5155 D InsetsController: show(ime())
+12-08 20:26:50.824  5155  5155 I ImeTracker: com.google.android.inputmethod.latin:d506b994: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+12-08 20:26:50.824  5155  5155 D InsetsController: show(ime())
+12-08 20:26:50.824  5155  5155 I ImeTracker: com.google.android.inputmethod.latin:d506b994: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+12-08 20:26:50.840  5155  5155 D WindowOnBackDispatcher: setTopOnBackInvokedCallback (unwrapped): android.view.ImeBackAnimationController@7f9adb8
+12-08 20:26:51.031  5155  5155 D VRI[MainActivity]: WindowInsets changed: ime:[0,0,0,1006] 
+12-08 20:26:51.032  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:26:51.056  5155  5155 I ImeTracker: system_server:26c384c6: onCancelled at PHASE_CLIENT_ON_CONTROLS_CHANGED
+12-08 20:26:51.334  5155  5155 I ImeTracker: com.stopiq.stopiq:ab32b4b7: onRequestHide at ORIGIN_CLIENT reason HIDE_SOFT_INPUT_REQUEST_HIDE_WITH_CONTROL fromUser true
+12-08 20:26:51.334  5155  5155 D InsetsController: hide(ime())
+12-08 20:26:51.334  5155  5155 D WindowOnBackDispatcher: setTopOnBackInvokedCallback (unwrapped): android.app.Activity$$ExternalSyntheticLambda0@95d5e97
+12-08 20:26:51.336  5155  5155 D InsetsController: Setting requestedVisibleTypes to 503 (was 511)
+12-08 20:26:51.354  5155  5155 D VRI[MainActivity]: WindowInsets changed: ime:null 
+12-08 20:26:51.355  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:26:51.365  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:26:51.389  5155  5155 I ImeTracker: system_server:53fd6d7f: onCancelled at PHASE_CLIENT_ON_CONTROLS_CHANGED
+12-08 20:26:51.389  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:26:51.400  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:26:51.431  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:26:51.448  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:26:51.467  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:26:51.482  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:26:51.499  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:26:51.520  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:26:51.534  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:26:51.548  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:26:51.565  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:26:51.581  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:26:51.598  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:26:51.618  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:26:51.632  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:26:51.649  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:26:51.667  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:26:51.669  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:26:51.680  5155  5155 D InputConnectionAdaptor: The input method toggled cursor monitoring on
+12-08 20:27:41.781  5155  5155 I ImeTracker: com.stopiq.stopiq:1ac2d7c7: onRequestHide at ORIGIN_CLIENT reason HIDE_SOFT_INPUT fromUser false
+12-08 20:27:41.781  5155  5155 D InsetsController: hide(ime())
+12-08 20:27:41.783  5155  5155 I ImeTracker: com.stopiq.stopiq:1ac2d7c7: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+12-08 20:27:41.783  5155  5155 D CompatChangeReporter: Compat change id reported: 395521150; UID 10224; state: ENABLED
+12-08 20:27:41.877  5155  5155 D WindowOnBackDispatcher: setTopOnBackInvokedCallback (unwrapped): io.flutter.embedding.android.FlutterActivity$1@5ff6886
+12-08 20:35:39.186  5155  5155 D WindowOnBackDispatcher: setTopOnBackInvokedCallback (unwrapped): android.app.Activity$$ExternalSyntheticLambda0@95d5e97
+12-08 20:35:54.464  5155  5155 I ImeTracker: com.stopiq.stopiq:b4d00365: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser false
+12-08 20:35:54.467  5155  5155 D InsetsController: show(ime())
+12-08 20:35:54.468  5155  5155 D InsetsController: Setting requestedVisibleTypes to 511 (was 503)
+12-08 20:35:54.541  5155  5155 D InputConnectionAdaptor: The input method toggled cursor monitoring on
+12-08 20:35:54.543  5155  5155 I AssistStructure: Flattened final assist data: 440 bytes, containing 1 windows, 3 views
+12-08 20:35:54.662  5155  5155 D WindowOnBackDispatcher: setTopOnBackInvokedCallback (unwrapped): android.view.ImeBackAnimationController@7f9adb8
+12-08 20:35:54.751  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:35:54.765  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:35:54.782  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:35:54.896  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:35:54.933  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:35:54.955  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:35:54.979  5155  5155 I ImeTracker: com.stopiq.stopiq:b4d00365: onShown
+12-08 20:35:54.979  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:35:54.980  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:35:55.291  5155  5155 I ImeTracker: com.stopiq.stopiq:999ae35a: onRequestHide at ORIGIN_CLIENT reason HIDE_SOFT_INPUT_REQUEST_HIDE_WITH_CONTROL fromUser true
+12-08 20:35:55.291  5155  5155 D InsetsController: hide(ime())
+12-08 20:35:55.291  5155  5155 D WindowOnBackDispatcher: setTopOnBackInvokedCallback (unwrapped): android.app.Activity$$ExternalSyntheticLambda0@95d5e97
+12-08 20:35:55.292  5155  5155 D InsetsController: Setting requestedVisibleTypes to 503 (was 511)
+12-08 20:35:55.299  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:35:55.317  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:35:55.321  5155  5155 I ImeTracker: system_server:39d57fce: onCancelled at PHASE_CLIENT_ON_CONTROLS_CHANGED
+12-08 20:35:55.333  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:35:55.349  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:35:55.365  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:35:55.382  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:35:55.399  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:35:55.415  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:35:55.432  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:35:55.449  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:35:55.466  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:35:55.487  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:35:55.499  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:35:55.516  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:35:55.521  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:35:55.528  5155  5155 D InputConnectionAdaptor: The input method toggled cursor monitoring on
+12-08 20:36:07.577  5155  5155 I ImeTracker: com.stopiq.stopiq:2b852ca6: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser false
+12-08 20:36:07.577  5155  5155 D InsetsController: show(ime())
+12-08 20:36:07.577  5155  5155 D InsetsController: Setting requestedVisibleTypes to 511 (was 503)
+12-08 20:36:07.612  5155  5155 D InputConnectionAdaptor: The input method toggled cursor monitoring on
+12-08 20:36:07.612  5155  5155 I AssistStructure: Flattened final assist data: 436 bytes, containing 1 windows, 3 views
+12-08 20:36:07.659  5155  5155 D WindowOnBackDispatcher: setTopOnBackInvokedCallback (unwrapped): android.view.ImeBackAnimationController@7f9adb8
+12-08 20:36:07.732  5155  5155 D VRI[MainActivity]: WindowInsets changed: ime:[0,0,0,1006] 
+12-08 20:36:07.733  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:36:07.749  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:36:07.768  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:36:07.800  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:36:07.825  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:36:07.835  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:36:07.855  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:36:07.872  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:36:07.887  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:36:07.918  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:36:07.933  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:36:07.954  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:36:07.966  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:36:07.985  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:36:08.004  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:36:08.019  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:36:08.034  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:36:08.049  5155  5155 I ImeTracker: com.stopiq.stopiq:2b852ca6: onShown
+12-08 20:36:08.049  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:36:08.049  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:36:08.077  5155  5155 I ImeTracker: com.stopiq.stopiq:240b4309: onRequestHide at ORIGIN_CLIENT reason HIDE_SOFT_INPUT_REQUEST_HIDE_WITH_CONTROL fromUser true
+12-08 20:36:08.077  5155  5155 D InsetsController: hide(ime())
+12-08 20:36:08.077  5155  5155 D WindowOnBackDispatcher: setTopOnBackInvokedCallback (unwrapped): android.app.Activity$$ExternalSyntheticLambda0@95d5e97
+12-08 20:36:08.078  5155  5155 D InsetsController: Setting requestedVisibleTypes to 503 (was 511)
+12-08 20:36:08.085  5155  5155 D VRI[MainActivity]: WindowInsets changed: ime:null 
+12-08 20:36:08.089  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:36:08.114  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:36:08.123  5155  5155 I ImeTracker: system_server:672d2efa: onCancelled at PHASE_CLIENT_ON_CONTROLS_CHANGED
+12-08 20:36:08.125  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:36:08.140  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:36:08.159  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:36:08.166  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:36:08.187  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:36:08.204  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:36:08.218  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:36:08.234  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:36:08.248  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:36:08.268  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:36:08.284  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:36:08.302  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:36:08.318  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:36:08.334  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:36:08.350  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:36:08.366  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:36:08.382  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:36:08.399  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:36:08.401  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:36:08.412  5155  5155 D InputConnectionAdaptor: The input method toggled cursor monitoring on
+12-08 20:36:40.786  5155  5155 I ImeTracker: com.stopiq.stopiq:252be63b: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser false
+12-08 20:36:40.787  5155  5155 D InsetsController: show(ime())
+12-08 20:36:40.787  5155  5155 D InsetsController: Setting requestedVisibleTypes to 511 (was 503)
+12-08 20:36:40.828  5155  5155 D InputConnectionAdaptor: The input method toggled cursor monitoring on
+12-08 20:36:40.829  5155  5155 I AssistStructure: Flattened final assist data: 464 bytes, containing 1 windows, 3 views
+12-08 20:36:40.909  5155  5155 D WindowOnBackDispatcher: setTopOnBackInvokedCallback (unwrapped): android.view.ImeBackAnimationController@7f9adb8
+12-08 20:36:40.999  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:36:41.016  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:36:41.034  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:36:41.049  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:36:41.068  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:36:41.091  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:36:41.099  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:36:41.118  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:36:41.134  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:36:41.149  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:36:41.168  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:36:41.186  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:36:41.199  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:36:41.216  5155  5155 I ImeTracker: com.stopiq.stopiq:252be63b: onShown
+12-08 20:36:41.216  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:36:41.217  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:36:42.504  5155  5155 I ImeTracker: com.stopiq.stopiq:a60dd215: onRequestHide at ORIGIN_CLIENT reason HIDE_SOFT_INPUT_REQUEST_HIDE_WITH_CONTROL fromUser true
+12-08 20:36:42.504  5155  5155 D InsetsController: hide(ime())
+12-08 20:36:42.504  5155  5155 D WindowOnBackDispatcher: setTopOnBackInvokedCallback (unwrapped): android.app.Activity$$ExternalSyntheticLambda0@95d5e97
+12-08 20:36:42.504  5155  5155 D InsetsController: Setting requestedVisibleTypes to 503 (was 511)
+12-08 20:36:42.516  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:36:42.532  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:36:42.538  5155  5155 I ImeTracker: system_server:a79d9cd3: onCancelled at PHASE_CLIENT_ON_CONTROLS_CHANGED
+12-08 20:36:42.549  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:36:42.567  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:36:42.582  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:36:42.600  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:36:42.616  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:36:42.632  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:36:42.648  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:36:42.666  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:36:42.682  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:36:42.699  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:36:42.716  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:36:42.733  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:36:42.735  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:36:42.747  5155  5155 D InputConnectionAdaptor: The input method toggled cursor monitoring on
+12-08 20:36:43.184  5155  5155 I ImeTracker: com.stopiq.stopiq:98690c92: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser false
+12-08 20:36:43.186  5155  5155 D InsetsController: show(ime())
+12-08 20:36:43.186  5155  5155 D InsetsController: Setting requestedVisibleTypes to 511 (was 503)
+12-08 20:36:43.225  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:36:43.226  5155  5155 D InputConnectionAdaptor: The input method toggled cursor monitoring on
+12-08 20:36:43.228  5155  5155 I ImeTracker: system_server:c7d75ead: onCancelled at PHASE_CLIENT_ON_CONTROLS_CHANGED
+12-08 20:36:43.229  5155  5155 I AssistStructure: Flattened final assist data: 456 bytes, containing 1 windows, 3 views
+12-08 20:36:43.234  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:36:43.248  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:36:43.267  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:36:43.279  5155  5155 D WindowOnBackDispatcher: setTopOnBackInvokedCallback (unwrapped): android.view.ImeBackAnimationController@7f9adb8
+12-08 20:36:43.282  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:36:43.299  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:36:43.308  5155  5155 I ImeTracker: system_server:7e93b78c: onCancelled at PHASE_CLIENT_ON_CONTROLS_CHANGED
+12-08 20:36:43.315  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:36:43.333  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:36:43.350  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:36:43.366  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:36:43.384  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:36:43.401  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:36:43.418  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:36:43.435  5155  5155 I ImeTracker: com.stopiq.stopiq:98690c92: onShown
+12-08 20:36:43.435  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:36:43.436  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:36:43.436  5155  5155 D VRI[MainActivity]: WindowInsets changed: ime:[0,0,0,1006] 
+12-08 20:36:43.436  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:36:44.397  5155  5166 I m.stopiq.stopiq: Background concurrent mark compact GC freed 4452KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 4540KB/9081KB, paused 41us,508us total 169.962ms
+12-08 20:36:44.561  5155  5155 I ImeTracker: com.stopiq.stopiq:12751fc0: onRequestHide at ORIGIN_CLIENT reason HIDE_SOFT_INPUT_REQUEST_HIDE_WITH_CONTROL fromUser true
+12-08 20:36:44.561  5155  5155 D InsetsController: hide(ime())
+12-08 20:36:44.562  5155  5155 D WindowOnBackDispatcher: setTopOnBackInvokedCallback (unwrapped): android.app.Activity$$ExternalSyntheticLambda0@95d5e97
+12-08 20:36:44.562  5155  5155 D InsetsController: Setting requestedVisibleTypes to 503 (was 511)
+12-08 20:36:44.570  5155  5155 D VRI[MainActivity]: WindowInsets changed: ime:null 
+12-08 20:36:44.571  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:36:44.584  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:36:44.592  5155  5155 I ImeTracker: system_server:6e922757: onCancelled at PHASE_CLIENT_ON_CONTROLS_CHANGED
+12-08 20:36:44.599  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:36:44.615  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:36:44.632  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:36:44.650  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:36:44.668  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:36:44.682  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:36:44.699  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:36:44.718  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:36:44.734  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:36:44.750  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:36:44.768  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:36:44.782  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:36:44.801  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:36:44.815  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:36:44.834  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:36:44.850  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:36:44.865  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:36:44.882  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:36:44.883  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:36:44.893  5155  5155 D InputConnectionAdaptor: The input method toggled cursor monitoring on
+12-08 20:37:00.377  5155  5744 W System  : Ignoring header X-Firebase-Locale because its value was null.
+12-08 20:37:00.394  5155  5744 W LocalRequestInterceptor: Error getting App Check token; using placeholder token instead. Error: com.google.firebase.FirebaseException: No AppCheckProvider installed.
+12-08 20:37:00.410  5155  5744 W System  : Ignoring header X-Firebase-Locale because its value was null.
+12-08 20:37:00.422  5155  5744 W LocalRequestInterceptor: Error getting App Check token; using placeholder token instead. Error: com.google.firebase.FirebaseException: No AppCheckProvider installed.
+12-08 20:37:00.519  5155  5744 D FirebaseAuth: Notifying id token listeners about user ( vn_fb8a36ec-bf49-4809-ba10-d0af3964109a ).
+12-08 20:37:00.524  5155  5744 D FirebaseAuth: Notifying auth state listeners about user ( vn_fb8a36ec-bf49-4809-ba10-d0af3964109a ).
+12-08 20:37:00.721  5155  5155 I ImeTracker: com.stopiq.stopiq:bf67d0a2: onRequestHide at ORIGIN_CLIENT reason HIDE_SOFT_INPUT fromUser false
+12-08 20:37:00.721  5155  5155 D InsetsController: hide(ime())
+12-08 20:37:00.721  5155  5155 I ImeTracker: com.stopiq.stopiq:bf67d0a2: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+12-08 20:37:00.747  5155  5756 W DynamiteModule: Local module descriptor class for com.google.android.gms.providerinstaller.dynamite not found.
+12-08 20:37:00.776  5155  5756 I DynamiteModule: Considering local module com.google.android.gms.providerinstaller.dynamite:0 and remote module com.google.android.gms.providerinstaller.dynamite:0
+12-08 20:37:00.776  5155  5756 W ProviderInstaller: Failed to load providerinstaller module: No acceptable module com.google.android.gms.providerinstaller.dynamite found. Local version is 0 and remote version is 0.
+12-08 20:37:00.790  5155  5756 D ApplicationLoaders: Returning zygote-cached class loader: /system/framework/org.apache.http.legacy.jar
+12-08 20:37:00.790  5155  5756 D ApplicationLoaders: Returning zygote-cached class loader: /system/framework/com.android.location.provider.jar
+12-08 20:37:00.790  5155  5756 D ApplicationLoaders: Returning zygote-cached class loader: /system/framework/com.android.media.remotedisplay.jar
+12-08 20:37:00.819  5155  5756 D nativeloader: Configuring clns-11 for other apk /system_ext/framework/com.android.extensions.appfunctions.jar. target_sdk_version=37, uses_libraries=ALL, library_path=/data/app/~~EK1gBcRY5_uThN8Ezs6QEw==/com.google.android.gms-JAujhObmBcfQ8RYMW2tqeA==/lib/arm64:/data/app/~~EK1gBcRY5_uThN8Ezs6QEw==/com.google.android.gms-JAujhObmBcfQ8RYMW2tqeA==/base.apk!/lib/arm64-v8a, permitted_path=/data:/mnt/expand:/data/user/0/com.google.android.gms
+12-08 20:37:00.826  5155  5756 D ApplicationLoaders: Returning zygote-cached class loader: /system_ext/framework/androidx.window.extensions.jar
+12-08 20:37:00.853  5155  5756 D ApplicationLoaders: Returning zygote-cached class loader: /system_ext/framework/androidx.window.sidecar.jar
+12-08 20:37:00.874  5155  5756 W m.stopiq.stopiq: Loading /data/app/~~EK1gBcRY5_uThN8Ezs6QEw==/com.google.android.gms-JAujhObmBcfQ8RYMW2tqeA==/oat/arm64/base.odex non-executable as it requires an image which we failed to load
+12-08 20:37:00.878  5155  5756 D nativeloader: Configuring clns-12 for other apk /data/app/~~EK1gBcRY5_uThN8Ezs6QEw==/com.google.android.gms-JAujhObmBcfQ8RYMW2tqeA==/base.apk. target_sdk_version=37, uses_libraries=, library_path=/data/app/~~EK1gBcRY5_uThN8Ezs6QEw==/com.google.android.gms-JAujhObmBcfQ8RYMW2tqeA==/lib/arm64:/data/app/~~EK1gBcRY5_uThN8Ezs6QEw==/com.google.android.gms-JAujhObmBcfQ8RYMW2tqeA==/base.apk!/lib/arm64-v8a, permitted_path=/data:/mnt/expand:/data/user/0/com.google.android.gms
+12-08 20:37:00.926  5155  5756 I m.stopiq.stopiq: Waiting for a blocking GC ClassLinker
+12-08 20:37:00.926  5155  5759 I m.stopiq.stopiq: Waiting for a blocking GC ClassLinker
+12-08 20:37:00.963  5155  5756 I m.stopiq.stopiq: WaitForGcToComplete blocked ClassLinker on Background for 37.163ms
+12-08 20:37:00.963  5155  5759 I m.stopiq.stopiq: WaitForGcToComplete blocked ClassLinker on ClassLinker for 36.941ms
+12-08 20:37:01.002  5155  5761 I hmjw    : Unable to retrieve flag snapshot for com.google.android.gms.providerinstaller#com.stopiq.stopiq, using defaults.
+12-08 20:37:01.006  5155  5756 I ProviderInstaller: Installed default security provider AndroidOpenSSL (via CompatProvider)
+12-08 20:37:01.073  5155  5761 W hmjw    : Failed to update snapshot for com.google.android.gms.providerinstaller#com.stopiq.stopiq flags may be stale.
+12-08 20:37:01.073  5155  5761 W hmjw    : java.io.IOException: Unable to create parent directories of /data/user/0/com.google.android.gms/files/phenotype/shared/com.google.android.gms.providerinstaller#com.stopiq.stopiq.pb
+12-08 20:37:01.073  5155  5761 W hmjw    : 	at ijkj.c(:com.google.android.gms@264633035@26.46.33 (260400-1025939565):36)
+12-08 20:37:01.073  5155  5761 W hmjw    : 	at hmrq.call(:com.google.android.gms@264633035@26.46.33 (260400-1025939565):19)
+12-08 20:37:01.073  5155  5761 W hmjw    : 	at iomt.a(:com.google.android.gms@264633035@26.46.33 (260400-1025939565):3)
+12-08 20:37:01.073  5155  5761 W hmjw    : 	at iolt.run(:com.google.android.gms@264633035@26.46.33 (260400-1025939565):18)
+12-08 20:37:01.073  5155  5761 W hmjw    : 	at iomu.run(:com.google.android.gms@264633035@26.46.33 (260400-1025939565):5)
+12-08 20:37:01.073  5155  5761 W hmjw    : 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:520)
+12-08 20:37:01.073  5155  5761 W hmjw    : 	at java.util.concurrent.FutureTask.run(FutureTask.java:317)
+12-08 20:37:01.073  5155  5761 W hmjw    : 	at java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:348)
+12-08 20:37:01.073  5155  5761 W hmjw    : 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1154)
+12-08 20:37:01.073  5155  5761 W hmjw    : 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:652)
+12-08 20:37:01.073  5155  5761 W hmjw    : 	at java.lang.Thread.run(Thread.java:1563)
+12-08 20:37:30.831  5155  5744 W System  : Ignoring header X-Firebase-Locale because its value was null.
+12-08 20:37:30.858  5155  5744 W LocalRequestInterceptor: Error getting App Check token; using placeholder token instead. Error: com.google.firebase.FirebaseException: No AppCheckProvider installed.
+12-08 20:37:31.061  5155  5744 D FirebaseAuth: Notifying id token listeners about user ( vn_fb8a36ec-bf49-4809-ba10-d0af3964109a ).
+12-08 20:37:32.629  5155  5753 I FirebaseApp: Device unlocked: initializing all Firebase APIs for app [DEFAULT]-transport-phone
+12-08 20:37:32.683  5155  5155 D FirebaseAuth: Notifying id token listeners about a sign-out event.
+12-08 20:37:32.683  5155  5155 D FirebaseAuth: Notifying auth state listeners about a sign-out event.
+12-08 20:37:32.683  5155  5155 D FirebaseAuth: Notifying id token listeners about a sign-out event.
+12-08 20:37:32.683  5155  5155 D FirebaseAuth: Notifying auth state listeners about a sign-out event.
+12-08 20:37:32.690  5155  5155 D FirebaseAuth: Notifying id token listeners about a sign-out event.
+12-08 20:37:32.690  5155  5155 D FirebaseAuth: Notifying auth state listeners about a sign-out event.
+12-08 20:37:32.821  5155  5755 W Firestore: (26.4.1) [Firestore]: Listen for QueryWrapper(query=Query(target=Query(tenants/00000000-0000-4000-8000-000000000001/branches/00000000-0000-4000-8000-000000000002/users/vn_fb8a36ec-bf49-4809-ba10-d0af3964109a/inbox order by -createdAt, -__name__);limitType=LIMIT_TO_FIRST)) failed: Status{code=PERMISSION_DENIED, description=
+12-08 20:37:32.821  5155  5755 W Firestore: false for 'list' @ L44, false for 'list' @ L128, cause=null}
+12-08 20:38:01.364  5155  5155 I ImeTracker: com.stopiq.stopiq:e75c4e52: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser false
+12-08 20:38:01.365  5155  5155 D InsetsController: show(ime())
+12-08 20:38:01.365  5155  5155 D InsetsController: Setting requestedVisibleTypes to 511 (was 503)
+12-08 20:38:01.408  5155  5155 D InputConnectionAdaptor: The input method toggled cursor monitoring on
+12-08 20:38:01.409  5155  5155 I AssistStructure: Flattened final assist data: 416 bytes, containing 1 windows, 3 views
+12-08 20:38:01.609  5155  5155 D WindowOnBackDispatcher: setTopOnBackInvokedCallback (unwrapped): android.view.ImeBackAnimationController@7f9adb8
+12-08 20:38:01.701  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:38:01.716  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:38:01.732  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:38:01.768  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:38:01.784  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:38:01.801  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:38:01.817  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:38:01.834  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:38:01.850  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:38:01.865  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:38:01.882  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:38:01.902  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:38:01.916  5155  5155 I ImeTracker: com.stopiq.stopiq:e75c4e52: onShown
+12-08 20:38:01.917  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:38:01.918  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:38:02.292  5155  5155 I ImeTracker: com.stopiq.stopiq:bc0f7adf: onRequestHide at ORIGIN_CLIENT reason HIDE_SOFT_INPUT_REQUEST_HIDE_WITH_CONTROL fromUser true
+12-08 20:38:02.292  5155  5155 D InsetsController: hide(ime())
+12-08 20:38:02.292  5155  5155 D WindowOnBackDispatcher: setTopOnBackInvokedCallback (unwrapped): android.app.Activity$$ExternalSyntheticLambda0@95d5e97
+12-08 20:38:02.293  5155  5155 D InsetsController: Setting requestedVisibleTypes to 503 (was 511)
+12-08 20:38:02.299  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:38:02.316  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:38:02.321  5155  5155 I ImeTracker: system_server:4e9b2abb: onCancelled at PHASE_CLIENT_ON_CONTROLS_CHANGED
+12-08 20:38:02.333  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:38:02.349  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:38:02.366  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:38:02.389  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:38:02.399  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:38:02.417  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:38:02.432  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:38:02.449  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:38:02.466  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:38:02.490  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:38:02.499  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:38:02.516  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:38:02.519  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:38:02.529  5155  5155 D InputConnectionAdaptor: The input method toggled cursor monitoring on
+12-08 20:38:03.112  5155  5155 I ImeTracker: com.stopiq.stopiq:2267170: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser false
+12-08 20:38:03.113  5155  5155 D InsetsController: show(ime())
+12-08 20:38:03.113  5155  5155 D InsetsController: Setting requestedVisibleTypes to 511 (was 503)
+12-08 20:38:03.130  5155  5155 D InputConnectionAdaptor: The input method toggled cursor monitoring on
+12-08 20:38:03.131  5155  5155 I AssistStructure: Flattened final assist data: 416 bytes, containing 1 windows, 3 views
+12-08 20:38:03.175  5155  5155 D WindowOnBackDispatcher: setTopOnBackInvokedCallback (unwrapped): android.view.ImeBackAnimationController@7f9adb8
+12-08 20:38:03.232  5155  5155 D VRI[MainActivity]: WindowInsets changed: ime:[0,0,0,1006] 
+12-08 20:38:03.234  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:38:03.249  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:38:03.265  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:38:03.283  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:38:03.300  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:38:03.315  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:38:03.332  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:38:03.349  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:38:03.378  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:38:03.395  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:38:03.400  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:38:03.426  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:38:03.443  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:38:03.449  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:38:03.494  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:38:03.540  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:38:03.550  5155  5155 I ImeTracker: com.stopiq.stopiq:2267170: onShown
+12-08 20:38:03.550  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:38:03.551  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:38:04.116  5155  5155 I ImeTracker: com.stopiq.stopiq:68f0e6d: onRequestHide at ORIGIN_CLIENT reason HIDE_SOFT_INPUT_REQUEST_HIDE_WITH_CONTROL fromUser true
+12-08 20:38:04.116  5155  5155 D InsetsController: hide(ime())
+12-08 20:38:04.117  5155  5155 D WindowOnBackDispatcher: setTopOnBackInvokedCallback (unwrapped): android.app.Activity$$ExternalSyntheticLambda0@95d5e97
+12-08 20:38:04.117  5155  5155 D InsetsController: Setting requestedVisibleTypes to 503 (was 511)
+12-08 20:38:04.132  5155  5155 D VRI[MainActivity]: WindowInsets changed: ime:null 
+12-08 20:38:04.135  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:38:04.151  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:38:04.156  5155  5155 I ImeTracker: system_server:9b9f0b9b: onCancelled at PHASE_CLIENT_ON_CONTROLS_CHANGED
+12-08 20:38:04.168  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:38:04.182  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:38:04.199  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:38:04.215  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:38:04.234  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:38:04.250  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:38:04.268  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:38:04.284  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:38:04.301  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:38:04.318  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:38:04.334  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:38:04.349  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:38:04.369  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:38:04.382  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:38:04.401  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:38:04.418  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:38:04.434  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:38:04.450  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:38:04.453  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:38:04.463  5155  5155 D InputConnectionAdaptor: The input method toggled cursor monitoring on
+12-08 20:38:23.609  5155  5744 W System  : Ignoring header X-Firebase-Locale because its value was null.
+12-08 20:38:23.614  5155  5744 W LocalRequestInterceptor: Error getting App Check token; using placeholder token instead. Error: com.google.firebase.FirebaseException: No AppCheckProvider installed.
+12-08 20:38:23.626  5155  5744 W System  : Ignoring header X-Firebase-Locale because its value was null.
+12-08 20:38:23.630  5155  5744 W LocalRequestInterceptor: Error getting App Check token; using placeholder token instead. Error: com.google.firebase.FirebaseException: No AppCheckProvider installed.
+12-08 20:38:23.637  5155  5744 D FirebaseAuth: Notifying id token listeners about user ( vn_9ba5d1e1-de4b-4f9a-adc7-044ff166180c ).
+12-08 20:38:23.642  5155  5744 D FirebaseAuth: Notifying auth state listeners about user ( vn_9ba5d1e1-de4b-4f9a-adc7-044ff166180c ).
+12-08 20:38:23.792  5155  5155 I ImeTracker: com.stopiq.stopiq:1ecee14: onRequestHide at ORIGIN_CLIENT reason HIDE_SOFT_INPUT fromUser false
+12-08 20:38:23.794  5155  5155 D InsetsController: hide(ime())
+12-08 20:38:23.794  5155  5155 I ImeTracker: com.stopiq.stopiq:1ecee14: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+12-08 20:38:50.028  5155  5744 W System  : Ignoring header X-Firebase-Locale because its value was null.
+12-08 20:38:50.204  5155  5744 W LocalRequestInterceptor: Error getting App Check token; using placeholder token instead. Error: com.google.firebase.FirebaseException: No AppCheckProvider installed.
+12-08 20:38:50.224  5155  5744 D FirebaseAuth: Notifying id token listeners about user ( vn_9ba5d1e1-de4b-4f9a-adc7-044ff166180c ).
+12-08 20:38:50.582  5155  5155 D FirebaseAuth: Notifying id token listeners about a sign-out event.
+12-08 20:38:50.583  5155  5155 D FirebaseAuth: Notifying auth state listeners about a sign-out event.
+12-08 20:38:50.591  5155  5155 D FirebaseAuth: Notifying id token listeners about a sign-out event.
+12-08 20:38:50.592  5155  5155 D FirebaseAuth: Notifying auth state listeners about a sign-out event.
+12-08 20:38:50.593  5155  5155 D FirebaseAuth: Notifying id token listeners about a sign-out event.
+12-08 20:38:50.595  5155  5155 D FirebaseAuth: Notifying auth state listeners about a sign-out event.
+12-08 20:38:50.804  5155  5755 W Firestore: (26.4.1) [Firestore]: Listen for QueryWrapper(query=Query(target=Query(tenants/00000000-0000-4000-8000-000000000001/branches/00000000-0000-4000-8000-000000000002/routes/route2 order by __name__);limitType=LIMIT_TO_FIRST)) failed: Status{code=PERMISSION_DENIED, description=
+12-08 20:38:50.804  5155  5755 W Firestore: evaluation error at L73:24 for 'get' @ L73, false for 'get' @ L82, false for 'get' @ L128, false for 'get' @ L73, false for 'get' @ L82, false for 'get' @ L128, cause=null}
+12-08 20:38:50.816  5155  5755 W Firestore: (26.4.1) [Firestore]: Listen for QueryWrapper(query=Query(target=Query(tenants/00000000-0000-4000-8000-000000000001/branches/00000000-0000-4000-8000-000000000002/students where guardianUidsarray_containsvn_9ba5d1e1-de4b-4f9a-adc7-044ff166180c order by __name__);limitType=LIMIT_TO_FIRST)) failed: Status{code=PERMISSION_DENIED, description=
+12-08 20:38:50.816  5155  5755 W Firestore: evaluation error at L78:24 for 'list' @ L78, false for 'list' @ L82, false for 'list' @ L128, false for 'list' @ L78, false for 'list' @ L82, false for 'list' @ L128, cause=null}
+12-08 20:38:51.009  5155  5755 W Firestore: (26.4.1) [Firestore]: Listen for QueryWrapper(query=Query(target=Query(tenants/00000000-0000-4000-8000-000000000001/branches/00000000-0000-4000-8000-000000000002/users/vn_9ba5d1e1-de4b-4f9a-adc7-044ff166180c/inbox order by -createdAt, -__name__);limitType=LIMIT_TO_FIRST)) failed: Status{code=PERMISSION_DENIED, description=
+12-08 20:38:51.009  5155  5755 W Firestore: false for 'list' @ L44, false for 'list' @ L128, cause=null}
+12-08 20:38:51.014  5155  5755 W Firestore: (26.4.1) [Firestore]: Listen for QueryWrapper(query=Query(target=Query(tenants/00000000-0000-4000-8000-000000000001/branches/00000000-0000-4000-8000-000000000002/buses/bus2 order by __name__);limitType=LIMIT_TO_FIRST)) failed: Status{code=PERMISSION_DENIED, description=
+12-08 20:38:51.014  5155  5755 W Firestore: false for 'get' @ L69, false for 'get' @ L82, false for 'get' @ L128, cause=null}
+12-08 20:39:13.679  5155  5155 D WindowOnBackDispatcher: setTopOnBackInvokedCallback (unwrapped): io.flutter.embedding.android.FlutterActivity$1@5ff6886
+12-08 20:39:29.779  5155  5155 D WindowOnBackDispatcher: setTopOnBackInvokedCallback (unwrapped): android.app.Activity$$ExternalSyntheticLambda0@95d5e97
+12-08 20:39:42.742  5155  5155 I ImeTracker: com.stopiq.stopiq:62eeedd2: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser false
+12-08 20:39:42.743  5155  5155 D InsetsController: show(ime())
+12-08 20:39:42.743  5155  5155 D InsetsController: Setting requestedVisibleTypes to 511 (was 503)
+12-08 20:39:42.778  5155  5155 D InputConnectionAdaptor: The input method toggled cursor monitoring on
+12-08 20:39:42.781  5155  5155 I AssistStructure: Flattened final assist data: 416 bytes, containing 1 windows, 3 views
+12-08 20:39:42.871  5155  5155 D WindowOnBackDispatcher: setTopOnBackInvokedCallback (unwrapped): android.view.ImeBackAnimationController@7f9adb8
+12-08 20:39:42.966  5155  5155 D VRI[MainActivity]: WindowInsets changed: ime:[0,0,0,1006] 
+12-08 20:39:42.969  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:39:42.982  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:39:42.999  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:39:43.017  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:39:43.033  5155  5155 I ImeTracker: com.stopiq.stopiq:62eeedd2: onCancelled at PHASE_CLIENT_ANIMATION_CANCEL
+12-08 20:39:43.034  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:39:43.038  5155  5155 I ImeTracker: system_server:71f6a383: onCancelled at PHASE_CLIENT_ON_CONTROLS_CHANGED
+12-08 20:39:43.043  5155  5155 D VRI[MainActivity]: WindowInsets changed: ime:null 
+12-08 20:39:43.044  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:39:43.604  5155  5155 I ImeTracker: com.stopiq.stopiq:b0a29f30: onRequestHide at ORIGIN_CLIENT reason HIDE_SOFT_INPUT_REQUEST_HIDE_WITH_CONTROL fromUser true
+12-08 20:39:43.604  5155  5155 D InsetsController: hide(ime())
+12-08 20:39:43.604  5155  5155 D WindowOnBackDispatcher: setTopOnBackInvokedCallback (unwrapped): android.app.Activity$$ExternalSyntheticLambda0@95d5e97
+12-08 20:39:43.604  5155  5155 D InsetsController: Setting requestedVisibleTypes to 503 (was 511)
+12-08 20:39:43.617  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:39:43.632  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:39:43.637  5155  5155 I ImeTracker: system_server:f3507fad: onCancelled at PHASE_CLIENT_ON_CONTROLS_CHANGED
+12-08 20:39:43.649  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:39:43.666  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:39:43.683  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:39:43.700  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:39:43.716  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:39:43.732  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:39:43.749  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:39:43.766  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:39:43.783  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:39:43.799  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:39:43.815  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:39:43.833  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:39:43.834  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:39:43.853  5155  5155 D InputConnectionAdaptor: The input method toggled cursor monitoring on
+12-08 20:39:44.559  5155  5744 W System  : Ignoring header X-Firebase-Locale because its value was null.
+12-08 20:39:44.608  5155  5744 W LocalRequestInterceptor: Error getting App Check token; using placeholder token instead. Error: com.google.firebase.FirebaseException: No AppCheckProvider installed.
+12-08 20:40:11.270  5155  5155 I ImeTracker: com.stopiq.stopiq:3be4c410: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser false
+12-08 20:40:11.271  5155  5155 D InsetsController: show(ime())
+12-08 20:40:11.271  5155  5155 D InsetsController: Setting requestedVisibleTypes to 511 (was 503)
+12-08 20:40:11.297  5155  5155 D InputConnectionAdaptor: The input method toggled cursor monitoring on
+12-08 20:40:11.298  5155  5155 I AssistStructure: Flattened final assist data: 416 bytes, containing 1 windows, 3 views
+12-08 20:40:11.459  5155  5155 D WindowOnBackDispatcher: setTopOnBackInvokedCallback (unwrapped): android.view.ImeBackAnimationController@7f9adb8
+12-08 20:40:11.538  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:40:11.550  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:40:11.570  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:40:11.589  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:40:11.605  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:40:11.615  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:40:11.638  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:40:11.649  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:40:11.671  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:40:11.682  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:40:11.701  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:40:11.715  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:40:11.732  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:40:11.752  5155  5155 I ImeTracker: com.stopiq.stopiq:3be4c410: onShown
+12-08 20:40:11.752  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:40:11.753  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:40:12.037  5155  5155 I ImeTracker: com.stopiq.stopiq:c6dff9a8: onRequestHide at ORIGIN_CLIENT reason HIDE_SOFT_INPUT_REQUEST_HIDE_WITH_CONTROL fromUser true
+12-08 20:40:12.037  5155  5155 D InsetsController: hide(ime())
+12-08 20:40:12.037  5155  5155 D WindowOnBackDispatcher: setTopOnBackInvokedCallback (unwrapped): android.app.Activity$$ExternalSyntheticLambda0@95d5e97
+12-08 20:40:12.038  5155  5155 D InsetsController: Setting requestedVisibleTypes to 503 (was 511)
+12-08 20:40:12.049  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:40:12.067  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:40:12.070  5155  5155 I ImeTracker: system_server:cc484576: onCancelled at PHASE_CLIENT_ON_CONTROLS_CHANGED
+12-08 20:40:12.082  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:40:12.099  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:40:12.115  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:40:12.132  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:40:12.149  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:40:12.166  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:40:12.182  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:40:12.199  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:40:12.216  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:40:12.232  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:40:12.249  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:40:12.266  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:40:12.267  5155  5155 D FlutterJNI: Sending viewport metrics to the engine.
+12-08 20:40:12.278  5155  5155 D InputConnectionAdaptor: The input method toggled cursor monitoring on
+12-08 20:40:12.875  5155  5744 W System  : Ignoring header X-Firebase-Locale because its value was null.
+12-08 20:40:12.880  5155  5744 W LocalRequestInterceptor: Error getting App Check token; using placeholder token instead. Error: com.google.firebase.FirebaseException: No AppCheckProvider installed.
+12-08 20:40:12.894  5155  5744 W System  : Ignoring header X-Firebase-Locale because its value was null.
+12-08 20:40:12.904  5155  5744 W LocalRequestInterceptor: Error getting App Check token; using placeholder token instead. Error: com.google.firebase.FirebaseException: No AppCheckProvider installed.
+12-08 20:40:12.956  5155  5744 D FirebaseAuth: Notifying id token listeners about user ( cT9OSrSkw1v3EKFui3qmdlAqTlaK ).
+12-08 20:40:12.957  5155  5744 D FirebaseAuth: Notifying auth state listeners about user ( cT9OSrSkw1v3EKFui3qmdlAqTlaK ).
+12-08 20:40:12.959  5155  6203 W System  : Ignoring header X-Firebase-Locale because its value was null.
+12-08 20:40:12.988  5155  6203 W LocalRequestInterceptor: Error getting App Check token; using placeholder token instead. Error: com.google.firebase.FirebaseException: No AppCheckProvider installed.
+12-08 20:40:12.997  5155  6203 D FirebaseAuth: Notifying id token listeners about user ( cT9OSrSkw1v3EKFui3qmdlAqTlaK ).
+12-08 20:40:13.188  5155  6203 W System  : Ignoring header X-Firebase-Locale because its value was null.
+12-08 20:40:13.193  5155  6203 W LocalRequestInterceptor: Error getting App Check token; using placeholder token instead. Error: com.google.firebase.FirebaseException: No AppCheckProvider installed.
+12-08 20:40:13.196  5155  6203 W System  : Ignoring header X-Firebase-Locale because its value was null.
+12-08 20:40:13.205  5155  6203 W LocalRequestInterceptor: Error getting App Check token; using placeholder token instead. Error: com.google.firebase.FirebaseException: No AppCheckProvider installed.
+12-08 20:40:13.212  5155  6203 D FirebaseAuth: Notifying id token listeners about user ( vn_7f9c1f18-d309-4c65-926d-484c6aa2ef3b ).
+12-08 20:40:13.223  5155  6203 D FirebaseAuth: Notifying auth state listeners about user ( vn_7f9c1f18-d309-4c65-926d-484c6aa2ef3b ).
+12-08 20:40:13.369  5155  5155 I ImeTracker: com.stopiq.stopiq:b8b547d4: onRequestHide at ORIGIN_CLIENT reason HIDE_SOFT_INPUT fromUser false
+12-08 20:40:13.369  5155  5155 D InsetsController: hide(ime())
+12-08 20:40:13.369  5155  5155 I ImeTracker: com.stopiq.stopiq:b8b547d4: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+12-08 20:40:13.494  5155  5755 W Firestore: (26.4.1) [Firestore]: Listen for QueryWrapper(query=Query(target=Query(tenants/00000000-0000-4000-8000-000000000001/branches/00000000-0000-4000-8000-000000000002/buses/bus2 order by __name__);limitType=LIMIT_TO_FIRST)) failed: Status{code=PERMISSION_DENIED, description=
+12-08 20:40:13.494  5155  5755 W Firestore: evaluation error at L69:24 for 'get' @ L69, false for 'get' @ L82, false for 'get' @ L128, false for 'get' @ L69, false for 'get' @ L82, false for 'get' @ L128, cause=null}
+12-08 20:40:14.557  5155  5749 W FirebaseAuth: [SmsRetrieverHelper] Timed out waiting for SMS.

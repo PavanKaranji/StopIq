@@ -1,0 +1,9 @@
+{
+  "APP_ENV": "dev",
+  "USE_FIREBASE_EMULATORS": "true",
+  "STOPIQ_LOCAL_DEMO": "true",
+  "STOPIQ_ACCESS_ENABLED": "true",
+  "EMULATOR_HOST": "10.0.2.2",
+  "STOPIQ_ERP_ORIGIN": "http://10.0.2.2:4100",
+  "STOPIQ_EXCHANGE_ORIGIN": "http://10.0.2.2:5001/demo-stopiq/us-central1"
+}

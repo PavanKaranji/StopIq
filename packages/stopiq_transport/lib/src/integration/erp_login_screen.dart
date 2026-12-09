@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'erp_session.dart';
+import 'local_demo.dart';
 
 class ErpLoginScreen extends ConsumerStatefulWidget {
   const ErpLoginScreen({super.key});
@@ -16,6 +17,15 @@ class _ErpLoginState extends ConsumerState<ErpLoginScreen> {
       phone = TextEditingController(),
       code = TextEditingController();
   String mode = 'parent';
+  @override
+  void initState() {
+    super.initState();
+    if (localDemoEnabled) {
+      tenant.text = demoTenantId;
+      branch.text = demoNorthBranchId;
+    }
+  }
+
   bool busy = false;
   String? error;
   @override
@@ -73,6 +83,7 @@ class _ErpLoginState extends ConsumerState<ErpLoginScreen> {
             children: [
               DropdownButtonFormField<String>(
                 initialValue: mode,
+                isExpanded: true,
                 items: const [
                   DropdownMenuItem(
                     value: 'parent',
@@ -90,6 +101,30 @@ class _ErpLoginState extends ConsumerState<ErpLoginScreen> {
                 onChanged: busy ? null : (v) => setState(() => mode = v!),
               ),
               const SizedBox(height: 24),
+              if (localDemoEnabled) ...[
+                const Text('LOCAL DEMO — synthetic accounts only'),
+                DropdownButtonFormField<String>(
+                  decoration: const InputDecoration(labelText: 'Demo branch'),
+                  initialValue: demoNorthBranchId,
+                  items: const [
+                    DropdownMenuItem(
+                      value: demoNorthBranchId,
+                      child: Text(
+                        'North — drivers 1/2, parents 1–6, transport1',
+                      ),
+                    ),
+                    DropdownMenuItem(
+                      value: demoSouthBranchId,
+                      child: Text('South — driver 3, parents 7–9, transport2'),
+                    ),
+                  ],
+                  isExpanded: true,
+                  onChanged: busy
+                      ? null
+                      : (value) => setState(() => branch.text = value!),
+                ),
+                const SizedBox(height: 16),
+              ],
               field('Tenant ID', tenant),
               field('Branch ID', branch),
               if (mode == 'driver') ...[

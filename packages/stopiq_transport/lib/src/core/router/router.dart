@@ -1,4 +1,5 @@
 import '../../integration/erp_session.dart';
+import '../../integration/demo_setup_screen.dart';
 import '../../integration/erp_login_screen.dart';
 import '../../notifications/notification_trip_screen.dart';
 import '../../notifications/notification_screens.dart';
@@ -28,6 +29,13 @@ final routerProvider = Provider<GoRouter>((ref) {
 
       final isLoggedIn = authState.value != null;
       final isLoggingIn = state.matchedLocation == '/login';
+
+      // Never offer the legacy Firebase-only login for the ERP demo.
+      if (useEmulators &&
+          !erpAccessEnabled &&
+          (!isLoggedIn || profileState.hasError)) {
+        return isLoggingIn ? null : '/login';
+      }
 
       // 1. Not Logged In -> Redirect to /login
       if (!isLoggedIn) {
@@ -120,8 +128,11 @@ final routerProvider = Provider<GoRouter>((ref) {
       ),
       GoRoute(
         path: '/login',
-        builder: (context, state) =>
-            erpAccessEnabled ? const ErpLoginScreen() : const LoginScreen(),
+        builder: (context, state) => erpAccessEnabled
+            ? const ErpLoginScreen()
+            : useEmulators
+            ? const DemoSetupScreen()
+            : const LoginScreen(),
       ),
       GoRoute(
         path: '/driver',
