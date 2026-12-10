@@ -10,19 +10,26 @@ async function custom(result) {
 }
 async function erpLogin(email, role, scope) {
   const erp = await json(
-    "http://127.0.0.1:4100/auth/login",
+    "http://127.0.0.1:4100/api/integrations/stopiq/v1/identity/login",
     { email, password },
     { "x-vidya-client": role === "parent" ? "mobile" : "web" },
   );
-  const s = { tenantId: scope.tenantId, branchId: scope.branchId };
+  const options = await json(
+    "http://127.0.0.1:4100/api/integrations/stopiq/v1/identity/options",
+    {},
+    { authorization: `Bearer ${erp.accessToken}` },
+  );
+  const selected =
+    options.scopes.find((x) => x.branchName === scope.name) ??
+    (options.scopes.length === 1 ? options.scopes[0] : null);
+  if (!selected) throw Error("Choose a named demo scope");
   const assertion = await json(
     "http://127.0.0.1:4100/api/integrations/stopiq/v1/identity/assertions",
-    s,
+    { scopeKey: selected.scopeKey },
     { authorization: `Bearer ${erp.accessToken}` },
   );
   return custom(
     await json(origin + "/stopiqExchangeErpIdentity", {
-      ...s,
       assertion: assertion.assertion,
     }),
   );
@@ -40,10 +47,23 @@ async function phoneLogin(driver) {
       returnSecureToken: true,
     },
   );
+  const options = await json(
+    origin + "/stopiqExchangeDriverPhone",
+    {},
+    { authorization: `Bearer ${proof.idToken}` },
+  );
+  const expected = require("node:crypto")
+    .createHash("sha256")
+    .update(JSON.stringify([driver.subject, driver.tenantId, driver.branchId]))
+    .digest("hex");
+  const selected =
+    options.scopes.find((x) => x.scopeKey === expected) ??
+    (options.scopes.length === 1 ? options.scopes[0] : null);
+  if (!selected) throw Error("Demo driver scope missing");
   return custom(
     await json(
       origin + "/stopiqExchangeDriverPhone",
-      { tenantId: driver.tenantId, branchId: driver.branchId },
+      { scopeKey: selected.scopeKey },
       { authorization: `Bearer ${proof.idToken}` },
     ),
   );

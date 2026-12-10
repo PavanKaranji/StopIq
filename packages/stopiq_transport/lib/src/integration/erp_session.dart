@@ -73,15 +73,90 @@ class SessionHttp {
       }
     }
     if (response.statusCode != 200) {
+      String reason = '';
+      try {
+        reason =
+            (jsonDecode(utf8.decode(bytes))['error']['code'] as String?) ?? '';
+      } catch (_) {}
       throw SessionFailure(
         response.statusCode,
-        [401, 403].contains(response.statusCode)
-            ? 'Transport access expired or was revoked. Sign in again or contact your branch admin.'
-            : 'Service unavailable. Local trip points remain on this device.',
+        sessionErrorMessage(reason, response.statusCode, path),
       );
     }
     return Map<String, dynamic>.from(jsonDecode(utf8.decode(bytes)) as Map);
   }
+}
+
+String sessionErrorMessage(String code, int status, String path) {
+  if (code == 'invalid_credentials' ||
+      (path.endsWith('/login') && status == 401)) {
+    return 'The email or password is incorrect.';
+  }
+  if ([
+    'no_transport_access',
+    'driver_not_registered',
+    'scope_not_available',
+  ].contains(code)) {
+    return 'No transport access is available. Contact your school administrator.';
+  }
+  if ([
+    'invalid_session',
+    'invalid_phone_session',
+    'phone_session_revoked',
+    'identity_revoked',
+    'identity_changed_or_revoked',
+    'emergency_revoked',
+    'access_revoked',
+    'driver_access_denied',
+    'user_disabled',
+    'session_revoked',
+    'assertion_expired',
+    'expired',
+  ].contains(code)) {
+    return 'Your access has expired or was revoked. Sign in again or contact your school.';
+  }
+  if (status == 429) return 'Too many attempts. Please wait and try again.';
+  if (status >= 500) {
+    return 'Cannot connect. Check your connection and try again.';
+  }
+  return 'This account is unavailable. Contact your school administrator.';
+}
+
+String signInError(Object e) {
+  if (e is SessionFailure) return e.toString();
+  if (e is FirebaseAuthException && e.code == 'network-request-failed') {
+    return 'Cannot connect. Check your connection and try again.';
+  }
+  if (e is FirebaseAuthException && e.code == 'user-disabled') {
+    return 'Your access has expired or was revoked. Sign in again or contact your school.';
+  }
+  if (e is TimeoutException || e is http.ClientException) {
+    return 'Cannot connect. Check your connection and try again.';
+  }
+  if (e is FirebaseAuthException &&
+      ['invalid-verification-code', 'invalid-verification-id'].contains(e.code)) {
+    return 'The verification code is incorrect or expired.';
+  }
+  return 'Sign-in could not be completed. Please try again.';
+}
+
+class TransportScope {
+  final String key, displayName, schoolName, branchName;
+  final List<String> roles;
+  const TransportScope({
+    required this.key,
+    required this.displayName,
+    required this.schoolName,
+    required this.branchName,
+    required this.roles,
+  });
+  factory TransportScope.fromJson(Map<String, dynamic> v) => TransportScope(
+    key: v['scopeKey'] as String,
+    displayName: v['displayName'] as String,
+    schoolName: v['schoolName'] as String,
+    branchName: v['branchName'] as String,
+    roles: List<String>.from(v['roles'] as List),
+  );
 }
 
 Future<FirebaseAuth> driverPhoneAuth(FirebaseApp main) async {
@@ -104,6 +179,7 @@ Future<Map<String, dynamic>> exchangeDriverSession(
   String branchId, {
   SessionHttp? api,
   FirebaseAuth? phoneProof,
+  Future<String?> Function()? selectedScope,
   bool Function()? cancelled,
 }) async {
   final proof = phoneProof ?? await driverPhoneAuth(main.app);
@@ -115,12 +191,14 @@ Future<Map<String, dynamic>> exchangeDriverSession(
     );
   }
   final token = await user.getIdToken(true);
-  final result = await (api ?? SessionHttp()).post(
-    _exchangeOrigin,
-    '/stopiqExchangeDriverPhone',
-    {'tenantId': tenantId, 'branchId': branchId},
-    bearer: token,
-  );
+  final result = await (api ?? SessionHttp())
+      .post(_exchangeOrigin, '/stopiqExchangeDriverPhone', {
+        'scopeKey':
+            await (selectedScope?.call() ??
+                SharedPreferencesAsync().getString(
+                  'stopiq.driverScope.$tenantId.$branchId',
+                )),
+      }, bearer: token);
   if (cancelled?.call() == true) {
     throw StateError('Session was signed out locally.');
   }
@@ -196,9 +274,18 @@ class UploadLease {
 }
 
 class ErpSessionState {
-  final String? message;
-  final bool busy;
-  const ErpSessionState({this.message, this.busy = false});
+  final String? message, rememberedKey;
+  final bool busy, choosing;
+  final List<TransportScope> scopes;
+  final TransportScope? selected;
+  const ErpSessionState({
+    this.message,
+    this.busy = false,
+    this.choosing = false,
+    this.scopes = const [],
+    this.selected,
+    this.rememberedKey,
+  });
 }
 
 final erpSessionProvider = StateNotifierProvider<ErpSession, ErpSessionState>((
@@ -210,78 +297,196 @@ final erpSessionProvider = StateNotifierProvider<ErpSession, ErpSessionState>((
 class ErpSession extends StateNotifier<ErpSessionState> {
   final FirebaseAuth auth;
   final SessionHttp api;
+  final Future<String?> Function(String) loadPreference;
   Timer? timer;
   String? _refreshToken, _accessToken;
-  String tenantId = '', branchId = '', mode = 'parent';
+  String tenantId = '', branchId = '', mode = 'email';
+  String _identityKey = '', _clientType = 'web';
+  String? _scopeKey;
   String? verificationId;
   bool _renewing = false, _loggingOut = false;
   int _generation = 0;
-  ErpSession(this.auth, {SessionHttp? api})
-    : api = api ?? SessionHttp(),
-      super(const ErpSessionState()) {
+  ErpSession(
+    this.auth, {
+    SessionHttp? api,
+    Future<String?> Function(String)? loadPreference,
+  }) : api = api ?? SessionHttp(),
+       loadPreference =
+           loadPreference ?? ((key) => SharedPreferencesAsync().getString(key)),
+       super(const ErpSessionState()) {
     timer = Timer.periodic(const Duration(seconds: 60), (_) => renew());
   }
-  void configure(String tenant, String branch, String role) {
-    final valid = RegExp(r'^[A-Za-z0-9_-]{1,128}$');
-    if (!valid.hasMatch(tenant) || !valid.hasMatch(branch)) {
-      throw const SessionFailure(422, 'Enter your tenant and branch IDs.');
-    }
-    tenantId = tenant;
-    branchId = branch;
-    mode = role;
+  void clearMessage() {
+    state = ErpSessionState(
+      scopes: state.scopes,
+      selected: state.selected,
+      choosing: state.choosing,
+      rememberedKey: state.rememberedKey,
+    );
   }
 
   Future<void> login(String email, String password) async {
     _loggingOut = false;
+    mode = 'email';
     state = const ErpSessionState(busy: true);
     try {
-      final result = await api.post(_erpOrigin, '/auth/login', {
-        'email': email,
-        'password': password,
-      }, clientType: mode == 'parent' ? 'mobile' : 'web');
+      final result = await api.post(
+        _erpOrigin,
+        '/api/integrations/stopiq/v1/identity/login',
+        {'email': email, 'password': password},
+      );
       _accessToken = result['accessToken'] as String;
       _refreshToken = result['refreshToken'] as String;
+      _clientType = result['clientType'] as String;
+      await discover();
+    } catch (e) {
+      state = ErpSessionState(message: signInError(e));
+    }
+  }
+
+  Future<void> discover({bool forceChooser = false}) async {
+    final result = mode == 'driver'
+        ? await api.post(
+            _exchangeOrigin,
+            '/stopiqExchangeDriverPhone',
+            {},
+            bearer: await (await driverPhoneAuth(
+              auth.app,
+            )).currentUser?.getIdToken(true),
+          )
+        : await api.post(
+            _erpOrigin,
+            '/api/integrations/stopiq/v1/identity/options',
+            {},
+            bearer: _accessToken,
+          );
+    _identityKey = result['identityKey'] as String;
+    final scopes = (result['scopes'] as List)
+        .map(
+          (v) => TransportScope.fromJson(Map<String, dynamic>.from(v as Map)),
+        )
+        .toList();
+    if (scopes.isEmpty) {
+      throw const SessionFailure(
+        403,
+        'No transport access is available. Contact your school administrator.',
+      );
+    }
+    final remembered = await loadPreference('stopiq.scopeChoice.$_identityKey');
+    state = ErpSessionState(
+      scopes: scopes,
+      choosing: true,
+      rememberedKey: remembered,
+    );
+    if (scopes.length == 1 && !forceChooser) {
+      await selectScope(scopes.single.key);
+    }
+  }
+
+  Future<void> switchScopes() async {
+    try {
+      final claims =
+          (await auth.currentUser?.getIdTokenResult())?.claims?['transport']
+              as Map?;
+      if (claims?['role'] == 'driver') mode = 'driver';
+      if (mode != 'driver' && _accessToken == null) {
+        throw const SessionFailure(401, 'Sign in again to switch schools.');
+      }
+      await discover(forceChooser: true);
+    } catch (e) {
+      state = ErpSessionState(message: signInError(e));
+    }
+  }
+
+  Future<void> selectScope(String key) async {
+    final before = state;
+    final selected = before.scopes.where((s) => s.key == key).firstOrNull;
+    if (selected == null) return;
+    final currentKey =
+        _scopeKey ??
+        await SharedPreferencesAsync().getString('stopiq.activeScope');
+    if (await SharedPreferencesAsync().getString(
+              'stopiq.activeTrackingSession',
+            ) !=
+            null &&
+        key != currentKey) {
+      state = ErpSessionState(
+        scopes: before.scopes,
+        choosing: true,
+        message: 'Finish the active trip before switching schools.',
+      );
+      return;
+    }
+    state = ErpSessionState(
+      scopes: before.scopes,
+      busy: true,
+      choosing: true,
+      rememberedKey: key,
+    );
+    final previousKey = _scopeKey;
+    _scopeKey = key;
+    try {
       await _exchange();
       await _signedIn();
-      state = const ErpSessionState();
+      await SharedPreferencesAsync().setString('stopiq.activeScope', key);
+      await SharedPreferencesAsync().setString(
+        'stopiq.scopeChoice.$_identityKey',
+        key,
+      );
+      state = ErpSessionState(scopes: before.scopes, selected: selected);
     } catch (e) {
-      state = ErpSessionState(message: e.toString());
-      rethrow;
+      _scopeKey = previousKey;
+      state = ErpSessionState(
+        scopes: before.scopes,
+        choosing: true,
+        rememberedKey: key,
+        message: signInError(e),
+      );
     }
   }
 
   Future<void> _exchange() async {
     final generation = _generation;
     if (_loggingOut) throw StateError('Session was signed out locally.');
+    Map<String, dynamic> result;
     if (mode == 'driver') {
-      await exchangeDriverSession(
-        auth,
-        tenantId,
-        branchId,
-        api: api,
-        cancelled: () => _loggingOut || generation != _generation,
+      final proof = await driverPhoneAuth(auth.app);
+      result = await api.post(_exchangeOrigin, '/stopiqExchangeDriverPhone', {
+        'scopeKey': _scopeKey,
+      }, bearer: await proof.currentUser?.getIdToken(true));
+    } else {
+      final a = await api.post(
+        _erpOrigin,
+        '/api/integrations/stopiq/v1/identity/assertions',
+        {'scopeKey': _scopeKey},
+        bearer: _accessToken,
       );
-      return;
+      result = await api.post(_exchangeOrigin, '/stopiqExchangeErpIdentity', {
+        'assertion': a['assertion'],
+      });
     }
-    final a = await api.post(
-      _erpOrigin,
-      '/api/integrations/stopiq/v1/identity/assertions',
-      {'tenantId': tenantId, 'branchId': branchId},
-      bearer: _accessToken,
-    );
-    final result = await api.post(
-      _exchangeOrigin,
-      '/stopiqExchangeErpIdentity',
-      {'tenantId': tenantId, 'branchId': branchId, 'assertion': a['assertion']},
-    );
     if (_loggingOut || generation != _generation) {
       throw StateError('Session was signed out locally.');
     }
     await auth.signInWithCustomToken(result['customToken'] as String);
+    final scope = TenantContext.fromClaims(
+      auth.currentUser!.uid,
+      (await auth.currentUser!.getIdTokenResult()).claims ?? {},
+    );
+    tenantId = scope.tenantId;
+    branchId = scope.branchId;
+    if (mode == 'driver') {
+      await SharedPreferencesAsync().setString(
+        'stopiq.driverScope.$tenantId.$branchId',
+        _scopeKey!,
+      );
+    }
   }
 
   Future<void> sendCode(String phone) async {
     _loggingOut = false;
+    mode = 'driver';
+    state = const ErpSessionState();
     final proof = await driverPhoneAuth(auth.app);
     await proof.verifyPhoneNumber(
       phoneNumber: phone,
@@ -289,15 +494,13 @@ class ErpSession extends StateNotifier<ErpSessionState> {
         if (_loggingOut) return;
         try {
           await proof.signInWithCredential(credential);
-          await _exchange();
-          await _signedIn();
-          state = const ErpSessionState();
+          await discover();
         } catch (e) {
-          state = ErpSessionState(message: e.toString());
+          state = ErpSessionState(message: signInError(e));
         }
       },
       verificationFailed: (e) {
-        state = ErpSessionState(message: e.code);
+        state = ErpSessionState(message: signInError(e));
       },
       codeSent: (id, _) {
         verificationId = id;
@@ -320,9 +523,8 @@ class ErpSession extends StateNotifier<ErpSessionState> {
         smsCode: code,
       ),
     );
-    await _exchange();
-    await _signedIn();
-    state = const ErpSessionState();
+    mode = 'driver';
+    await discover();
   }
 
   Future<void> _signedIn() async {
@@ -343,7 +545,10 @@ class ErpSession extends StateNotifier<ErpSessionState> {
       if (claims == null) return;
       tenantId = claims['tenantId'] as String;
       branchId = claims['branchId'] as String;
-      mode = claims['role'] as String;
+      mode = claims['role'] == 'driver' ? 'driver' : 'email';
+      _scopeKey ??= await SharedPreferencesAsync().getString(
+        'stopiq.driverScope.$tenantId.$branchId',
+      );
       if ((claims['expiresAt'] as num? ?? 0) >
           DateTime.now().millisecondsSinceEpoch + 60000) {
         return;
@@ -357,12 +562,12 @@ class ErpSession extends StateNotifier<ErpSessionState> {
         }
         final result = await api.post(_erpOrigin, '/auth/refresh', {
           'refreshToken': _refreshToken,
-        }, clientType: mode == 'parent' ? 'mobile' : 'web');
+        }, clientType: _clientType);
         _refreshToken = result['refreshToken'] as String;
         _accessToken = result['accessToken'] as String;
       }
       await _exchange();
-      state = const ErpSessionState();
+      state = ErpSessionState(scopes: state.scopes, selected: state.selected);
     } on SessionFailure catch (e) {
       state = ErpSessionState(message: e.toString());
       if (e.revoked && mode != 'driver') await auth.signOut();

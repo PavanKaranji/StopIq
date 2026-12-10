@@ -147,6 +147,17 @@ test("B4 phone exchange preserves ERP grant denial but not credential failures o
         value,
         minted = false;
       const denyingGateway = {
+        options: { scopes: [f.scope] },
+        async driverOption() {
+          return {
+            ...f.scope,
+            scopeKey: "a".repeat(64),
+            displayName: "Driver",
+            schoolName: "School",
+            branchName: "North",
+            roles: ["driver"],
+          };
+        },
         async driverAssertion() {
           throw new ErpHttpError(upstream, "request_failed");
         },
@@ -165,7 +176,7 @@ test("B4 phone exchange preserves ERP grant denial but not credential failures o
       }))(
         {
           method: "POST",
-          body: f.scope,
+          body: { scopeKey: "a".repeat(64) },
           headers: { authorization: `Bearer ${phoneToken}` },
         },
         {
@@ -320,6 +331,83 @@ test("B3 logout is scoped to the authenticated uid and revokes server grants", a
       (await state.rt.ref(`bridgeAccess/${f.firebaseUid}/active`).get()).val(),
       false,
     );
+  } finally {
+    if (before === undefined) delete process.env.STOPIQ_ACCESS_ENABLED;
+    else process.env.STOPIQ_ACCESS_ENABLED = before;
+  }
+});
+
+test("B5 phone discovery derives registration; rejects client scope IDs and forged choices", async () => {
+  const { discoverDriverScopes } = require("../lib/erp/access");
+  const option = {
+    ...f.scope,
+    scopeKey: "b".repeat(64),
+    displayName: "Driver",
+    schoolName: "School",
+    branchName: "North",
+    roles: ["driver"],
+  };
+  const g = {
+    options: { scopes: [f.scope] },
+    driverOption: async (s, p) => {
+      assert.deepEqual(s, f.scope);
+      assert.equal(p, phone);
+      return option;
+    },
+  };
+  // This test runs after the revocation drill: create a new valid phone proof.
+  await state.auth.updateUser(phoneUid, { disabled: false });
+  const challenge = await authPost("sendVerificationCode", {
+    phoneNumber: phone,
+  });
+  const codes = await (
+    await fetch(
+      "http://127.0.0.1:9099/emulator/v1/projects/demo-stopiq/verificationCodes",
+    )
+  ).json();
+  const code = codes.verificationCodes.find(
+    (c) => c.sessionInfo === challenge.sessionInfo,
+  ).code;
+  const proof = await authPost("signInWithPhoneNumber", {
+    sessionInfo: challenge.sessionInfo,
+    code,
+    returnSecureToken: true,
+  });
+  const found = await discoverDriverScopes(state.auth, g, proof.idToken);
+  assert.deepEqual(found.choices, [option]);
+  const before = process.env.STOPIQ_ACCESS_ENABLED;
+  process.env.STOPIQ_ACCESS_ENABLED = "true";
+  try {
+    for (const [body, expected] of [
+      [{ tenantId: "forged", branchId: "forged" }, 422],
+      [{ scopeKey: "c".repeat(64) }, 403],
+      [{}, 200],
+    ]) {
+      let status, value;
+      await accessHandler("phone", () => ({ bridge, gateway: g }))(
+        {
+          method: "POST",
+          body,
+          headers: { authorization: "Bearer " + proof.idToken },
+        },
+        {
+          setHeader() {},
+          status(n) {
+            status = n;
+            return {
+              json(v) {
+                value = v;
+              },
+            };
+          },
+        },
+      );
+      assert.equal(status, expected);
+      if (status === 200) {
+        assert.equal(value.scopes[0].schoolName, "School");
+        assert.ok(!("tenantId" in value.scopes[0]));
+      }
+    }
   } finally {
     if (before === undefined) delete process.env.STOPIQ_ACCESS_ENABLED;
     else process.env.STOPIQ_ACCESS_ENABLED = before;

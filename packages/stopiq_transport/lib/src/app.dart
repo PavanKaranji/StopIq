@@ -1,3 +1,5 @@
+import 'integration/erp_login_screen.dart';
+import 'core/firebase/firebase_providers.dart';
 import 'integration/erp_session.dart';
 import 'notifications/notification_lifecycle.dart';
 import 'package:flutter/material.dart';
@@ -31,7 +33,9 @@ class StopIQApp extends ConsumerWidget {
         AppColors.isDark = Theme.of(context).brightness == Brightness.dark;
         return Column(
           children: [
-            if (session?.message != null)
+            if (session?.message != null &&
+                ref.watch(userProfileProvider).valueOrNull != null &&
+                session?.choosing != true)
               Material(
                 color: Theme.of(context).colorScheme.errorContainer,
                 child: SafeArea(
@@ -42,7 +46,11 @@ class StopIQApp extends ConsumerWidget {
                   ),
                 ),
               ),
-            Expanded(child: NotificationLifecycle(child: child!)),
+            Expanded(
+              child: session?.choosing == true
+                  ? const ScopeChooser()
+                  : NotificationLifecycle(child: child!),
+            ),
           ],
         );
       },

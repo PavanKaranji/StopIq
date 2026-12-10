@@ -11,6 +11,9 @@ const operations = Object.values(doc.paths)
   .flatMap((p) => Object.values(p))
   .map((o) => o.operationId);
 for (const name of [
+  "loginTransportCredentials",
+  "discoverTransportScopes",
+  "getDriverPhoneScope",
   "getBranch",
   "listStudentsByBranch",
   "getGuardiansForStudent",
@@ -61,7 +64,7 @@ assert.ok(
   ),
 );
 console.log(
-  "PASS B3.1: 18 API operations, schema references, identity scopes, revisions, token expiry and retirement checked. This is structural validation, not ERP implementation certification.",
+  "PASS B5: 21 API operations, schema references, identity scopes, revisions, token expiry and retirement checked. This is structural validation, not ERP implementation certification.",
 );
 
 assert.ok(

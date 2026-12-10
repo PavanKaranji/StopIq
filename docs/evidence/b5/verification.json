@@ -1,0 +1,55 @@
+{
+  "node": "22.23.5",
+  "flutter": "3.50.2",
+  "erpExisting": {
+    "flagOff": 167,
+    "flagOn": 167,
+    "failures": 0
+  },
+  "erpIntegrationAndCrossRepoContract": {
+    "passed": 31,
+    "failed": 0
+  },
+  "localPostgres": {
+    "b3AndB5": 10,
+    "b2": 12,
+    "failed": 0
+  },
+  "firebaseEmulatorSuite": {
+    "passed": 90,
+    "failed": 0,
+    "skipped": 0
+  },
+  "flutterShared": {
+    "passed": 49,
+    "failed": 0
+  },
+  "flutterMobile": {
+    "passed": 17,
+    "failed": 0
+  },
+  "demoPolicy": {
+    "passed": 5,
+    "failed": 0
+  },
+  "allSyntheticAccounts": {
+    "passed": 16,
+    "failed": 0
+  },
+  "analyzer": {
+    "errors": 0,
+    "warnings": 0,
+    "sharedDeprecationInfos": 48,
+    "command": "flutter analyze --no-pub --no-fatal-infos"
+  },
+  "fullSuiteLog": "/tmp/stopiq-b5-checks-HRU1Tw",
+  "note": "Full cross-repo gate passed; later Flutter-only profile/logout changes were followed by complete shared/mobile Flutter tests and final offline Android build.",
+  "nativeFinalColdRun": {
+    "appPid": 14763,
+    "driverLogin": "passed",
+    "driverLogout": "passed",
+    "unhandledExceptions": 0,
+    "duplicateFirebaseAppErrors": 0,
+    "missingDefaultAppErrors": 0
+  }
+}

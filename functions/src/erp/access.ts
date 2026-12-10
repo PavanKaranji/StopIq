@@ -57,6 +57,56 @@ export async function exchangeDriverPhone(
     .set({ phoneUid: verified.uid, updatedAt: Date.now() });
   return result;
 }
+export async function discoverDriverScopes(
+  auth: Auth,
+  gateway: Pick<HttpErpGateway, "options" | "driverOption">,
+  token: string,
+) {
+  let session;
+  try {
+    session = await auth.verifyIdToken(token, true);
+  } catch {
+    throw new SignedError("invalid_phone_session");
+  }
+  if (
+    session.firebase?.sign_in_provider !== "phone" ||
+    !/^\+[1-9][0-9]{7,14}$/.test(session.phone_number ?? "")
+  )
+    throw new SignedError("phone_auth_required", 403);
+  const user = await auth.getUser(session.uid);
+  if (user.disabled || user.phoneNumber !== session.phone_number)
+    throw new SignedError("phone_session_revoked", 403);
+  if (gateway.options.scopes.length > 100)
+    throw new SignedError("scope_limit_exceeded", 503);
+  const choices = [];
+  let revoked = false;
+  for (const s of gateway.options.scopes) {
+    try {
+      choices.push(await gateway.driverOption(s, session.phone_number!));
+    } catch (e) {
+      if (
+        e instanceof ErpHttpError &&
+        e.status === 403 &&
+        e.code === "identity_revoked"
+      ) {
+        revoked = true;
+        continue;
+      }
+      if (!(
+        e instanceof ErpHttpError &&
+        e.status === 403 &&
+        e.code === "driver_not_registered"
+      ))
+        throw e;
+    }
+  }
+  if (!choices.length)
+    throw new SignedError(
+      revoked ? "identity_revoked" : "no_transport_access",
+      403,
+    );
+  return { identityKey: fingerprint(session.phone_number!), choices };
+}
 async function rate(db: Firestore, uid: string) {
   const ref = db.doc(`erpAccessRates/${fingerprint(uid)}`),
     minute = Math.floor(Date.now() / 60000);
@@ -104,10 +154,41 @@ export function accessHandler(
       }
       await rate(bridge.db, session.uid);
       if (kind === "phone") {
-        const scope = erpScopeSchema.strict().parse(req.body);
-        res
-          .status(200)
-          .json(await exchangeDriverPhone(auth, gateway, bridge, token, scope));
+        const input = z
+          .object({
+            scopeKey: z
+              .string()
+              .regex(/^[a-f0-9]{64}$/)
+              .optional(),
+          })
+          .strict()
+          .parse(req.body);
+        const { identityKey, choices } = await discoverDriverScopes(
+          auth,
+          gateway,
+          token,
+        );
+        if (!input.scopeKey) {
+          res.status(200).json({
+            identityKey,
+            scopes: choices.map((c) => ({
+              scopeKey: c.scopeKey,
+              displayName: c.displayName,
+              schoolName: c.schoolName,
+              branchName: c.branchName,
+              roles: c.roles,
+            })),
+          });
+        } else {
+          const choice = choices.find((c) => c.scopeKey === input.scopeKey);
+          if (!choice) throw new SignedError("scope_not_available", 403);
+          res.status(200).json(
+            await exchangeDriverPhone(auth, gateway, bridge, token, {
+              tenantId: choice.tenantId,
+              branchId: choice.branchId,
+            }),
+          );
+        }
       } else {
         z.object({}).strict().parse(req.body);
         const record = await bridge.db

@@ -1,3 +1,5 @@
+import '../../../../core/firebase/firebase_providers.dart';
+import '../../../../integration/erp_login_screen.dart';
 import '../../../../operations/screens.dart';
 import '../../../../operations/strings.dart';
 import 'package:go_router/go_router.dart';
@@ -118,6 +120,11 @@ class _DriverHomeScreenState extends ConsumerState<DriverHomeScreen> {
 
   @override
   Widget build(BuildContext context) {
+    // Identity can disappear while go_router is replacing this screen on logout
+    // or scope change. Do not construct a driver repository without authority.
+    if (ref.watch(userProfileProvider).valueOrNull?.role != 'driver') {
+      return const Scaffold(body: Center(child: CircularProgressIndicator()));
+    }
     final tripState = ref.watch(tripNotifierProvider);
     final tripNotifier = ref.read(tripNotifierProvider.notifier);
 
@@ -588,6 +595,7 @@ class _DriverHomeScreenState extends ConsumerState<DriverHomeScreen> {
         padding: const EdgeInsets.all(AppSpacing.s16),
         children: [
           Text('Driver Profile & Settings', style: AppTextStyles.h2),
+          const TransportProfileCard(),
           const SizedBox(height: AppSpacing.s20),
 
           // Theme Settings Card
@@ -641,27 +649,6 @@ class _DriverHomeScreenState extends ConsumerState<DriverHomeScreen> {
             ),
           ),
           const SizedBox(height: AppSpacing.s16),
-
-          // Account Card Stub
-          AppCard(
-            padding: const EdgeInsets.all(AppSpacing.s16),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text('Operator details', style: AppTextStyles.cardTitle),
-                const SizedBox(height: AppSpacing.s12),
-                const Text(
-                  'Name: Ramesh Kumar',
-                  style: TextStyle(fontSize: 13),
-                ),
-                const SizedBox(height: AppSpacing.s4),
-                const Text(
-                  'Assigned: Bus KA-01-AB-1234',
-                  style: TextStyle(fontSize: 13),
-                ),
-              ],
-            ),
-          ),
         ],
       ),
     );

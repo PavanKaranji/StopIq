@@ -149,7 +149,9 @@ final trackingSourceProvider = Provider<TrackingSource>(
 );
 
 class TripNotifier extends StateNotifier<TripState> {
-  final DriverRepository repository;
+  final DriverRepository? _repository;
+  DriverRepository get repository =>
+      _repository ?? (throw StateError('Sign in first'));
   final TrackingSource source;
   final DriverConfig Function() config;
   final bool allowSimulation;
@@ -162,7 +164,7 @@ class TripNotifier extends StateNotifier<TripState> {
   bool _writing = false;
   final Set<String> _completedTrips = {};
   TripNotifier(
-    this.repository,
+    this._repository,
     this.source,
     this.config, {
     this.allowSimulation = false,
@@ -196,6 +198,7 @@ class TripNotifier extends StateNotifier<TripState> {
     String routeId = '',
     String driverId = '',
   }) async {
+    if (_repository == null) throw StateError('Sign in first');
     if (state.busy) return;
     state = state.copyWith(busy: true);
     try {
@@ -434,15 +437,22 @@ class TripNotifier extends StateNotifier<TripState> {
   }
 }
 
-final tripNotifierProvider = StateNotifierProvider<TripNotifier, TripState>(
-  (ref) => TripNotifier(
+final tripNotifierProvider = StateNotifierProvider<TripNotifier, TripState>((
+  ref,
+) {
+  // Riverpod may rebuild a retained notifier before go_router removes the old
+  // driver page. An unauthenticated state must construct no scoped repository.
+  if (ref.watch(userProfileProvider).valueOrNull?.role != 'driver') {
+    return TripNotifier(null, TrackingSource(), DriverConfig.defaultConfig);
+  }
+  return TripNotifier(
     ref.watch(driverRepositoryProvider),
     ref.watch(trackingSourceProvider),
     () => ref.read(driverConfigProvider).value ?? DriverConfig.defaultConfig(),
     tracker: ref.watch(tripTrackerProvider),
     allowSimulation: false,
-  ),
-);
+  );
+});
 
 /// Streams all submissions recorded by the current driver.
 final driverSubmissionsStreamProvider = StreamProvider<List<RouteSubmission>>((

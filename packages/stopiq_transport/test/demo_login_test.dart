@@ -146,7 +146,7 @@ void main() {
     },
   );
   test(
-    'driver exchange sends exact demo tenant/branch and phone proof before custom sign-in',
+    'driver renewal sends only server-issued scope handle and phone proof',
     () async {
       final main = TestAuth(),
           proof = TestAuth()..user = ProofUser(rawPhone),
@@ -157,12 +157,10 @@ void main() {
         demoNorthBranchId,
         phoneProof: proof,
         api: api,
+        selectedScope: () async => "opaque-scope",
       );
       expect(api.path, '/stopiqExchangeDriverPhone');
-      expect(api.data, {
-        'tenantId': demoTenantId,
-        'branchId': demoNorthBranchId,
-      });
+      expect(api.data, {'scopeKey': 'opaque-scope'});
       expect(api.bearer, 'phone-proof-token');
       expect(main.customToken, 'transport-token');
       expect(proof.currentUser?.uid, 'phone-proof');
@@ -179,7 +177,7 @@ void main() {
     },
   );
   testWidgets(
-    'driver form sends documented phone/code with visible tenant and branch',
+    'Email and Phone tabs contain credentials only and send phone/code',
     (tester) async {
       await tester.binding.setSurfaceSize(const Size(900, 1400));
       addTearDown(() => tester.binding.setSurfaceSize(null));
@@ -190,52 +188,26 @@ void main() {
           child: const MaterialApp(home: ErpLoginScreen()),
         ),
       );
-      await tester.tap(find.byType(DropdownButtonFormField<String>).first);
-      await tester.pumpAndSettle();
-      await tester.tap(find.text('Driver — phone verification').last);
+      expect(find.text('Welcome to StopIQ'), findsOneWidget);
+      expect(find.byType(DropdownButtonFormField<String>), findsNothing);
+      for (final label in ['Tenant ID', 'Branch ID', 'Role', 'Demo branch']) {
+        expect(find.text(label), findsNothing);
+      }
+      await tester.tap(find.text('Phone'));
       await tester.pumpAndSettle();
       Finder field(String label) => find.byWidgetPredicate(
         (w) => w is TextField && w.decoration?.labelText == label,
       );
-      if (localDemoEnabled) {
-        expect(
-          tester.widget<TextField>(field('Tenant ID')).controller!.text,
-          demoTenantId,
-        );
-        expect(
-          tester.widget<TextField>(field('Branch ID')).controller!.text,
-          demoNorthBranchId,
-        );
-      } else {
-        await tester.enterText(field('Tenant ID'), demoTenantId);
-        await tester.enterText(field('Branch ID'), demoNorthBranchId);
-      }
-      await tester.enterText(
-        field('Phone including country code'),
-        '+15555550101',
-      );
-      await tester.tap(find.text('Send SMS code'));
+      await tester.enterText(field('Phone number'), '+15555550101');
+      await tester.tap(find.text('Send verification code'));
       await tester.pumpAndSettle();
-      await tester.enterText(field('SMS code'), '123456');
+      await tester.enterText(field('Verification code'), '123456');
       await tester.tap(find.text('Verify and sign in'));
       await tester.pumpAndSettle();
       expect(session.sentPhone, '+15555550101');
       expect(session.verifiedCode, '123456');
-      expect(session.tenantId, demoTenantId);
-      expect(session.branchId, demoNorthBranchId);
-      expect(session.mode, 'driver');
-      if (localDemoEnabled) {
-        await tester.tap(find.byType(DropdownButtonFormField<String>).last);
-        await tester.pumpAndSettle();
-        await tester.tap(
-          find.text('South — driver 3, parents 7–9, transport2').last,
-        );
-        await tester.pumpAndSettle();
-        expect(
-          tester.widget<TextField>(field('Branch ID')).controller!.text,
-          demoSouthBranchId,
-        );
-      }
+      expect(session.tenantId, isEmpty);
+      expect(session.branchId, isEmpty);
       await tester.pumpWidget(const SizedBox());
     },
   );

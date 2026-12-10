@@ -6,7 +6,12 @@ import { transportRealtime } from "../realtime";
 import { httpGatewayFromEnvironment } from "./http";
 import { ErpSyncService } from "./sync";
 import { erpScopeSchema } from "./gateway";
-import { SigningKey, SignedError } from "./signed";
+import {
+  SigningKey,
+  SignedError,
+  verifyEnvelope,
+  assertionSchema,
+} from "./signed";
 import { IdentityBridge, emulatorTokenSigner } from "./bridge";
 import { OutboxReceiver } from "./inbound";
 /** B1 runtime deliberately refuses cloud execution; later signer/IAM binding requires review. */
@@ -61,6 +66,18 @@ export function localIntegrationRuntime() {
     ),
   };
 }
+export async function exchangeDerivedAssertion(
+  bridge: IdentityBridge,
+  assertion: string,
+) {
+  const signed = assertionSchema.parse(
+    verifyEnvelope(assertion, "identity", bridge.keys, bridge.audience),
+  );
+  return bridge.exchange(assertion, {
+    tenantId: signed.tenantId,
+    branchId: signed.branchId,
+  });
+}
 export function integrationHandler(
   kind: "outbox" | "identity",
   runtime = localIntegrationRuntime,
@@ -83,18 +100,13 @@ export function integrationHandler(
       const schema =
         kind === "outbox"
           ? z.object({ signedEvent: z.string().max(16000) }).strict()
-          : erpScopeSchema
-              .extend({ assertion: z.string().max(16000) })
-              .strict();
+          : z.object({ assertion: z.string().max(16000) }).strict();
       const data = schema.parse(req.body);
       const services = runtime();
       const result =
         "signedEvent" in data
           ? await services.receiver.receive(data.signedEvent)
-          : await services.bridge.exchange(data.assertion, {
-              tenantId: data.tenantId,
-              branchId: data.branchId,
-            });
+          : await exchangeDerivedAssertion(services.bridge, data.assertion);
       res.status(200).json(result);
     } catch (e) {
       const status =

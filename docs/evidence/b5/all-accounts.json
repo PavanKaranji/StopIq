@@ -1,0 +1,114 @@
+{
+  "node": "v22.23.5",
+  "passed": 16,
+  "results": [
+    {
+      "account": "branch1@demo.stopiq.test",
+      "role": "branch admin (ERP web only)",
+      "status": "passed"
+    },
+    {
+      "account": "branch2@demo.stopiq.test",
+      "role": "branch admin (ERP web only)",
+      "status": "passed"
+    },
+    {
+      "account": "parent1@demo.stopiq.test",
+      "tenantId": "00000000-0000-4000-8000-000000000001",
+      "branchId": "00000000-0000-4000-8000-000000000002",
+      "role": "parent",
+      "status": "passed"
+    },
+    {
+      "account": "parent2@demo.stopiq.test",
+      "tenantId": "00000000-0000-4000-8000-000000000001",
+      "branchId": "00000000-0000-4000-8000-000000000002",
+      "role": "parent",
+      "status": "passed"
+    },
+    {
+      "account": "parent3@demo.stopiq.test",
+      "tenantId": "00000000-0000-4000-8000-000000000001",
+      "branchId": "00000000-0000-4000-8000-000000000002",
+      "role": "parent",
+      "status": "passed"
+    },
+    {
+      "account": "parent4@demo.stopiq.test",
+      "tenantId": "00000000-0000-4000-8000-000000000001",
+      "branchId": "00000000-0000-4000-8000-000000000002",
+      "role": "parent",
+      "status": "passed"
+    },
+    {
+      "account": "parent5@demo.stopiq.test",
+      "tenantId": "00000000-0000-4000-8000-000000000001",
+      "branchId": "00000000-0000-4000-8000-000000000002",
+      "role": "parent",
+      "status": "passed"
+    },
+    {
+      "account": "parent6@demo.stopiq.test",
+      "tenantId": "00000000-0000-4000-8000-000000000001",
+      "branchId": "00000000-0000-4000-8000-000000000002",
+      "role": "parent",
+      "status": "passed"
+    },
+    {
+      "account": "parent7@demo.stopiq.test",
+      "tenantId": "00000000-0000-4000-8000-000000000001",
+      "branchId": "00000000-0000-4000-8000-000000000003",
+      "role": "parent",
+      "status": "passed"
+    },
+    {
+      "account": "parent8@demo.stopiq.test",
+      "tenantId": "00000000-0000-4000-8000-000000000001",
+      "branchId": "00000000-0000-4000-8000-000000000003",
+      "role": "parent",
+      "status": "passed"
+    },
+    {
+      "account": "parent9@demo.stopiq.test",
+      "tenantId": "00000000-0000-4000-8000-000000000001",
+      "branchId": "00000000-0000-4000-8000-000000000003",
+      "role": "parent",
+      "status": "passed"
+    },
+    {
+      "account": "transport1@demo.stopiq.test",
+      "tenantId": "00000000-0000-4000-8000-000000000001",
+      "branchId": "00000000-0000-4000-8000-000000000002",
+      "role": "transport_admin",
+      "status": "passed"
+    },
+    {
+      "account": "transport2@demo.stopiq.test",
+      "tenantId": "00000000-0000-4000-8000-000000000001",
+      "branchId": "00000000-0000-4000-8000-000000000003",
+      "role": "transport_admin",
+      "status": "passed"
+    },
+    {
+      "account": "+15555550101",
+      "tenantId": "00000000-0000-4000-8000-000000000001",
+      "branchId": "00000000-0000-4000-8000-000000000002",
+      "role": "driver",
+      "status": "passed"
+    },
+    {
+      "account": "+15555550102",
+      "tenantId": "00000000-0000-4000-8000-000000000001",
+      "branchId": "00000000-0000-4000-8000-000000000002",
+      "role": "driver",
+      "status": "passed"
+    },
+    {
+      "account": "+15555550103",
+      "tenantId": "00000000-0000-4000-8000-000000000001",
+      "branchId": "00000000-0000-4000-8000-000000000003",
+      "role": "driver",
+      "status": "passed"
+    }
+  ]
+}

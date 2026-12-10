@@ -1,0 +1,7 @@
+# Local integration workspace
+
+Keep sibling checkouts `~/dev/StopIq` and `~/dev/VidyaNexusTheApp` on `stopiq-integration`. The identical root AGENTS.md files contain the cross-repo rules. StopIQ `docs/ERP_CONTRACT.md` and `docs/erp.openapi.json` are the contract source of truth; update both implementations and run cross-repo contract tests whenever they change.
+
+From StopIq run `./scripts/stop-demo`, then `./scripts/check-all`. The checker uses installed Node 22 and Flutter (override path via STOPIQ_FLUTTER), installed local Postgres, cached Firebase emulators, and `../VidyaNexusTheApp`. It refuses occupied emulator ports, other branches and missing cached emulator jars. It does not install tools, read real environment files, use DATABASE_URL, connect to Neon or deploy. Node network calls are restricted to loopback for API/emulator tests. Logs go to a newly created `/tmp/stopiq-b5-checks-*` directory.
+
+Checks: shared/mobile analyze and tests, shared demo widgets, Functions build/lint, OpenAPI structure, all existing ERP suites with flags OFF and ON, ERP integration and actual StopIQ HTTP gateway cross-repo contract tests, disposable local PostgreSQL migrations/rollback and B5 DB identity tests, full Firebase rules/Functions emulator tests. The native Android verification remains a separate interactive check; `./scripts/start-demo` then `./scripts/run-demo-android emulator-5554`. Both scripts use synthetic data only. See DEMO.md and B5_REPORT.md for observed results and limitations.

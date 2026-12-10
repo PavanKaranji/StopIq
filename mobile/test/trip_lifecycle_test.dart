@@ -366,4 +366,53 @@ void main() {
     container.dispose();
     await buses.close();
   });
+  test(
+    'retained driver notifier becomes inert on logout without constructing an unauthorized repository',
+    () async {
+      final profiles = StreamController<UserProfile?>.broadcast();
+      final p = UserProfile(
+        uid: 'd',
+        name: 'Driver',
+        role: 'driver',
+        schoolId: 'b',
+        tenantId: 't',
+        branchId: 'b',
+        createdAt: DateTime(1970),
+        updatedAt: DateTime(1970),
+      );
+      final container = ProviderContainer(
+        overrides: [
+          userProfileProvider.overrideWith((ref) => profiles.stream),
+          driverRepositoryProvider.overrideWith((ref) {
+            if (ref.watch(userProfileProvider).valueOrNull == null) {
+              throw StateError('Unauthorized repository constructed');
+            }
+            return TestRepository();
+          }),
+        ],
+      );
+      final ready = container.read(userProfileProvider.future);
+      profiles.add(p);
+      await ready;
+      final errors = <Object>[];
+      final subscription = container.listen(
+        tripNotifierProvider,
+        (_, next) {},
+        onError: (e, st) => errors.add(e),
+        fireImmediately: true,
+      );
+      profiles.add(null);
+      await Future<void>.delayed(Duration.zero);
+      await Future<void>.delayed(Duration.zero);
+      expect(errors, isEmpty);
+      expect(container.read(tripNotifierProvider).isTripActive, isFalse);
+      await expectLater(
+        container.read(tripNotifierProvider.notifier).startTrip(),
+        throwsStateError,
+      );
+      subscription.close();
+      container.dispose();
+      await profiles.close();
+    },
+  );
 }

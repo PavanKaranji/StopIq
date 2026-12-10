@@ -35,7 +35,7 @@ The control endpoint reports TCP health and owned child-process status. PostgreS
 
 ## Synthetic accounts and data lineage
 
-Every ERP password below is **`Demo-local-only-123!`**. Do not reuse it anywhere. Tenant ID is **`00000000-0000-4000-8000-000000000001`**. North branch ID ends **`000000000002`**; South ends **`000000000003`** (same UUID prefix). Choose the corresponding tenant/branch in StopIQ's sign-in form. Generated subject/student/year/class IDs are in the runtime `accounts.json`.
+Every ERP password below is **`Demo-local-only-123!`**. Do not reuse it anywhere. Tenant ID is **`00000000-0000-4000-8000-000000000001`**. North branch ID ends **`000000000002`**; South ends **`000000000003`** (same UUID prefix). These are backend fixture identifiers; the sign-in form never asks for them. Generated subject/student/year/class IDs are in the runtime `accounts.json`.
 
 | Account | Where/how to sign in | Branch |
 | --- | --- | --- |
@@ -61,15 +61,15 @@ Seed lineage:
 
 ## Sign-in inputs and troubleshooting
 
-The correct screen is **Transport sign-in**, with a role selector and **Tenant ID / Branch ID** fields. Explicit local-demo mode selects the ERP flow even if the separate access flag was omitted. North is prefilled; choose **South** for driver 3, parents 7–9 or transport2. The tenant stays `00000000-0000-4000-8000-000000000001`; North branch ends `002`, South ends `003`, as listed above.
+The correct screen is **Welcome to StopIQ**, with **Email | Phone** tabs and a collapsible **Demo accounts** panel. Explicit local-demo mode selects the ERP flow even if the separate access flag was omitted. Identity, role and branch come from the backend.
 
-- Driver 1: select **Driver — phone verification**, North, phone `+15555550101`, **Send SMS code**, then `123456` and **Verify and sign in**. Drivers 2/3 use their documented numbers; driver 3 uses South.
-- Parents/admins: select the corresponding **ERP login** role, the account's branch, and its documented ERP email/password. These are ERP credentials, not Firebase email/password accounts.
-- Branch principals `branch1` / `branch2` are **ERP web accounts only**; they are not secretly granted StopIQ transport-admin access.
+- Driver 1: **Phone**, `+15555550101`, **Send verification code**, then `123456` and **Verify and sign in**. Driver 3 resolves South; driver 2 offers North/South choices by name.
+- Parents/admins: **Email**, the documented ERP email and password. No role, tenant or branch input. Single-scope users continue automatically.
+- Branch principals `branch1` / `branch2` are **ERP web accounts only**; they have no implicit StopIQ transport-admin access.
 
 Plain `flutter run` has no ERP configuration and now shows **Demo configuration required** rather than offering a Firebase-only phone login. Use the JSON configuration command below. Stop and rebuild when changing defines; hot reload does not change compile-time flags. A configured startup discards an old unscoped phone-proof session, allowing ERP sign-in; it retains valid scoped sessions and locally buffered GPS. If token inspection is unavailable offline, it leaves the session intact.
 
-The old “Your account has no valid transport scope” error came from the client parsing an ordinary Firebase phone token with no transport claims. The approximately 5 ms `stopiqExchangeDriverPhone` call immediately before initial outbox delivery is the startup readiness probe: `{}` without authorization, expecting `401 invalid_session`. It is not a failed driver login. A real North driver exchange sends the tenant UUID and North branch UUID with a Firebase **phone-proof bearer token**, then signs the main app in with the returned custom token. No bearer token should be copied into logs. Parent exchange also reconciles history: the month-long fixture measured 15–19 seconds, so that one client request allows 60 seconds; ordinary API requests retain their 8-second timeout.
+The old “Your account has no valid transport scope” error came from the client parsing an ordinary Firebase phone token with no transport claims. The approximately 5 ms `stopiqExchangeDriverPhone` call immediately before initial outbox delivery is the startup readiness probe: `{}` without authorization, expecting `401 invalid_session`. It is not a failed driver login. B5 driver exchange sends a Firebase **phone-proof bearer token** with `{}` to discover choices, then `{scopeKey}` to exchange the selected server-derived scope for a custom token. No bearer token should be copied into logs. Parent exchange also reconciles history: the month-long fixture measured 15–19 seconds, so that one client request allows 60 seconds; ordinary API requests retain their 8-second timeout.
 
 To verify **all 16 documented accounts** against the running synthetic demo (2 ERP principals, 2 transport admins, 9 parents, 3 drivers):
 
@@ -211,3 +211,11 @@ The account check passed all 16 documented identities (14 scoped StopIQ identiti
 The prior sections' “no device attached” statements describe earlier runs. On 8 December 2026, the running Android emulator `emulator-5554` was used to build, launch and sign in as North parent1, transport1 and driver +15555550101 / 123456. All three reached their role home screens. [Evidence and exact observed states](evidence/b4/B4.3.md) include four screenshots and app-process logcat. Parent and driver screenshots show inactive trips, not live movement.
 
 Bootstrap now creates the default Firebase app with explicit fake `demo-stopiq` options before configuring Auth, named `transport` Firestore, Functions, RTDB and Storage. This avoids the installed Firestore SDK's internal default-app lookup. Native FCM auto-init and Analytics collection are disabled in explicit local-demo Android builds. Shared tests pass 38 cases with both default/demo flags, mobile tests pass 16; analysis has no errors/warnings but retains 47 shared and 2 mobile pre-existing infos. Functions build/lint pass on Node 22.23.5.
+
+## B5 credential-only sign-in
+
+The Email tab takes only email/password; the Phone tab takes only number/code. Do not enter tenant, branch or role IDs. ERP grants supply identity and access. Expand **Demo accounts** to prefill an account. Parent `parent1@demo.stopiq.test` and admin `transport1@demo.stopiq.test` use `Demo-local-only-123!`; driver `+15555550101` uses `123456` and opens North directly. Existing South accounts also resolve automatically. The branch-admin ERP accounts administer access in the ERP web app; they are not implicitly transport-admin accounts.
+
+`+15555550102 / 123456` is registered in both North and South by the guarded ERP path. It shows a named chooser; North has Driver 2's assigned bus, South is a cover-driver grant with no assigned bus. The last selected choice is marked on the next chooser. Under Profile, tap the school card to switch; finish any buffered/live trip before selecting another scope. No real phone numbers or messages are used.
+
+After updating B5 code, stop/start the owned demo so the ERP process reloads new routes and the synthetic seed includes the multi-scope registration. Old emulator credentials/session tokens are invalid after reseeding; sign out and sign in again. `./scripts/run-demo-android emulator-5554` keeps the documented automatic adb reverse setup. Plain `flutter run` without integration configuration intentionally shows the setup screen; the access flags remain OFF by default.

@@ -997,7 +997,7 @@
     "/api/integrations/stopiq/v1/identity/assertions": {
       "post": {
         "operationId": "issueTransportIdentityAssertion",
-        "description": "ERP user session endpoint. Validate JWT and live session chain, active memberships/branch/organization and chosen scope; derive role/guardian links server-side. No role/subject input. Sign Ed25519 assertion for StopIQ, <=60 seconds, fresh jti. Transport-only login policy is owned by B2; no service secret in an app. Uses the identity-only Ed25519 signing key. Signed kind=identity is purpose, aud is the transport project. May refresh identity state transactionally before issuance.",
+        "description": "B5 default-off access flow: POST only; valid ERP session. Select a server-issued scopeKey (optional only for exactly one scope); reject tenantId, branchId, role and subject. Revalidate live session and grants, derive signed scope, role and guardian links. Selection may advance the existing subject revision to preserve monotonic scope switching; it never changes capability grants. Separate Ed25519 identity key, fresh jti, 60-second assertion.",
         "parameters": [],
         "responses": {
           "200": {
@@ -1086,7 +1086,15 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/Scope"
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "scopeKey": {
+                    "type": "string",
+                    "pattern": "^[a-f0-9]{64}$"
+                  }
+                },
+                "required": []
               }
             }
           }
@@ -1208,7 +1216,7 @@
     "/stopiqExchangeErpIdentity": {
       "post": {
         "operationId": "exchangeErpIdentity",
-        "description": "StopIQ receiver: signed assertion plus expected scope, then current ERP-state check and single-use consumption. Returns five-minute Firebase custom token. Active access requires a matching five-minute bridge grant; refresh cannot extend it. B1 runtime is emulator-only.",
+        "description": "Only signed assertion input. Verify purpose, signature, audience, expiry and replay; derive tenant/branch from signed payload and revalidate ERP current identity. Client IDs are rejected. Emulator-only binding remains unchanged.",
         "parameters": [],
         "responses": {
           "200": {
@@ -1297,7 +1305,17 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/ExchangeRequest"
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "assertion": {
+                    "type": "string",
+                    "maxLength": 16000
+                  }
+                },
+                "required": [
+                  "assertion"
+                ]
               }
             }
           }
@@ -1892,7 +1910,7 @@
     "/stopiqExchangeDriverPhone": {
       "post": {
         "operationId": "exchangeDriverPhone",
-        "description": "Current Firebase phone provider ID token; phone derived server-side. Scope checked in ERP. Default off and demo-runtime-only.",
+        "description": "Bearer Firebase phone-auth ID token required. Empty body discovers registered driver scopes across the server service allowlist. Returns names/opaque scopeKey only. With selected scopeKey, re-discover current registrations for verified phone and exchange that scope. Client tenant/branch/role/phone inputs rejected. Empty registrations:403 no_transport_access; invalid choice:403 scope_not_available. No partial choices on ERP outages.",
         "parameters": [],
         "responses": {
           "200": {
@@ -1900,7 +1918,14 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ExchangeResult"
+                  "oneOf": [
+                    {
+                      "$ref": "#/components/schemas/ExchangeResult"
+                    },
+                    {
+                      "$ref": "#/components/schemas/TransportIdentityOptions"
+                    }
+                  ]
                 }
               }
             }
@@ -1984,17 +2009,12 @@
                 "type": "object",
                 "additionalProperties": false,
                 "properties": {
-                  "tenantId": {
-                    "type": "string"
-                  },
-                  "branchId": {
-                    "type": "string"
+                  "scopeKey": {
+                    "type": "string",
+                    "pattern": "^[a-f0-9]{64}$"
                   }
                 },
-                "required": [
-                  "tenantId",
-                  "branchId"
-                ]
+                "required": []
               }
             }
           }
@@ -2179,6 +2199,428 @@
           },
           "503": {
             "description": "Partial cutoff; persistent block remains. Retry the same target."
+          }
+        }
+      }
+    },
+    "/api/integrations/stopiq/v1/identity/login": {
+      "post": {
+        "operationId": "loginTransportCredentials",
+        "description": "Credential-only additive adapter. Globally unique normalized ERP email identifies user; server derives existing web/mobile channel. Existing /auth/login and guards are unchanged. Wrong credentials: 401 invalid_credentials. Existing login lockout/rate limits apply.",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "accessToken": {
+                      "type": "string"
+                    },
+                    "refreshToken": {
+                      "type": "string"
+                    },
+                    "expiresIn": {
+                      "type": "integer"
+                    },
+                    "clientType": {
+                      "enum": [
+                        "web",
+                        "mobile"
+                      ]
+                    },
+                    "user": {
+                      "type": "object"
+                    }
+                  },
+                  "required": [
+                    "accessToken",
+                    "refreshToken",
+                    "clientType",
+                    "user"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid signature/session or invalid, expired or revoked service credential",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Scope/capability denied, unregistered scope, or revoked end-user authority",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found in authorized scope",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Revision/idempotency/replay conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limited",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Retryable dependency/processing failure",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "email": {
+                    "type": "string",
+                    "format": "email",
+                    "maxLength": 320
+                  },
+                  "password": {
+                    "type": "string",
+                    "maxLength": 1024
+                  }
+                },
+                "required": [
+                  "email",
+                  "password"
+                ]
+              }
+            }
+          }
+        },
+        "security": [],
+        "x-max-response-bytes": 2000000
+      }
+    },
+    "/api/integrations/stopiq/v1/identity/options": {
+      "post": {
+        "operationId": "discoverTransportScopes",
+        "description": "POST only: may refresh identity snapshots. Live ERP session, current memberships; no client IDs. Returns names and opaque selection handles only. No grants:403 no_transport_access; inactive prior grant:403 identity_revoked.",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TransportIdentityOptions"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid signature/session or invalid, expired or revoked service credential",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Scope/capability denied, unregistered scope, or revoked end-user authority",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found in authorized scope",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Revision/idempotency/replay conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limited",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Retryable dependency/processing failure",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {},
+                "required": []
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "erpSession": []
+          }
+        ],
+        "x-max-response-bytes": 2000000
+      }
+    },
+    "/api/integrations/stopiq/v1/tenants/{tenantId}/branches/{branchId}/identity/driver-option": {
+      "post": {
+        "operationId": "getDriverPhoneScope",
+        "description": "Service-only transport.identity.read. Resolve currently active registered phone in this authorized scope. Same transaction validates scoped credential, DB access flag and driver grant, then audits. Returns names plus service-only tenant/branch identifiers; the public StopIQ discovery strips IDs.",
+        "parameters": [
+          {
+            "name": "tenantId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{1,128}$"
+            }
+          },
+          {
+            "name": "branchId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{1,128}$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "scopeKey": {
+                      "type": "string",
+                      "pattern": "^[a-f0-9]{64}$"
+                    },
+                    "displayName": {
+                      "type": "string"
+                    },
+                    "schoolName": {
+                      "type": "string"
+                    },
+                    "branchName": {
+                      "type": "string"
+                    },
+                    "roles": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "enum": [
+                          "parent",
+                          "driver",
+                          "transport_admin"
+                        ]
+                      }
+                    },
+                    "tenantId": {
+                      "type": "string"
+                    },
+                    "branchId": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "scopeKey",
+                    "displayName",
+                    "schoolName",
+                    "branchName",
+                    "roles",
+                    "tenantId",
+                    "branchId"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid signature/session or invalid, expired or revoked service credential",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Scope/capability denied, unregistered scope, or revoked end-user authority",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found in authorized scope",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Revision/idempotency/replay conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limited",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Retryable dependency/processing failure",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "phone": {
+                    "type": "string",
+                    "pattern": "^\\+[1-9][0-9]{7,14}$"
+                  }
+                },
+                "required": [
+                  "phone"
+                ]
+              }
+            }
           }
         }
       }
@@ -3023,6 +3465,65 @@
           "status"
         ],
         "additionalProperties": false
+      },
+      "TransportScopeChoice": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "scopeKey": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "displayName": {
+            "type": "string"
+          },
+          "schoolName": {
+            "type": "string"
+          },
+          "branchName": {
+            "type": "string"
+          },
+          "roles": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "parent",
+                "driver",
+                "transport_admin"
+              ]
+            }
+          }
+        },
+        "required": [
+          "scopeKey",
+          "displayName",
+          "schoolName",
+          "branchName",
+          "roles"
+        ]
+      },
+      "TransportIdentityOptions": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "identityKey": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "scopes": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 100,
+            "items": {
+              "$ref": "#/components/schemas/TransportScopeChoice"
+            }
+          }
+        },
+        "required": [
+          "identityKey",
+          "scopes"
+        ]
       }
     }
   },

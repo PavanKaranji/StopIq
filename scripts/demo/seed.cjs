@@ -349,9 +349,25 @@ async function seed(c) {
         { ...credentials(c), "idempotency-key": `b4-seed-${branch.branchId}` },
       );
     }
+    // B5 multi-scope example: the same verified phone is registered by the
+    // South branch administrator through the real guarded ERP API.
+    const south = accounts.branches[1],
+      southSession = await login(south.branchAdminEmail);
+    const extra = await json(
+      api + base(south) + "/access/drivers",
+      { name: "Demo Driver 2 (South cover)", phone: "+15555550102" },
+      { authorization: `Bearer ${southSession.accessToken}` },
+    );
+    accounts.multiScopeDriver = {
+      phone: "+15555550102",
+      code: "123456",
+      subject: extra.subject,
+      tenantId,
+      branchId: south.branchId,
+    };
     save("accounts.json", accounts);
     console.log(
-      "ERP guarded APIs: 2 years/classes, 40 students, 9 parents, 2 transport admins; 3 phone registrations and assignments committed with outbox.",
+      "ERP guarded APIs: 2 years/classes, 40 students, 9 parents, 2 transport admins; 3 drivers (4 scoped phone registrations) and assignments committed with outbox.",
     );
   } finally {
     await app.delete();

@@ -206,8 +206,6 @@ test("B1 HTTP boundary validates method/body and refuses a non-demo runtime with
       {
         method: "POST",
         body: {
-          tenantId: "tenantA",
-          branchId: "branchA",
           assertion: "synthetic",
         },
       },

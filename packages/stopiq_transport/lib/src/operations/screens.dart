@@ -1,3 +1,4 @@
+import '../integration/erp_login_screen.dart';
 import 'package:go_router/go_router.dart';
 import '../core/widgets/notification_bell.dart';
 import '../features/auth/presentation/auth_providers.dart';
@@ -74,6 +75,14 @@ class OperationsHome extends ConsumerWidget {
       appBar: AppBar(
         title: Text(tr('operations', lang)),
         actions: [
+          IconButton(
+            tooltip: 'Profile',
+            icon: const Icon(Icons.person_outline),
+            onPressed: () => showModalBottomSheet<void>(
+              context: context,
+              builder: (_) => const SafeArea(child: TransportProfileCard()),
+            ),
+          ),
           const NotificationBell(),
           IconButton(
             tooltip: tr("notifications", lang),

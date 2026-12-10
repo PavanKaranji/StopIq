@@ -1,3 +1,4 @@
+import '../../../../integration/erp_login_screen.dart';
 import '../../../../operations/screens.dart';
 import '../../../../operations/strings.dart';
 import 'package:go_router/go_router.dart';
@@ -133,6 +134,15 @@ class _ParentHomeScreenState extends ConsumerState<ParentHomeScreen> {
     AsyncValue<BusModel?> busState,
     AsyncValue<List<StopEta>> etasAsync,
   ) {
+    if (_currentIndex == 1) {
+      return SafeArea(
+        child: ListView(
+          padding: const EdgeInsets.all(AppSpacing.s16),
+          children: const [TransportProfileCard()],
+        ),
+      );
+    }
+    if (_currentIndex == 3) return _buildSettingsView();
     final bus = busState.value;
     final child = ref.watch(parentSelectedChildProvider);
     final children = ref.watch(parentChildrenProvider);
@@ -156,11 +166,7 @@ class _ParentHomeScreenState extends ConsumerState<ParentHomeScreen> {
     if (child.busId.isEmpty || bus == null) {
       return const Center(child: Text('No bus assigned to this child.'));
     }
-    if (_currentIndex == 3) {
-      return _buildSettingsView();
-    }
-
-    if (_currentIndex == 1 || _currentIndex == 2) {
+    if (_currentIndex == 2) {
       return Center(
         child: Text(
           'Feature coming soon',
@@ -572,27 +578,6 @@ class _ParentHomeScreenState extends ConsumerState<ParentHomeScreen> {
             ),
           ),
           const SizedBox(height: AppSpacing.s16),
-
-          // Profile Info Stub Card
-          AppCard(
-            padding: const EdgeInsets.all(AppSpacing.s16),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text('User Account', style: AppTextStyles.cardTitle),
-                const SizedBox(height: AppSpacing.s12),
-                const Text(
-                  'Email: parent@school.com',
-                  style: TextStyle(fontSize: 13),
-                ),
-                const SizedBox(height: AppSpacing.s4),
-                const Text(
-                  'Role: School Transport Parent',
-                  style: TextStyle(fontSize: 13),
-                ),
-              ],
-            ),
-          ),
         ],
       ),
     );

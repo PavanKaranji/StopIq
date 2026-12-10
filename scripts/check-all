@@ -1,0 +1,5 @@
+#!/bin/sh
+set -eu
+NODE22=/opt/homebrew/opt/node@22/bin/node
+[ -x "$NODE22" ] || { echo 'Install Node 22 locally; this script downloads nothing.'; exit 1; }
+exec "$NODE22" "$(dirname "$0")/check-all.cjs" "$@"

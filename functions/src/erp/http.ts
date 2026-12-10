@@ -130,11 +130,39 @@ export class HttpErpGateway implements ErpGateway, ErpOperationsGateway {
             ...(body === undefined ? {} : { body: JSON.stringify(body) }),
           },
         );
-        if (!response.ok)
-          throw new ErpHttpError(
-            response.status,
-            response.status === 409 ? "conflict" : "request_failed",
-          );
+        if (!response.ok) {
+          let code = response.status === 409 ? "conflict" : "request_failed";
+          // Preserve only the two public phone-grant denials, never arbitrary
+          // upstream text. Bound even an error body before parsing it.
+          if (response.status === 403 && response.body) {
+            const reader = response.body.getReader(),
+              chunks: Uint8Array[] = [];
+            let size = 0;
+            try {
+              while (true) {
+                const item = await reader.read();
+                if (item.done) break;
+                size += item.value.length;
+                if (size > 8192) break;
+                chunks.push(item.value);
+              }
+              if (size <= 8192) {
+                const parsed = JSON.parse(Buffer.concat(chunks).toString());
+                if (
+                  ["driver_not_registered", "identity_revoked"].includes(
+                    parsed.error?.code,
+                  )
+                )
+                  code = parsed.error.code;
+              }
+            } catch {
+              /* Keep generic service denial. */
+            } finally {
+              await reader.cancel();
+            }
+          }
+          throw new ErpHttpError(response.status, code);
+        }
         if (!response.headers.get("content-type")?.includes("application/json"))
           throw new ErpHttpError(502, "invalid_content_type");
         if (Number(response.headers.get("content-length")) > 2_000_000)
@@ -320,6 +348,24 @@ export class HttpErpGateway implements ErpGateway, ErpOperationsGateway {
     )
       throw new ErpHttpError(502, "pagination_invalid");
     return { items: result.items, nextCursor: result.nextCursor };
+  }
+  async driverOption(s: ErpScope, phone: string) {
+    const result = z
+      .object({
+        tenantId: id,
+        branchId: id,
+        scopeKey: z.string().regex(/^[a-f0-9]{64}$/),
+        displayName: z.string().min(1).max(256),
+        schoolName: z.string().min(1).max(256),
+        branchName: z.string().min(1).max(256),
+        roles: z.array(z.literal("driver")).length(1),
+      })
+      .strict()
+      .parse(
+        await this.request(`${this.path(s)}/identity/driver-option`, { phone }),
+      );
+    this.scope(s, result);
+    return result;
   }
   async driverAssertion(s: ErpScope, phone: string): Promise<string> {
     z.string()
