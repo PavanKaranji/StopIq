@@ -2206,7 +2206,7 @@
     "/api/integrations/stopiq/v1/identity/login": {
       "post": {
         "operationId": "loginTransportCredentials",
-        "description": "Credential-only additive adapter. Globally unique normalized ERP email identifies user; server derives existing web/mobile channel. Existing /auth/login and guards are unchanged. Wrong credentials: 401 invalid_credentials. Existing login lockout/rate limits apply.",
+        "description": "Credential-only additive adapter. Globally unique normalized ERP email identifies user; server derives existing web/mobile channel. Existing /auth/login and guards are unchanged. Wrong credentials: 401 invalid_credentials. Existing login lockout/rate limits apply. B5.1: unauthenticated known/unknown and locked/inactive wrong-password failures share 401 invalid_credentials, Argon2 verification (dummy for absent passwords) and a 200ms minimum response time. Transport-only SQL limiter: 30/IP/minute before lookup; existing ERP email/IP limits remain. Valid password is required before account-policy errors. This is not a constant network-latency guarantee.",
         "parameters": [],
         "responses": {
           "200": {

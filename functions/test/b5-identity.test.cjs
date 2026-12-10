@@ -69,3 +69,41 @@ test("B5 phone discovery distinguishes missing/revoked grants and fails closed o
     );
   }
 });
+
+test("B5.1 phone lookup never runs before verified phone ownership", async () => {
+  const { discoverDriverScopes } = require("../lib/erp/access");
+  let lookups = 0;
+  const gateway = {
+    options: { scopes: [{ tenantId: "tenant", branchId: "branch" }] },
+    driverOption: async () => {
+      lookups++;
+      throw Error("must not resolve phone");
+    },
+  };
+  for (const mode of [
+    "invalid",
+    "password",
+    "missing-phone",
+    "disabled",
+    "changed-phone",
+  ]) {
+    const auth = {
+      verifyIdToken: async () => {
+        if (mode === "invalid") throw Error("invalid token");
+        return {
+          uid: "synthetic",
+          firebase: {
+            sign_in_provider: mode === "password" ? "password" : "phone",
+          },
+          phone_number: mode === "missing-phone" ? undefined : "+15555550123",
+        };
+      },
+      getUser: async () => ({
+        disabled: mode === "disabled",
+        phoneNumber: mode === "changed-phone" ? "+15555550999" : "+15555550123",
+      }),
+    };
+    await assert.rejects(discoverDriverScopes(auth, gateway, "synthetic"));
+  }
+  assert.equal(lookups, 0);
+});

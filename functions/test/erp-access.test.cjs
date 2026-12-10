@@ -379,7 +379,10 @@ test("B5 phone discovery derives registration; rejects client scope IDs and forg
   process.env.STOPIQ_ACCESS_ENABLED = "true";
   try {
     for (const [body, expected] of [
-      [{ tenantId: "forged", branchId: "forged" }, 422],
+      [{ tenantId: "forged" }, 422],
+      [{ branchId: "forged" }, 422],
+      [{ role: "transport_admin" }, 422],
+      [{ phone: "+15555550999" }, 422],
       [{ scopeKey: "c".repeat(64) }, 403],
       [{}, 200],
     ]) {
@@ -403,11 +406,49 @@ test("B5 phone discovery derives registration; rejects client scope IDs and forg
         },
       );
       assert.equal(status, expected);
+      if (expected === 403)
+        assert.equal(value.error.code, "scope_not_available");
       if (status === 200) {
         assert.equal(value.scopes[0].schoolName, "School");
         assert.ok(!("tenantId" in value.scopes[0]));
       }
     }
+    // A valid phone proof still cannot bypass the per-UID discovery limiter.
+    const { fingerprint } = require("../lib/erp/signed");
+    const rateRef = state.db.doc(`erpAccessRates/${fingerprint(phoneUid)}`);
+    await rateRef.set({ minute: Math.floor(Date.now() / 60000), count: 30 });
+    let limitedStatus, limitedBody;
+    await accessHandler("phone", () => ({
+      bridge,
+      gateway: {
+        ...g,
+        driverOption: async () => {
+          assert.fail("rate limit must precede ERP lookup");
+        },
+      },
+    }))(
+      {
+        method: "POST",
+        body: {},
+        headers: { authorization: "Bearer " + proof.idToken },
+      },
+      {
+        setHeader() {},
+        status(n) {
+          limitedStatus = n;
+          return {
+            json(v) {
+              limitedBody = v;
+            },
+          };
+        },
+      },
+    );
+    assert.equal(limitedStatus, 429);
+    assert.deepEqual(limitedBody, {
+      error: { code: "rate_limited", retryable: true },
+    });
+    await rateRef.delete();
   } finally {
     if (before === undefined) delete process.env.STOPIQ_ACCESS_ENABLED;
     else process.env.STOPIQ_ACCESS_ENABLED = before;
