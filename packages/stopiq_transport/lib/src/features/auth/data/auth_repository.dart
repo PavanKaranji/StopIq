@@ -1,4 +1,5 @@
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 /// Repository handling authentication requests using Firebase Auth.
 class AuthRepository {
@@ -24,9 +25,17 @@ class AuthRepository {
   /// Sign out current user.
   Future<void> signOut() async {
     try {
-      await beforeLogout?.call();
+      try {
+        await SharedPreferencesAsync().remove('stopiq.cachedAuthUid');
+      } catch (_) {
+        // Local auth removal and the queued server cleanup still take priority.
+      }
     } finally {
-      await _auth.signOut();
+      try {
+        await beforeLogout?.call();
+      } finally {
+        await _auth.signOut();
+      }
     }
   }
 

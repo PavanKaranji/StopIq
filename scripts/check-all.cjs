@@ -10,6 +10,13 @@ const flutter =
   path.join(process.env.HOME, "flutter/bin/flutter");
 const java = "/Applications/Android Studio.app/Contents/jbr/Contents/Home";
 const logs = fs.mkdtempSync("/tmp/stopiq-b5-checks-");
+const analyzerCeilingsPath = path.join(
+  root,
+  "scripts/analyzer-info-ceilings.json",
+);
+const analyzerInfoCeilings = JSON.parse(
+  fs.readFileSync(analyzerCeilingsPath, "utf8"),
+);
 if (!process.version.startsWith("v22.")) throw Error("Node 22 required");
 const env = {
   HOME: process.env.HOME,
@@ -43,6 +50,43 @@ ${result.error ?? ""}`,
   );
   if (result.status !== 0) failures++;
   return result.status === 0;
+}
+function runAnalyze(label, key, cwd) {
+  const result = spawnSync(
+    flutter,
+    [
+      "--no-version-check",
+      "analyze",
+      "--no-pub",
+      "--fatal-warnings",
+      "--no-fatal-infos",
+    ],
+    {
+      cwd,
+      env,
+      encoding: "utf8",
+      timeout: 1200000,
+      maxBuffer: 32 * 1024 * 1024,
+    },
+  );
+  const output = `${result.stdout ?? ""}\n${result.stderr ?? ""}\n${result.error ?? ""}`;
+  fs.writeFileSync(path.join(logs, label + ".log"), output);
+  const infos = (output.match(/^\s*info\s+•/gm) ?? []).length;
+  const ceiling = analyzerInfoCeilings[key];
+  const passed = result.status === 0 && Number.isInteger(ceiling) && infos <= ceiling;
+  if (passed && infos < ceiling) {
+    analyzerInfoCeilings[key] = infos;
+    fs.writeFileSync(
+      analyzerCeilingsPath,
+      JSON.stringify(analyzerInfoCeilings, null, 2) + "\n",
+    );
+    console.log(`${label}: lowered info ceiling ${ceiling} -> ${infos}`);
+  }
+  console.log(
+    `${label}: ${passed ? "PASS" : "FAIL"} (Node ${process.version}; ${infos} infos / ceiling ${ceiling})`,
+  );
+  if (!passed) failures++;
+  return passed;
 }
 async function main() {
   for (const repo of [root, erp]) {
@@ -80,12 +124,7 @@ async function main() {
     ["shared", "packages/stopiq_transport"],
     ["mobile", "mobile"],
   ]) {
-    run(name + "-analyze", path.join(root, dir), flutter, [
-      "--no-version-check",
-      "analyze",
-      "--no-pub",
-      "--no-fatal-infos",
-    ]);
+    runAnalyze(name + "-analyze", name, path.join(root, dir));
     run(name + "-test", path.join(root, dir), flutter, [
       "--no-version-check",
       "test",

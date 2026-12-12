@@ -298,11 +298,12 @@ class NotificationClient {
           ref.read(userProfileProvider).valueOrNull?.uid != registeringUid) {
         return;
       }
+      final registeredDeviceId = await deviceId();
       await ref
           .read(functionsProvider)
           .httpsCallable('registerNotificationDevice')
           .call({
-            'deviceId': await deviceId(),
+            'deviceId': registeredDeviceId,
             'token': token,
             'platform': defaultTargetPlatform == TargetPlatform.iOS
                 ? 'ios'
@@ -314,7 +315,22 @@ class NotificationClient {
       if (uid != null &&
           uid == registeringUid &&
           ref.read(firebaseAuthProvider).currentUser?.uid == uid) {
-        await SharedPreferencesAsync().setString('stopiqNotificationUid', uid);
+        final profile = ref.read(userProfileProvider).valueOrNull;
+        if (profile != null) {
+          final prefs = SharedPreferencesAsync();
+          await prefs.setString('stopiqNotificationUid', uid);
+          // Identifiers only, so a terminal token error can queue unregister
+          // even when the profile stream itself has already failed.
+          await prefs.setString(
+            'stopiq.notificationScope',
+            jsonEncode({
+              'uid': uid,
+              'tenantId': profile.tenantId,
+              'branchId': profile.branchId,
+              'deviceId': registeredDeviceId,
+            }),
+          );
+        }
       }
       ref.read(notificationErrorProvider.notifier).state = null;
     } catch (e) {
@@ -380,27 +396,56 @@ class NotificationClient {
     await prefs.remove(
       'stopiqNotificationUid',
     ); // Blocks stale background display.
-    if (!supported) return;
-    final profile = ref.read(userProfileProvider).valueOrNull;
+    if (!supported) {
+      await prefs.remove('stopiq.notificationScope');
+      return;
+    }
     try {
       await refreshing?.timeout(const Duration(seconds: 8));
     } catch (_) {
       /* Logout wins over a stalled registration. */
     }
-    if (profile != null) {
-      await pending.add({
-        'uid': profile.uid,
-        'tenantId': profile.tenantId,
-        'branchId': profile.branchId,
-        'deviceId': await deviceId(),
-      });
+    final profile = ref.read(userProfileProvider).valueOrNull;
+    final storedScope = await _storedRegistrationScope(prefs);
+    final registration = profile == null
+        ? storedScope
+        : {
+            'uid': profile.uid,
+            'tenantId': profile.tenantId,
+            'branchId': profile.branchId,
+            'deviceId': storedScope?['deviceId'] ?? await deviceId(),
+          };
+    if (registration != null) {
+      await pending.add(registration);
     }
     await prefs.setBool('stopiq.pendingTokenDelete', true);
     // Future accounts use a new registration id, so a delayed unregister can
     // never delete a later login's registration.
     await prefs.remove('stopiqNotificationDeviceId');
+    await prefs.remove('stopiq.notificationScope');
     await retryPending();
     await local.cancelAll();
+  }
+
+  Future<Map<String, dynamic>?> _storedRegistrationScope(
+    SharedPreferencesAsync prefs,
+  ) async {
+    try {
+      final raw = await prefs.getString('stopiq.notificationScope');
+      if (raw == null) return null;
+      final value = Map<String, dynamic>.from(jsonDecode(raw) as Map);
+      if ([
+        'uid',
+        'tenantId',
+        'branchId',
+        'deviceId',
+      ].any((key) => value[key] is! String || (value[key] as String).isEmpty)) {
+        return null;
+      }
+      return value;
+    } catch (_) {
+      return null;
+    }
   }
 
   void dispose() {

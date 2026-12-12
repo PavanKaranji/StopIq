@@ -13,6 +13,7 @@ import 'package:stopiq_transport/src/features/admin/presentation/screens/admin_f
 import 'package:stopiq_transport/src/features/driver/presentation/screens/driver_home_screen.dart';
 import 'package:stopiq_transport/src/features/parent/presentation/screens/parent_home_screen.dart';
 import 'package:stopiq_transport/src/features/auth/presentation/screens/login_screen.dart';
+import 'package:stopiq_transport/src/integration/session_end.dart';
 
 import '../../operations/screens.dart';
 
@@ -29,6 +30,14 @@ final routerProvider = Provider<GoRouter>((ref) {
 
       final isLoggedIn = authState.value != null;
       final isLoggingIn = state.matchedLocation == '/login';
+
+      // A terminal Auth failure must end the session and leave protected
+      // routes immediately. RouterNotifier performs local sign-out and cleanup.
+      if ((authState.hasError && isEndedFirebaseSession(authState.error!)) ||
+          (profileState.hasError &&
+              isEndedFirebaseSession(profileState.error!))) {
+        return isLoggingIn ? null : '/login';
+      }
 
       // Never offer the legacy Firebase-only login for the ERP demo.
       if (useEmulators &&
@@ -168,7 +177,10 @@ final routerProvider = Provider<GoRouter>((ref) {
                     ? Column(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          Text('${profile.error}', textAlign: TextAlign.center),
+                          const Text(
+                            'We couldn’t load your account. Check your connection and try again.',
+                            textAlign: TextAlign.center,
+                          ),
                           TextButton(
                             onPressed: () =>
                                 ref.read(firebaseAuthProvider).signOut(),

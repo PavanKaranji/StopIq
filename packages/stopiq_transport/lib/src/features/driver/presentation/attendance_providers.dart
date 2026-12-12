@@ -8,10 +8,12 @@ import 'package:stopiq_transport/src/features/driver/domain/trip_attendance_mode
 import 'package:stopiq_transport/src/features/driver/presentation/driver_providers.dart';
 
 /// Exposes the active tripId (generated when the driver starts a trip).
-final activeTripIdProvider = StateProvider<String?>((ref) => null);
+final activeTripIdProvider = StateProvider.autoDispose<String?>((ref) => null);
 
 /// Exposes the active trip type ('pickup' or 'drop').
-final activeTripTypeProvider = StateProvider<String>((ref) => 'pickup');
+final activeTripTypeProvider = StateProvider.autoDispose<String>(
+  (ref) => 'pickup',
+);
 
 /// Before start, show the selected schedule; active trips use their frozen server geometry.
 RouteModel routeForDirection(Map<String, dynamic> data, String type) {
@@ -26,13 +28,16 @@ RouteModel routeForDirection(Map<String, dynamic> data, String type) {
 }
 
 /// Streams the active route document assigned to the driver's bus.
-final driverRouteProvider = StreamProvider<RouteModel?>((ref) {
+final driverRouteProvider = StreamProvider.autoDispose<RouteModel?>((ref) {
+  if (ref.watch(userProfileProvider).asData?.value?.role != 'driver') {
+    return Stream.value(null);
+  }
   final busAsync = ref.watch(driverAssignedBusProvider);
   final routeId = busAsync.value?.routeId;
   if (routeId == null) return Stream.value(null);
 
   final firestore = ref.watch(firestoreProvider);
-  final userProfile = ref.watch(userProfileProvider).value;
+  final userProfile = ref.watch(userProfileProvider).asData?.value;
   final schoolId =
       userProfile?.scopePath ??
       (throw StateError('Sign in with transport claims'));
@@ -40,43 +45,54 @@ final driverRouteProvider = StreamProvider<RouteModel?>((ref) {
   final activeId = ref.watch(activeTripIdProvider);
   final type = ref.watch(activeTripTypeProvider);
   if (activeId != null) {
-    return firestore.doc('$schoolId/trips/$activeId').snapshots().map((snap) {
-      final data = snap.data();
-      return data == null
-          ? null
-          : RouteModel.fromJson({
-              ...data,
-              'schoolId': userProfile!.branchId,
-              'name': data['routeName'] ?? routeId,
-            });
-    });
+    return firestore
+        .doc('$schoolId/trips/$activeId')
+        .snapshots()
+        .scoped(ref.watch(scopedListenersProvider))
+        .map((snap) {
+          final data = snap.data();
+          return data == null
+              ? null
+              : RouteModel.fromJson({
+                  ...data,
+                  'schoolId': userProfile!.branchId,
+                  'name': data['routeName'] ?? routeId,
+                });
+        });
   }
   return firestore
       .doc(schoolId)
       .collection('routes')
       .doc(routeId)
       .snapshots()
+      .scoped(ref.watch(scopedListenersProvider))
       .map(
         (snap) => snap.exists ? routeForDirection(snap.data()!, type) : null,
       );
 });
 
 /// Streams active trip in progress for the bus.
-final activeTripStreamProvider = StreamProvider<TripModel?>((ref) {
-  final profile = ref.watch(userProfileProvider).value;
+final activeTripStreamProvider = StreamProvider.autoDispose<TripModel?>((ref) {
+  final profile = ref.watch(userProfileProvider).asData?.value;
   final tripId = ref.watch(driverAssignedBusProvider).value?.activeTripId;
-  if (profile == null || tripId == null) return Stream.value(null);
+  if (profile?.role != 'driver' || tripId == null) return Stream.value(null);
   return ref
       .watch(firestoreProvider)
-      .doc('${profile.scopePath}/trips/$tripId')
+      .doc('${profile!.scopePath}/trips/$tripId')
       .snapshots()
+      .scoped(ref.watch(scopedListenersProvider))
       .map((s) => s.exists ? TripModel.fromJson(s.data()!) : null);
 });
 
 /// Watches students assigned to the active driver's bus.
-final driverStudentsProvider = StreamProvider<List<StudentModel>>((ref) {
+final driverStudentsProvider = StreamProvider.autoDispose<List<StudentModel>>((
+  ref,
+) {
+  if (ref.watch(userProfileProvider).asData?.value?.role != 'driver') {
+    return Stream.value([]);
+  }
   final firestore = ref.watch(firestoreProvider);
-  final userProfile = ref.watch(userProfileProvider).value;
+  final userProfile = ref.watch(userProfileProvider).asData?.value;
   final schoolId =
       userProfile?.scopePath ??
       (throw StateError('Sign in with transport claims'));
@@ -91,6 +107,7 @@ final driverStudentsProvider = StreamProvider<List<StudentModel>>((ref) {
         .collection('attendance')
         .where('driverId', isEqualTo: userProfile!.uid)
         .snapshots()
+        .scoped(ref.watch(scopedListenersProvider))
         .map(
           (snapshot) => snapshot.docs.map((d) {
             final row = d.data();
@@ -115,6 +132,7 @@ final driverStudentsProvider = StreamProvider<List<StudentModel>>((ref) {
       .where('busId', isEqualTo: busId)
       .where('driverId', isEqualTo: userProfile!.uid)
       .snapshots()
+      .scoped(ref.watch(scopedListenersProvider))
       .map((snapshot) {
         final list = snapshot.docs
             .map((doc) => StudentModel.fromJson(doc.data()))
@@ -126,12 +144,16 @@ final driverStudentsProvider = StreamProvider<List<StudentModel>>((ref) {
 
 /// Watches live trip attendance records for the active trip using its scoped roster collection.
 final tripAttendanceProvider =
-    StreamProvider<Map<String, TripAttendanceRecord>>((ref) {
+    StreamProvider.autoDispose<Map<String, TripAttendanceRecord>>((ref) {
       final tripId = ref.watch(activeTripIdProvider);
-      if (tripId == null) return Stream.value({});
+      if (tripId == null ||
+          ref.watch(userProfileProvider).asData?.value?.role != 'driver') {
+        return Stream.value({});
+      }
       return ref
           .watch(driverRepositoryProvider)
           .watchTripAttendance(tripId)
+          .scoped(ref.watch(scopedListenersProvider))
           .map(
             (data) => data.map(
               (key, value) =>
@@ -205,7 +227,7 @@ final tripAttendanceControllerProvider = Provider<TripAttendanceController>((
   ref,
 ) {
   final repository = ref.watch(driverRepositoryProvider);
-  final userProfile = ref.watch(userProfileProvider).value;
+  final userProfile = ref.watch(userProfileProvider).asData?.value;
   final driverUid = userProfile?.uid ?? (throw StateError('Sign in first'));
 
   return TripAttendanceController(repository, driverUid);

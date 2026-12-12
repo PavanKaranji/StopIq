@@ -32,7 +32,10 @@ class LiveTripPosition {
 /// Telemetry only. The server exclusively creates/revokes the sibling access grant.
 class LiveTripRepository {
   final FirebaseDatabase database;
-  LiveTripRepository(this.database);
+  final ScopedListeners? listeners;
+  LiveTripRepository(this.database, {this.listeners});
+  Stream<DatabaseEvent> _events(DatabaseReference ref) =>
+      listeners == null ? ref.onValue : listeners!.watch(() => ref.onValue);
   DatabaseReference _position(String tenantId, String tripId) {
     final id = RegExp(r'^[A-Za-z0-9_-]{1,128}$');
     if (!id.hasMatch(tenantId) || !id.hasMatch(tripId)) {
@@ -42,7 +45,7 @@ class LiveTripRepository {
   }
 
   Stream<LiveTripPosition?> watchPosition(String tenantId, String tripId) =>
-      _position(tenantId, tripId).onValue.map(
+      _events(_position(tenantId, tripId)).map(
         (event) => event.snapshot.value == null
             ? null
             : LiveTripPosition.fromJson(
@@ -50,12 +53,9 @@ class LiveTripRepository {
               ),
       );
   Stream<Map<String, dynamic>> watchEtas(String tenantId, String tripId) =>
-      _position(tenantId, tripId).parent!
-          .child('eta')
-          .onValue
-          .map(
-            (e) => Map<String, dynamic>.from(e.snapshot.value as Map? ?? {}),
-          );
+      _events(
+        _position(tenantId, tripId).parent!.child('eta'),
+      ).map((e) => Map<String, dynamic>.from(e.snapshot.value as Map? ?? {}));
   Future<void> writePosition(
     TenantContext scope,
     String tripId, {
@@ -83,7 +83,10 @@ class LiveTripRepository {
 }
 
 final liveTripRepositoryProvider = Provider<LiveTripRepository>(
-  (ref) => LiveTripRepository(ref.watch(realtimeProvider)),
+  (ref) => LiveTripRepository(
+    ref.watch(realtimeProvider),
+    listeners: ref.watch(scopedListenersProvider),
+  ),
 );
 final liveTripPositionProvider = StreamProvider.autoDispose
     .family<LiveTripPosition?, String>((ref, tripId) async* {

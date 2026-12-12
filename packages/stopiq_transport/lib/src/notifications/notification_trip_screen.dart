@@ -24,7 +24,7 @@ class NotificationTripScreen extends ConsumerWidget {
     return Scaffold(
       appBar: AppBar(title: const Text('Trip update')),
       body: StreamBuilder(
-        stream: doc.snapshots(),
+        stream: doc.snapshots().scoped(ref.watch(scopedListenersProvider)),
         builder: (context, snapshot) {
           if (snapshot.hasError) {
             return Center(child: Text('Trip unavailable: ${snapshot.error}'));

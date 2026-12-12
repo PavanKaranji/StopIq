@@ -1636,7 +1636,8 @@ class _IncidentState extends ConsumerState<IncidentScreen> {
                 .collection('$path/timeline')
                 .orderBy('at', descending: true)
                 .limit(100)
-                .snapshots(),
+                .snapshots()
+                .scoped(ref.watch(scopedListenersProvider)),
             builder: (context, snapshot) {
               if (snapshot.hasError) return Text('${snapshot.error}');
               return Column(

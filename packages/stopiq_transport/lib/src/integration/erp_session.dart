@@ -134,7 +134,10 @@ String signInError(Object e) {
     return 'Cannot connect. Check your connection and try again.';
   }
   if (e is FirebaseAuthException &&
-      ['invalid-verification-code', 'invalid-verification-id'].contains(e.code)) {
+      [
+        'invalid-verification-code',
+        'invalid-verification-id',
+      ].contains(e.code)) {
     return 'The verification code is incorrect or expired.';
   }
   return 'Sign-in could not be completed. Please try again.';
@@ -291,13 +294,26 @@ class ErpSessionState {
 final erpSessionProvider = StateNotifierProvider<ErpSession, ErpSessionState>((
   ref,
 ) {
-  return ErpSession(ref.read(firebaseAuthProvider));
+  return ErpSession(
+    ref.read(firebaseAuthProvider),
+    pauseReads: () => ref.read(scopedListenersProvider).pause(),
+    resumeReads: () async {
+      // Recreate identity before reopening reads; never reuse a previous scope.
+      // The exchange already verified the custom-token claims. Don't wait for
+      // a StreamProvider's first snapshot here: it can be in its loading state
+      // during the same auth event that is needed to produce that snapshot.
+      ref.invalidate(tenantContextProvider);
+      ref.invalidate(userProfileProvider);
+      ref.read(scopedListenersProvider).resume();
+    },
+  );
 });
 
 class ErpSession extends StateNotifier<ErpSessionState> {
   final FirebaseAuth auth;
   final SessionHttp api;
   final Future<String?> Function(String) loadPreference;
+  final Future<void> Function()? pauseReads, resumeReads;
   Timer? timer;
   String? _refreshToken, _accessToken;
   String tenantId = '', branchId = '', mode = 'email';
@@ -308,6 +324,8 @@ class ErpSession extends StateNotifier<ErpSessionState> {
   int _generation = 0;
   ErpSession(
     this.auth, {
+    this.pauseReads,
+    this.resumeReads,
     SessionHttp? api,
     Future<String?> Function(String)? loadPreference,
   }) : api = api ?? SessionHttp(),
@@ -426,8 +444,10 @@ class ErpSession extends StateNotifier<ErpSessionState> {
     final previousKey = _scopeKey;
     _scopeKey = key;
     try {
+      await pauseReads?.call();
       await _exchange();
       await _signedIn();
+      await resumeReads?.call();
       await SharedPreferencesAsync().setString('stopiq.activeScope', key);
       await SharedPreferencesAsync().setString(
         'stopiq.scopeChoice.$_identityKey',
@@ -469,9 +489,16 @@ class ErpSession extends StateNotifier<ErpSessionState> {
       throw StateError('Session was signed out locally.');
     }
     await auth.signInWithCustomToken(result['customToken'] as String);
+    final signedInUser = auth.currentUser;
+    if (signedInUser != null) {
+      await SharedPreferencesAsync().setString(
+        'stopiq.cachedAuthUid',
+        signedInUser.uid,
+      );
+    }
     final scope = TenantContext.fromClaims(
-      auth.currentUser!.uid,
-      (await auth.currentUser!.getIdTokenResult()).claims ?? {},
+      signedInUser!.uid,
+      (await signedInUser.getIdTokenResult()).claims ?? {},
     );
     tenantId = scope.tenantId;
     branchId = scope.branchId;
@@ -583,10 +610,15 @@ class ErpSession extends StateNotifier<ErpSessionState> {
 
   Future<void> logout() async {
     _loggingOut = true;
+    Object? failure;
+    try {
+      await pauseReads?.call();
+    } catch (e) {
+      failure = e;
+    }
     _generation++;
     timer?.cancel();
     final uid = auth.currentUser?.uid;
-    Object? failure;
     if (uid != null) {
       await SharedPreferencesAsync().setBool('stopiq.signedOut.$uid', true);
       try {

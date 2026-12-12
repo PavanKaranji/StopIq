@@ -7,6 +7,10 @@ final operationsLanguageProvider = StateProvider<String>(
       'en',
 );
 const words = <String, List<String>>{
+  'transportReadUnavailable': [
+    'Transport data is unavailable. Check your connection or sign in again. GPS points remain buffered.',
+    'ಸಾರಿಗೆ ಮಾಹಿತಿ ಲಭ್ಯವಿಲ್ಲ. ಸಂಪರ್ಕ ಪರಿಶೀಲಿಸಿ ಅಥವಾ ಮತ್ತೆ ಸೈನ್ ಇನ್ ಮಾಡಿ. GPS ಬಿಂದುಗಳು ಸಂಗ್ರಹವಾಗಿರುತ್ತವೆ.',
+  ],
   'systemHealth': ['System health', 'ವ್ಯವಸ್ಥೆಯ ಸ್ಥಿತಿ'],
   'lastSyncAt': ['Last successful ERP sync', 'ಕೊನೆಯ ಯಶಸ್ವಿ ERP ಸಿಂಕ್'],
   'backlog': ['Queued deliveries', 'ಬಾಕಿ ಸಂದೇಶಗಳು'],

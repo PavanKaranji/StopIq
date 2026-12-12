@@ -20,14 +20,16 @@ const notificationTypes = [
   'admin_broadcast',
 ];
 String? notificationUserPath(Ref ref) {
-  final p = ref.watch(userProfileProvider).valueOrNull;
+  final p = ref.watch(userProfileProvider).asData?.value;
   return p == null
       ? null
       : 'tenants/${p.tenantId}/branches/${p.branchId}/users/${p.uid}';
 }
 
 final notificationInboxProvider =
-    StreamProvider<List<QueryDocumentSnapshot<Map<String, dynamic>>>>((ref) {
+    StreamProvider.autoDispose<
+      List<QueryDocumentSnapshot<Map<String, dynamic>>>
+    >((ref) {
       final path = notificationUserPath(ref);
       if (path == null) return Stream.value([]);
       return ref
@@ -36,36 +38,39 @@ final notificationInboxProvider =
           .orderBy('createdAt', descending: true)
           .limit(200)
           .snapshots()
+          .scoped(ref.watch(scopedListenersProvider))
           .map((s) => s.docs);
     });
-final notificationPreferencesProvider = StreamProvider<Map<String, dynamic>>((
-  ref,
-) {
-  final path = notificationUserPath(ref);
-  if (path == null) return Stream.value({});
-  return ref
-      .watch(firestoreProvider)
-      .doc('$path/preferences/notifications')
-      .snapshots()
-      .map((s) => s.data() ?? {});
-});
-final deliveryLogProvider = StreamProvider<List<Map<String, dynamic>>>((ref) {
-  final p = ref.watch(userProfileProvider).valueOrNull;
-  if (p == null || p.role != 'transport_admin') return Stream.value([]);
-  return ref
-      .watch(firestoreProvider)
-      .collection(
-        'tenants/${p.tenantId}/branches/${p.branchId}/notificationEvents',
-      )
-      .where(
-        'createdAt',
-        isGreaterThan: DateTime.now()
-            .subtract(const Duration(hours: 24))
-            .millisecondsSinceEpoch,
-      )
-      .snapshots()
-      .map((s) => s.docs.map((d) => d.data()).toList());
-});
+final notificationPreferencesProvider =
+    StreamProvider.autoDispose<Map<String, dynamic>>((ref) {
+      final path = notificationUserPath(ref);
+      if (path == null) return Stream.value({});
+      return ref
+          .watch(firestoreProvider)
+          .doc('$path/preferences/notifications')
+          .snapshots()
+          .scoped(ref.watch(scopedListenersProvider))
+          .map((s) => s.data() ?? {});
+    });
+final deliveryLogProvider =
+    StreamProvider.autoDispose<List<Map<String, dynamic>>>((ref) {
+      final p = ref.watch(userProfileProvider).asData?.value;
+      if (p == null || p.role != 'transport_admin') return Stream.value([]);
+      return ref
+          .watch(firestoreProvider)
+          .collection(
+            'tenants/${p.tenantId}/branches/${p.branchId}/notificationEvents',
+          )
+          .where(
+            'createdAt',
+            isGreaterThan: DateTime.now()
+                .subtract(const Duration(hours: 24))
+                .millisecondsSinceEpoch,
+          )
+          .snapshots()
+          .scoped(ref.watch(scopedListenersProvider))
+          .map((s) => s.docs.map((d) => d.data()).toList());
+    });
 
 void openNotification(
   BuildContext context,
@@ -96,7 +101,7 @@ class NotificationInboxScreen extends ConsumerWidget {
   const NotificationInboxScreen({super.key});
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final p = ref.watch(userProfileProvider).valueOrNull;
+    final p = ref.watch(userProfileProvider).asData?.value;
     return Scaffold(
       appBar: AppBar(
         title: const Text('Notifications'),
@@ -149,7 +154,7 @@ class NotificationDetailScreen extends ConsumerWidget {
   final String eventKey;
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final p = ref.watch(userProfileProvider).valueOrNull;
+    final p = ref.watch(userProfileProvider).asData?.value;
     if (p == null) return const SizedBox.shrink();
     final doc = ref
         .watch(firestoreProvider)
@@ -190,7 +195,7 @@ class NotificationDetailScreen extends ConsumerWidget {
             ),
           );
         },
-        stream: doc.snapshots(),
+        stream: doc.snapshots().scoped(ref.watch(scopedListenersProvider)),
       ),
     );
   }
@@ -212,7 +217,7 @@ class _NotificationSettingsState
   Widget build(BuildContext context) {
     final source = ref.watch(notificationPreferencesProvider);
     final children =
-        ref.watch(userProfileProvider).valueOrNull?.role == 'parent'
+        ref.watch(userProfileProvider).asData?.value?.role == 'parent'
         ? ref.watch(parentChildrenProvider).valueOrNull ?? []
         : [];
     if (source.isLoading) {

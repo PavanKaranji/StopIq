@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'erp_session.dart';
 import 'local_demo.dart';
+import '../features/auth/presentation/auth_providers.dart';
 
 class ScopeChooser extends ConsumerWidget {
   const ScopeChooser({super.key});
@@ -125,6 +126,7 @@ class _ErpLoginState extends ConsumerState<ErpLoginScreen>
 
   Future<void> run(Future<void> Function(ErpSession) action) async {
     FocusScope.of(context).unfocus();
+    ref.read(sessionEndedMessageProvider.notifier).state = null;
     setState(() {
       busy = true;
       error = null;
@@ -141,6 +143,7 @@ class _ErpLoginState extends ConsumerState<ErpLoginScreen>
   @override
   Widget build(BuildContext context) {
     final state = ref.watch(erpSessionProvider);
+    final sessionEndedMessage = ref.watch(sessionEndedMessageProvider);
     if (state.choosing) return const ScopeChooser();
     final waiting = busy || state.busy;
     Widget field(
@@ -268,7 +271,8 @@ class _ErpLoginState extends ConsumerState<ErpLoginScreen>
                       ),
                     ],
                     if (waiting) const LinearProgressIndicator(),
-                    if (error ?? state.message case final String message)
+                    if (error ?? state.message ?? sessionEndedMessage
+                        case final String message)
                       Padding(
                         padding: const EdgeInsets.only(top: 16),
                         child: Semantics(

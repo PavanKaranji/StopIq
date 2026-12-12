@@ -1,3 +1,4 @@
+export 'scoped_listeners.dart';
 import '../../integration/tenant_context.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
@@ -6,6 +7,8 @@ import 'package:cloud_functions/cloud_functions.dart';
 import 'package:firebase_database/firebase_database.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:stopiq_transport/src/core/models/user_profile.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import '../../integration/session_end.dart';
 
 const useEmulators = bool.fromEnvironment(
   'USE_FIREBASE_EMULATORS',
@@ -35,8 +38,26 @@ final realtimeProvider = Provider<FirebaseDatabase>(
         : const String.fromEnvironment('FIREBASE_DATABASE_URL'),
   ),
 );
+final authSessionEventsProvider = Provider<Stream<User?> Function()>((ref) {
+  final auth = ref.watch(firebaseAuthProvider);
+  return () {
+    var first = true;
+    return auth.idTokenChanges().asyncMap((user) async {
+      final prefs = SharedPreferencesAsync();
+      final restored = await reconcilePersistedAuthEvent(
+        user: user,
+        readCachedUid: () => prefs.getString('stopiq.cachedAuthUid'),
+        persistUid: (uid) => prefs.setString('stopiq.cachedAuthUid', uid),
+        clearCachedUid: () => prefs.remove('stopiq.cachedAuthUid'),
+      );
+      if (!first) return restored;
+      first = false;
+      return verifyInitialFirebaseUser(restored);
+    });
+  };
+});
 final authStateChangesProvider = StreamProvider<User?>(
-  (ref) => ref.watch(firebaseAuthProvider).idTokenChanges(),
+  (ref) => ref.watch(authSessionEventsProvider)(),
 );
 
 UserProfile profileFromClaims(
@@ -62,7 +83,10 @@ UserProfile profileFromClaims(
 }
 
 final tenantAuthAdapterProvider = Provider<TenantAuthAdapter>(
-  (ref) => FirebaseTenantAuthAdapter(ref.watch(firebaseAuthProvider)),
+  (ref) => FirebaseTenantAuthAdapter(
+    ref.watch(firebaseAuthProvider),
+    userEvents: ref.watch(authSessionEventsProvider)(),
+  ),
 );
 final tenantContextProvider = StreamProvider<TenantContext?>(
   (ref) => ref.watch(tenantAuthAdapterProvider).watchContext(),

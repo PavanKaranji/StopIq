@@ -241,13 +241,31 @@ class _DriverHomeScreenState extends ConsumerState<DriverHomeScreen> {
           ),
         ],
       ),
-      body: _buildBody(
-        tripState: tripState,
-        tripNotifier: tripNotifier,
-        plateNumber: plateNumber,
-        routeName: routeName,
-        stops: stops,
-        stepperItems: stepperItems,
+      body: Column(
+        children: [
+          if (busAsync.hasError ||
+              routeAsync.hasError ||
+              studentsAsync.hasError)
+            Padding(
+              padding: const EdgeInsets.all(12),
+              child: Text(
+                tr(
+                  'transportReadUnavailable',
+                  ref.watch(operationsLanguageProvider),
+                ),
+              ),
+            ),
+          Expanded(
+            child: _buildBody(
+              tripState: tripState,
+              tripNotifier: tripNotifier,
+              plateNumber: plateNumber,
+              routeName: routeName,
+              stops: stops,
+              stepperItems: stepperItems,
+            ),
+          ),
+        ],
       ),
       bottomNavigationBar: BottomNavigationBar(
         currentIndex: _currentIndex,

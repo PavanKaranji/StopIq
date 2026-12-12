@@ -10,7 +10,7 @@ import 'package:stopiq_transport/src/features/driver/domain/route_submission_mod
 /// Exposes the [AdminRepository] configured with the current admin's schoolId.
 final adminRepositoryProvider = Provider<AdminRepository>((ref) {
   final firestore = ref.watch(firestoreProvider);
-  final userProfile = ref.watch(userProfileProvider).value;
+  final userProfile = ref.watch(userProfileProvider).asData?.value;
 
   final schoolId =
       userProfile?.scopePath ??
@@ -26,38 +26,75 @@ final adminRepositoryProvider = Provider<AdminRepository>((ref) {
 });
 
 /// Watches the list of routes for the school.
-final adminRoutesStreamProvider = StreamProvider<List<RouteModel>>((ref) {
+final adminRoutesStreamProvider = StreamProvider.autoDispose<List<RouteModel>>((
+  ref,
+) {
+  if (ref.watch(userProfileProvider).asData?.value?.role != 'transport_admin') {
+    return Stream.value([]);
+  }
   final repository = ref.watch(adminRepositoryProvider);
-  return repository.watchRoutes();
+  return repository.watchRoutes().scoped(ref.watch(scopedListenersProvider));
 });
 
 /// Watches the list of buses for the school.
-final adminBusesStreamProvider = StreamProvider<List<BusModel>>((ref) {
+final adminBusesStreamProvider = StreamProvider.autoDispose<List<BusModel>>((
+  ref,
+) {
+  if (ref.watch(userProfileProvider).asData?.value?.role != 'transport_admin') {
+    return Stream.value([]);
+  }
   final repository = ref.watch(adminRepositoryProvider);
-  return repository.watchBuses();
+  return repository.watchBuses().scoped(ref.watch(scopedListenersProvider));
 });
 
 /// Watches the list of students for the school.
-final adminStudentsStreamProvider = StreamProvider<List<StudentModel>>((ref) {
-  final repository = ref.watch(adminRepositoryProvider);
-  return repository.watchStudents();
-});
+final adminStudentsStreamProvider =
+    StreamProvider.autoDispose<List<StudentModel>>((ref) {
+      if (ref.watch(userProfileProvider).asData?.value?.role !=
+          'transport_admin') {
+        return Stream.value([]);
+      }
+      final repository = ref.watch(adminRepositoryProvider);
+      return repository.watchStudents().scoped(
+        ref.watch(scopedListenersProvider),
+      );
+    });
 
 /// Watches the list of drivers in the school.
-final adminDriversStreamProvider = StreamProvider<List<UserProfile>>((ref) {
-  final repository = ref.watch(adminRepositoryProvider);
-  return repository.watchDrivers();
-});
+final adminDriversStreamProvider =
+    StreamProvider.autoDispose<List<UserProfile>>((ref) {
+      if (ref.watch(userProfileProvider).asData?.value?.role !=
+          'transport_admin') {
+        return Stream.value([]);
+      }
+      final repository = ref.watch(adminRepositoryProvider);
+      return repository.watchDrivers().scoped(
+        ref.watch(scopedListenersProvider),
+      );
+    });
 
 /// Watches the list of parents in the school.
-final adminParentsStreamProvider = StreamProvider<List<UserProfile>>((ref) {
-  final repository = ref.watch(adminRepositoryProvider);
-  return repository.watchParents();
-});
+final adminParentsStreamProvider =
+    StreamProvider.autoDispose<List<UserProfile>>((ref) {
+      if (ref.watch(userProfileProvider).asData?.value?.role !=
+          'transport_admin') {
+        return Stream.value([]);
+      }
+      final repository = ref.watch(adminRepositoryProvider);
+      return repository.watchParents().scoped(
+        ref.watch(scopedListenersProvider),
+      );
+    });
 
 /// Watches pending route submissions.
 final adminPendingSubmissionsStreamProvider =
-    StreamProvider<List<RouteSubmission>>((ref) {
+    StreamProvider.autoDispose<List<RouteSubmission>>((ref) {
+      if (ref.watch(userProfileProvider).asData?.value?.role !=
+          'transport_admin') {
+        return Stream.value([]);
+      }
       final repository = ref.watch(adminRepositoryProvider);
-      return repository.watchPendingSubmissions();
+      return repository.watchPendingSubmissions().scoped(
+        ref.watch(scopedListenersProvider),
+      );
     });

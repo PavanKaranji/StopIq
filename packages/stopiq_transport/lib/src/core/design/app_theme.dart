@@ -11,6 +11,61 @@ class AppTheme {
 
   static ThemeData get dark => _buildTheme(Brightness.dark);
   static ThemeData get light => _buildTheme(Brightness.light);
+  static ThemeData get web => light.copyWith(
+    scaffoldBackgroundColor: const Color(0xFFF5F7FB),
+    colorScheme: light.colorScheme.copyWith(
+      primary: const Color(0xFF3B5BDB),
+      onPrimary: Colors.white,
+      secondary: const Color(0xFF4F6DFF),
+      onSecondary: Colors.white,
+      surface: Colors.white,
+      onSurface: const Color(0xFF1F2937),
+      onSurfaceVariant: const Color(0xFF6B7280),
+      outlineVariant: const Color(0xFFE5E7EB),
+      error: const Color(0xFFEF4444),
+    ),
+    appBarTheme: light.appBarTheme.copyWith(
+      backgroundColor: Colors.white,
+      foregroundColor: const Color(0xFF1E3A8A),
+      toolbarHeight: 72,
+      titleTextStyle: AppTextStyles.cardTitle.copyWith(
+        color: const Color(0xFF1F2937),
+      ),
+      iconTheme: const IconThemeData(color: Color(0xFF3B5BDB)),
+    ),
+    cardTheme: light.cardTheme.copyWith(
+      color: Colors.white,
+      shape: RoundedRectangleBorder(
+        side: const BorderSide(color: Color(0xFFE5E7EB)),
+        borderRadius: BorderRadius.circular(12),
+      ),
+    ),
+    elevatedButtonTheme: ElevatedButtonThemeData(
+      style: ElevatedButton.styleFrom(
+        backgroundColor: const Color(0xFF3B5BDB),
+        foregroundColor: Colors.white,
+        elevation: 0,
+        minimumSize: const Size(0, 48),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+        textStyle: AppTextStyles.button,
+      ),
+    ),
+    outlinedButtonTheme: OutlinedButtonThemeData(
+      style: OutlinedButton.styleFrom(
+        foregroundColor: const Color(0xFF3B5BDB),
+        side: const BorderSide(color: Color(0xFFCBD5E1)),
+        minimumSize: const Size(0, 48),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+      ),
+    ),
+    inputDecorationTheme: light.inputDecorationTheme.copyWith(
+      fillColor: Colors.white,
+      focusedBorder: OutlineInputBorder(
+        borderSide: const BorderSide(color: Color(0xFF3B5BDB), width: 2),
+        borderRadius: BorderRadius.circular(10),
+      ),
+    ),
+  );
 
   static ThemeData _buildTheme(Brightness brightness) {
     // Set dynamic evaluation flag during construction

@@ -54,10 +54,11 @@ abstract interface class TenantAuthAdapter {
 
 class FirebaseTenantAuthAdapter implements TenantAuthAdapter {
   final FirebaseAuth auth;
-  FirebaseTenantAuthAdapter(this.auth);
+  final Stream<User?>? userEvents;
+  FirebaseTenantAuthAdapter(this.auth, {this.userEvents});
   @override
   Stream<TenantContext?> watchContext() =>
-      auth.idTokenChanges().asyncMap((user) async {
+      (userEvents ?? auth.idTokenChanges()).asyncMap((user) async {
         if (user == null) return null;
         return TenantContext.fromClaims(
           user.uid,

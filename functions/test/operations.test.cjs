@@ -27,6 +27,11 @@ const {
   doc,
   getDoc,
   setDoc,
+  collection,
+  query,
+  where,
+  documentId,
+  getDocs,
 } = require("firebase/firestore");
 const {
   getDatabase,
@@ -634,4 +639,35 @@ test("M5 PM trip freezes PM stop order, schedule, reversed path and ERP photo sn
     "https://erp.example.test/photos/1",
   );
   await service.end(driver, started.tripId);
+});
+
+test("B4.4 membership-filtered missing resources return empty without broadening document access", async () => {
+  const p = client("b44Parent", "parent");
+  for (const collectionPath of [
+    "buses",
+    "routes",
+    "trips",
+    "trips/b44Trip/attendance",
+  ]) {
+    const path = `${base}/${collectionPath}`;
+    await state.db
+      .doc(`${path}/b44Own`)
+      .set({ guardianUids: ["b44Parent"], driverId: "b44Driver" });
+    await state.db
+      .doc(`${path}/b44Other`)
+      .set({ guardianUids: ["otherParent"], driverId: "otherDriver" });
+    const result = await assertSucceeds(
+      getDocs(
+        query(
+          collection(p.db, path),
+          where("guardianUids", "array-contains", "b44Parent"),
+        ),
+      ),
+    );
+    assert.deepEqual(result.docs.map((entry) => entry.id), ["b44Own"]);
+    assert.equal(result.docs.find((entry) => entry.id === "b44Missing"), undefined);
+    await assertFails(getDoc(doc(p.db, `${path}/b44Other`)));
+    await assertFails(getDoc(doc(p.db, `${path}/b44Missing`)));
+    await assertFails(getDocs(collection(p.db, path)));
+  }
 });

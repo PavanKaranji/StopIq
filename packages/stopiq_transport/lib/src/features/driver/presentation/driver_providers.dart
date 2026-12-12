@@ -10,17 +10,18 @@ import 'package:stopiq_transport/src/features/driver/domain/route_submission_mod
 import 'package:stopiq_transport/src/features/admin/domain/bus_model.dart';
 
 /// Streams the bus document assigned to the active driver.
-final driverAssignedBusProvider = StreamProvider<BusModel?>((ref) {
-  final profile = ref.watch(userProfileProvider).value;
-  if (profile == null) return Stream.value(null);
+final driverAssignedBusProvider = StreamProvider.autoDispose<BusModel?>((ref) {
+  final profile = ref.watch(userProfileProvider).asData?.value;
+  if (profile?.role != 'driver') return Stream.value(null);
   final firestore = ref.watch(firestoreProvider);
-  final schoolId = profile.scopePath;
+  final schoolId = profile!.scopePath;
   return firestore
       .doc(schoolId)
       .collection('buses')
       .where('driverId', isEqualTo: profile.uid)
       .limit(1)
       .snapshots()
+      .scoped(ref.watch(scopedListenersProvider))
       .map(
         (snap) => snap.docs.isEmpty
             ? null
@@ -47,8 +48,11 @@ final driverRepositoryProvider = Provider<DriverRepository>((ref) {
 
 /// Streams configuration settings.
 final driverConfigProvider = StreamProvider<DriverConfig>((ref) {
+  if (ref.watch(userProfileProvider).asData?.value?.role != 'driver') {
+    return Stream.value(DriverConfig.defaultConfig());
+  }
   final repository = ref.watch(driverRepositoryProvider);
-  return repository.watchConfig();
+  return repository.watchConfig().scoped(ref.watch(scopedListenersProvider));
 });
 
 @immutable
@@ -455,25 +459,33 @@ final tripNotifierProvider = StateNotifierProvider<TripNotifier, TripState>((
 });
 
 /// Streams all submissions recorded by the current driver.
-final driverSubmissionsStreamProvider = StreamProvider<List<RouteSubmission>>((
-  ref,
-) {
-  final profile = ref.watch(userProfileProvider).valueOrNull;
-  if (profile == null) return Stream.value([]);
-  final repo = ref.watch(driverRepositoryProvider);
-  return repo.watchDriverSubmissions(profile.uid);
-});
+final driverSubmissionsStreamProvider =
+    StreamProvider.autoDispose<List<RouteSubmission>>((ref) {
+      final profile = ref.watch(userProfileProvider).asData?.value;
+      if (profile?.role != 'driver') return Stream.value([]);
+      final repo = ref.watch(driverRepositoryProvider);
+      return repo
+          .watchDriverSubmissions(profile!.uid)
+          .scoped(ref.watch(scopedListenersProvider));
+    });
 
-final driverStopProgressProvider = StreamProvider<Map<String, dynamic>>((ref) {
-  final tripId = ref.watch(tripNotifierProvider.select((s) => s.tripId));
-  if (tripId == null) return Stream.value({});
-  return ref
-      .watch(driverRepositoryProvider)
-      .branch
-      .collection('trips')
-      .doc(tripId)
-      .snapshots()
-      .map(
-        (s) => Map<String, dynamic>.from(s.data()?['stopStates'] as Map? ?? {}),
-      );
-});
+final driverStopProgressProvider =
+    StreamProvider.autoDispose<Map<String, dynamic>>((ref) {
+      final tripId = ref.watch(tripNotifierProvider.select((s) => s.tripId));
+      if (tripId == null ||
+          ref.watch(userProfileProvider).asData?.value?.role != 'driver') {
+        return Stream.value({});
+      }
+      return ref
+          .watch(driverRepositoryProvider)
+          .branch
+          .collection('trips')
+          .doc(tripId)
+          .snapshots()
+          .scoped(ref.watch(scopedListenersProvider))
+          .map(
+            (s) => Map<String, dynamic>.from(
+              s.data()?['stopStates'] as Map? ?? {},
+            ),
+          );
+    });

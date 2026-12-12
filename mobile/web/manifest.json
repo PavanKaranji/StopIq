@@ -1,11 +1,11 @@
 {
-    "name": "stopiq",
-    "short_name": "stopiq",
+    "name": "StopIQ · School Transport",
+    "short_name": "StopIQ",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "background_color": "#F5F7FB",
+    "theme_color": "#1E3A8A",
+    "description": "A clear view of school transport operations and student journeys.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [
